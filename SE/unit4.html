@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 — Design Fundamentals | Software Engineering</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; line-height: 1.7; min-height: 100vh; }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+.header { text-align: center; padding: 48px 0 32px; border-bottom: 1px solid #334155; margin-bottom: 40px; }
+.header h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header p { color: #94a3b8; margin-top: 8px; }
+.header .badge { display: inline-block; background: #1e40af; color: #93c5fd; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; margin-bottom: 28px; transition: box-shadow 0.2s; }
+.section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size: 22px; font-weight: 700; color: #60a5fa; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #1e40af; border-radius: 8px; font-size: 14px; color: #fff; flex-shrink: 0; }
+.section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+.section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+.section p { color: #cbd5e1; margin-bottom: 10px; }
+.section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+.section li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 10px; overflow: hidden; font-size: 14px; }
+th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2a42; }
+tr:nth-child(even) td { background: #1a2538; }
+.example { background: linear-gradient(135deg, #0f2e1a, #0a1f12); border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.example strong { color: #86efac; }
+.highlight { background: linear-gradient(135deg, #2e1f0a, #1f1508); border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.highlight strong { color: #fcd34d; }
+.hack { background: linear-gradient(135deg, #2a0f0f, #1a0808); border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.hack strong { color: #fca5a5; }
+.video-link { display: inline-flex; align-items: center; gap: 6px; background: #312e81; color: #a5b4fc; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s; }
+.video-link:hover { background: #4338ca; color: #e0e7ff; }
+.video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+.video-link.hindi:hover { background: #6d28d9; }
+.qa { background: linear-gradient(135deg, #1a1a2e, #16213e); border-left: 4px solid #818cf8; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.qa strong { color: #a5b4fc; }
+.qa .q { color: #fbbf24; font-weight: 600; }
+.qa .a { color: #86efac; }
+.summary-box { background: linear-gradient(135deg, #1e1b4b, #172554); border: 1px solid #4338ca; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.summary-box strong { color: #a5b4fc; }
+.summary-box ul { margin: 6px 0 0 16px; }
+.summary-box li { color: #c7d2fe; }
+.trick-box { background: linear-gradient(135deg, #2e1f0a, #1f1508); border: 1px solid #f59e0b; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.trick-box strong { color: #fcd34d; }
+.trick-box ul { margin: 6px 0 0 16px; }
+.trick-box li { color: #c7d2fe; }
+.diagram { text-align: center; margin: 16px 0; }
+.diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+.diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+.img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.img-row .diagram { flex: 1; min-width: 250px; }
+@media (max-width: 600px) { .container { padding: 16px; } .section { padding: 20px; } table { font-size: 12px; } th, td { padding: 6px 8px; } .diagram img, .diagram svg { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>Unit 4: Design Fundamentals</h1>
+  <p>IT3502 Software Engineering &mdash; B.Tech IT, Semester 5</p>
+  <span class="badge">Hours: 07 &middot; CO: CO3</span>
+  <span class="badge" style="background:#7c3aed;color:#ddd6fe;">Pressman &middot; Mall &middot; Sommerville</span>
+</div>
+
+<!-- ===== 1. SOFTWARE DESIGN PROCESS ===== -->
+<div class="section">
+  <h2><span class="num">1</span> Software Design &mdash; The Design Process</h2>
+  <p>Software design is a multi-step process that translates requirements (from the requirements model) into a blueprint for constructing the software. It is the first technical activity in the software engineering life cycle after requirements analysis.</p>
+
+  <h3>What is Software Design?</h3>
+  <p>It is the process of defining the architecture, components, interfaces, and other characteristics of a system. The output is a <strong>design model</strong> &mdash; a representation of the software that can be assessed for quality before coding begins. Design is the bridge between requirements analysis and implementation.</p>
+
+  <p>Software design serves three core purposes: (1) transforming user requirements into a suitable form that can be implemented using programming languages, (2) providing a blueprint that can be reviewed and validated before coding, and (3) documenting the system structure for future maintenance and evolution. A well-designed system exhibits qualities like correctness, efficiency, maintainability, and reliability.</p>
+
+  <h3>The Design Process (Pressman)</h3>
+  <ol>
+    <li><strong>Data Design</strong> &mdash; Transform analysis data models into design data structures. This includes choosing appropriate data representations, database schemas, and file formats.</li>
+    <li><strong>Architectural Design</strong> &mdash; Define the overall structure of the software (subsystems, modules, their interactions). Establishes the high-level framework that guides all subsequent design activities.</li>
+    <li><strong>Interface Design</strong> &mdash; Define the interfaces between modules and with external systems, including human-computer interfaces, inter-module APIs, and hardware-software interfaces.</li>
+    <li><strong>Component-Level Design</strong> &mdash; Specify the internal detail of each module/class, including data structures, algorithms, and procedural logic at a level close to code.</li>
+    <li><strong>Deployment-Level Design</strong> &mdash; Map the software onto hardware/physical architecture, specifying which components run on which nodes and how they communicate.</li>
+  </ol>
+
+  <h3>Sommerville&apos;s View — Design Activities</h3>
+  <p>Ian Sommerville classifies design into four interrelated activities: <strong>architectural design</strong> (identifying sub-systems), <strong>abstract specification</strong> (specifying each subsystem&apos;s services and constraints), <strong>interface design</strong> (specifying how subsystems interact), and <strong>component design</strong> (specifying each component&apos;s internal structure). Mall adds that design is inherently iterative &mdash; as you design at lower levels, you often discover issues that force changes at higher levels.</p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Software_design_process.svg" alt="Software Design Process" loading="lazy">
+    <div class="caption">Figure: The iterative software design process</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Why can&apos;t we skip the design phase and go directly to coding?</p>
+    <p><span class="a">A:</span> Skipping design leads to unstructured code, high rework costs, poor maintainability, and increased defects. Design acts as a quality assurance step that catches structural flaws early, saving ~60-70% of rework effort later.</p>
+  </div>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>In 2017, the <strong>Equifax data breach</strong> (147 million records exposed) was traced to a failure in architectural design &mdash; a vulnerable Apache Struts component was not isolated behind proper design layers. A well-designed defense-in-depth architecture would have compartmentalized the component, preventing lateral movement. <strong>Lesson:</strong> Bad design = easy exploitation.</p>
+  </div>
+
+  <div class="highlight">
+    <strong> Key Insight:</strong> Design decisions made early cost ~$1 to fix, but cost ~$1,000+ if discovered in maintenance. This is known as the <strong>1:10:100 rule</strong> of software engineering economics.
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=Qp1sX7a-nWg" target="_blank" rel="noopener"> Software Design Process</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=PN4e0dQ8_Cs" target="_blank" rel="noopener"> Software Design (Hindi)</a></p>
+</div>
+
+<!-- ===== 1b. DESIGN QUALITY ATTRIBUTES ===== -->
+<div class="section">
+  <h2><span class="num">2</span> Design Quality Attributes</h2>
+  <p>A good design must satisfy several quality attributes. These are the "ilities" and "ities" that define how well the design meets its goals beyond mere correctness.</p>
+
+  <table>
+    <tr><th>Attribute</th><th>Definition</th><th>Design Approach</th></tr>
+    <tr><td>Correctness</td><td>Design meets all specified requirements</td><td>Trace each requirement to design elements; use reviews</td></tr>
+    <tr><td>Efficiency</td><td>Optimal use of time and memory resources</td><td>Choose appropriate data structures and algorithms</td></tr>
+    <tr><td>Maintainability</td><td>Ease of making changes after deployment</td><td>High cohesion + low coupling; information hiding</td></tr>
+    <tr><td>Reusability</td><td>Components can be used in other systems</td><td>Generic interfaces, well-defined abstractions</td></tr>
+    <tr><td>Testability</td><td>Ease of verifying correctness through testing</td><td>Modular design, clear interfaces, dependency injection</td></tr>
+    <tr><td>Reliability</td><td>System performs correctly under stated conditions</td><td>Defensive design, error handling, redundancy</td></tr>
+    <tr><td>Security</td><td>Resistance to unauthorized access or malicious use</td><td>Information hiding, least privilege, input validation</td></tr>
+    <tr><td>Scalability</td><td>Ability to handle growth in load or data volume</td><td>Horizontal partitioning, stateless design, caching</td></tr>
+  </table>
+
+  <p>These attributes often <strong>trade off</strong> against each other. For example, maximum security may reduce efficiency (encryption overhead). A good designer understands the project&apos;s priorities and makes appropriate trade-off decisions. The design model should explicitly address which attributes are prioritized and why.</p>
+
+  <div class="highlight">
+    <strong> Examination Tip:</strong> When asked "what makes a good design?", always mention these quality attributes. Support your answer with examples of how each attribute influences specific design decisions (e.g., maintainability &rarr; high cohesion, testability &rarr; low coupling).
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Can a design be correct but still "bad"?</p>
+    <p><span class="a">A:</span> Absolutely. A correct design that meets all functional requirements might still be <strong>unmaintainable</strong> (rigid), <strong>unreusable</strong> (immobile), or <strong>unreliable</strong> (fragile). Such a design will have a high total cost of ownership. This is why design reviews check for quality attributes in addition to correctness. Pressman emphasizes that design quality is about "internal" characteristics (how the pieces fit together) as much as "external" correctness (what the system does).</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=FLFV1VJUS0M" target="_blank" rel="noopener"> Design Quality</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=UjubH6UxqMM" target="_blank" rel="noopener"> Quality Attributes (Hindi)</a></p>
+</div>
+
+<!-- ===== 3. PRINCIPLES AND CONCEPTS ===== -->
+<div class="section">
+  <h2><span class="num">3</span> Principles and Concepts</h2>
+
+  <h3>2.1 Abstraction</h3>
+  <p>Abstraction is the process of hiding implementation details and exposing only the essential features of a component. It allows a designer to reason about a system at different levels without being overwhelmed by details. Abstraction is arguably the most fundamental principle in software engineering, enabling the management of complexity by focusing on "what" rather than "how."</p>
+  <ul>
+    <li><strong>Procedural Abstraction:</strong> A function name encapsulates a sequence of operations (e.g., <code>calculateSalary()</code> hides tax computation logic). The caller does not need to know how the salary is computed.</li>
+    <li><strong>Data Abstraction:</strong> A data type hides the internal representation (e.g., a <code>Stack</code> class exposes <code>push()</code>/<code>pop()</code> without revealing whether it uses an array, linked list, or dynamic memory pool).</li>
+    <li><strong>Control Abstraction:</strong> A control structure (e.g., a state machine, a loop, a conditional) hides complex branching logic behind a higher-level concept.</li>
+  </ul>
+  <p><strong>Levels of Abstraction:</strong> In a layered architecture, each layer provides a different level of abstraction. The highest layer (user interface) deals with user commands; the middle layer (business logic) deals with computations and rules; the lowest layer (data access) deals with database operations. This layering is a direct application of the abstraction principle.</p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Abstraction_principle_software.svg" alt="Abstraction principle in software" loading="lazy">
+    <div class="caption">Figure: Abstraction layers hide lower-level details</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How does abstraction help in large software projects?</p>
+    <p><span class="a">A:</span> Abstraction allows team members to work at different levels independently. A team lead works with high-level components (e.g., "Payment Module") while developers work on internal implementations. Changes inside a module don&apos;t affect others as long as the abstract interface stays stable.</p>
+  </div>
+
+  <h3>2.2 Refinement (Stepwise Refinement)</h3>
+  <p>Stepwise refinement, introduced by <strong>Niklaus Wirth</strong> in 1971, is a top-down design approach where a problem is decomposed level by level. Each step adds more detail, transforming a high-level statement into lower-level procedural instructions. The process continues until the description reaches a level where each step can be directly translated into code.</p>
+  <p><strong>Key idea:</strong> At each step, the designer decides <em>what</em> to do before deciding <em>how</em> to do it. This postpones implementation-specific decisions until the last possible moment, reducing the risk of premature optimization.</p>
+  <p><strong>Example:</strong> <em>"Process Student Enrollment"</em> &rarr; <em>"Verify Eligibility"</em> + <em>"Register Courses"</em> + <em>"Generate Bill"</em> &rarr; each further decomposed into sub-steps until code-level pseudocode is reached.</p>
+
+  <div class="example">
+    <strong> Example — Stepwise Refinement:</strong><br>
+    <strong>Level 0:</strong> Calculate Payroll<br>
+    <strong>Level 1:</strong> Get Employee Data &rarr; Compute Gross Pay &rarr; Compute Deductions &rarr; Compute Net Pay &rarr; Generate Payslip<br>
+    <strong>Level 2 (Compute Gross Pay):</strong> Get Base Salary + Get Overtime Hours &times; Overtime Rate + Get Bonuses<br>
+    <strong>Level 3 (Get Overtime Hours):</strong> Read Timecard &rarr; Sum Hours &gt; 40 &rarr; Return Excess
+  </div>
+
+  <h3>2.3 Modularity</h3>
+  <p>Modularity is the degree to which a system&apos;s components can be separated and recombined. It divides software into separately named and addressable modules that can be solved, tested, and maintained independently. The goal is to make each module <strong>cohesive internally</strong> and <strong>loosely coupled externally</strong>.</p>
+  <ul>
+    <li><strong>Decomposability:</strong> Break a problem into manageable pieces that can be solved independently.</li>
+    <li><strong>Composability:</strong> Assemble existing modules to build new systems (reuse-oriented).</li>
+    <li><strong>Understandability:</strong> Each module is self-contained and readable without reference to other modules.</li>
+    <li><strong>Continuity:</strong> A change in one requirement changes only a few (ideally one) modules.</li>
+    <li><strong>Protection:</strong> An error in one module has limited cascading damage to other modules.</li>
+  </ul>
+  <p>Modularity is quantified using metrics like <strong>module size</strong> (lines of code), <strong>fan-in/fan-out</strong> (number of callers/called modules), and <strong>cyclomatic complexity</strong> (number of independent paths through a module). A well-modularized system typically has modules between 50-300 lines, with controlled coupling and high functional cohesion.</p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Modular_programming.svg" alt="Modular programming concept" loading="lazy">
+    <div class="caption">Figure: Modular programming divides a system into independent modules</div>
+  </div>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>The <strong>Heartbleed bug (2014)</strong> in OpenSSL was possible because the TLS heartbeat module was poorly abstracted. A missing bounds check in a supposedly "simple" module allowed attackers to read up to 64 KB of server memory &mdash; including private keys and passwords. Proper abstraction with strict data hiding would have prevented memory-leak exploits.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is the relationship between abstraction and refinement?</p>
+    <p><span class="a">A:</span> They are complementary. Abstraction works <strong>bottom-up</strong>: from concrete details, we identify essential patterns and ignore the rest. Refinement works <strong>top-down</strong>: from a high-level concept, we add detail step by step. In practice, designers use both: first abstract the system into high-level components, then refine each component into detailed design. This is sometimes called the "round-trip" design approach.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is the "God Class" anti-pattern in modularity?</p>
+    <p><span class="a">A:</span> A "God Class" is a module that knows too much and does too much &mdash; it has low cohesion (doing many unrelated things) and high coupling (many other modules depend on it). This violates all five modularity criteria: it is not decomposable, not composable, hard to understand, a single requirement change may modify it, and any error in it cascades widely. It should be refactored into smaller, cohesive modules.</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=7f7cPaFvFy4" target="_blank" rel="noopener"> Abstraction &amp; Refinement</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=1q6k3sR3T_k" target="_blank" rel="noopener"> Modularity (Hindi)</a></p>
+</div>
+
+<!-- ===== 3. SOFTWARE ARCHITECTURE ===== -->
+<div class="section">
+  <h2><span class="num">4</span> Software Architecture</h2>
+  <p>Software architecture is the <strong>blueprint</strong> of the system. It defines the overall structure, the components (subsystems, modules), their relationships, and the principles governing their design and evolution.</p>
+
+  <h3>3.1 Control Hierarchy (Program Structure / Call Hierarchy)</h3>
+  <p>Control hierarchy represents the <strong>management structure</strong> of modules. It shows which modules call (control) which other modules, typically visualized using a <strong>structure chart</strong> or <strong>call graph</strong>. It is usually drawn as a tree where:</p>
+  <ul>
+    <li><strong>Depth:</strong> Number of levels of control. Greater depth can indicate increasing complexity but also better decomposition.</li>
+    <li><strong>Width:</strong> Spread of control at a given level. Very wide levels may indicate a "god module" with too many subordinates.</li>
+    <li><strong>Fan-in:</strong> Number of modules that call a given module. High fan-in suggests a utility module that is widely reused (desirable).</li>
+    <li><strong>Fan-out:</strong> Number of modules called by a given module. High fan-out suggests a complex coordinator that may need refactoring. Ideally fan-out &le; 7 &plusmn; 2 (Miller&apos;s law — human cognitive limits).</li>
+  </ul>
+  <p>Control hierarchy also relates to the concept of <strong>span of control</strong> borrowed from management theory. A module that directly controls more than 7-9 sub-modules may be overly complex and should be restructured by introducing intermediate levels of management modules.</p>
+
+  <h3>Architectural Styles (Common Patterns)</h3>
+  <table>
+    <tr><th>Style</th><th>Description</th><th>When to Use</th></tr>
+    <tr><td>Layered (n-tier)</td><td>Each layer depends on the layer directly below; layers can be swapped independently</td><td>Enterprise applications, OS design</td></tr>
+    <tr><td>Client-Server</td><td>Servers provide services; clients consume them; centralized data/store</td><td>Web applications, email systems</td></tr>
+    <tr><td>Microservices</td><td>Each service is an independently deployable module with its own data store</td><td>Large-scale cloud-native applications</td></tr>
+    <tr><td>Pipe-and-Filter</td><td>Data flows through a series of transformations (filters) connected by pipes</td><td>Data processing, UNIX commands, compilers</td></tr>
+    <tr><td>Event-Driven</td><td>Components communicate via events; publishers are decoupled from subscribers</td><td>GUI systems, real-time systems, IoT</td></tr>
+    <tr><td>Repository (Blackboard)</td><td>Shared data store accessed by multiple independent components</td><td>Database systems, AI/knowledge-based systems</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Structure_chart_example.svg" alt="Structure chart showing control hierarchy" loading="lazy">
+    <div class="caption">Figure: Structure chart illustrating control hierarchy (fan-in / fan-out)</div>
+  </div>
+
+  <h3>3.2 Partitioning (Horizontal &amp; Vertical)</h3>
+  <p>Partitioning is the process of decomposing a system into smaller, manageable subsystems. Two main strategies exist:</p>
+  <ul>
+    <li><strong>Horizontal Partitioning:</strong> Decomposes the system into separate layers by function (e.g., Presentation Layer &rarr; Business Logic Layer &rarr; Data Layer). Each layer communicates only with adjacent layers. This follows the <strong>separation of concerns</strong> principle and is the basis for n-tier architectures.</li>
+    <li><strong>Vertical Partitioning:</strong> Splits the system into "slices" of functionality (e.g., User Management, Order Processing, Reporting). Each vertical slice owns its data and logic end-to-end, often crossing all horizontal layers. This is the foundation for domain-driven design and microservices.</li>
+  </ul>
+  <p>In practice, most complex systems use <strong>both</strong> forms of partitioning. A typical enterprise application has horizontal layers (web &rarr; API &rarr; services &rarr; database) but within each layer, the code is further organized vertically by business domain (users, products, orders, payments).</p>
+
+  <div class="example">
+    <strong> Example — Partitioning:</strong><br>
+    <strong>Horizontal:</strong> Web App = Frontend (React) | API (Node.js) | Database (PostgreSQL)<br>
+    <strong>Vertical:</strong> E-commerce = Product Catalog (own DB + API) | Shopping Cart (own DB + API) | Payment (own DB + API)
+  </div>
+
+  <h3>Shared Design Concepts</h3>
+  <p>Several cross-cutting concepts apply across all architecture styles:</p>
+  <ul>
+    <li><strong>Coupling between components:</strong> Minimized through well-defined interfaces and message-based communication.</li>
+    <li><strong>Cohesion within components:</strong> Each architectural component should serve a single architectural purpose (e.g., a "database access" component should not also handle user authentication).</li>
+    <li><strong>Reuse boundaries:</strong> Architecture should identify which components are generic enough to be reused across products.</li>
+    <li><strong>Security boundaries:</strong> Trust zones should be identified; components handling sensitive data should be isolated behind authentication/encryption layers.</li>
+  </ul>
+
+  <h3>3.3 Data Structure</h3>
+  <p>Data structure design involves organizing data so that it can be accessed and processed efficiently. Key decisions include the choice of arrays, lists, trees, hash maps, or specialized structures (B-trees for databases, tries for autocomplete, etc.). According to Pressman, data design is the first of the five design activities because the quality of data design has a profound impact on the quality of all subsequent design decisions.</p>
+  <p><strong>Principles of Data Design (Pressman):</strong></p>
+  <ol>
+    <li>The analysis data model (ERD, data dictionary) serves as the basis for data design.</li>
+    <li>Data structures should be designed for reuse (use standard libraries where possible).</li>
+    <li>Data abstraction should be applied at the module level (data stored in the module that owns it).</li>
+    <li>Information hiding should be applied to protect data from unauthorized access.</li>
+    <li>A library of reusable data structures should be maintained.</li>
+    <li>Data structures used in the design should be chosen for their efficiency in the expected use cases.</li>
+  </ol>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Software_architecture_diagram.svg" alt="Software architecture diagram" loading="lazy">
+    <div class="caption">Figure: High-level software architecture showing layers and data flow</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is the difference between architecture and design?</p>
+    <p><span class="a">A:</span> Architecture is the high-level structure (the "what" and "big picture"), while design is the detailed specification of components (the "how"). Architecture decisions are harder to change later; design decisions are more localized. Architecture &asymp; the city&apos;s layout; Design &asymp; the blueprint of each building.</p>
+  </div>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>In 2018, <strong>MongoDB ransoms</strong> surged because many developers deployed MongoDB without proper architectural partitioning. The database was exposed on the public internet without network-layer isolation. A horizontally partitioned design (internal DB subnet + API gateway) would have made mass ransom attacks nearly impossible. <strong>Lesson:</strong> Poor architectural partitioning leads to wide attack surfaces.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Explain the relationship between fan-in, fan-out, and software quality.</p>
+    <p><span class="a">A:</span> High fan-in is generally good &mdash; it means many modules reuse the same utility module (reuse is desirable). However, extremely high fan-in may indicate a "utility sink" module that has become so general it is hard to change without breaking many dependents. High fan-out is generally bad &mdash; it means a module is a complex coordinator. The recommended guideline is fan-out &le; 7 &plusmn; 2 and to maintain a balanced hierarchy (depth similar to width). A structure chart should look more like a "bush" (balanced breadth and depth) than a "tree" (extremely deep) or "broom" (extremely wide at top).</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=YkqkakI7P-A" target="_blank" rel="noopener"> Software Architecture</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=uf3go8t70wk" target="_blank" rel="noopener"> Architecture (Hindi)</a></p>
+</div>
+
+<!-- ===== 4. INFORMATION HIDING ===== -->
+<div class="section">
+  <h2><span class="num">5</span> Information Hiding</h2>
+  <p>Introduced by <strong>David Parnas (1972)</strong>, information hiding suggests that modules should be designed so that their internal data structures and implementation details are <strong>hidden</strong> from other modules. Each module communicates only through well-defined interfaces.</p>
+
+  <h3>Why Information Hiding?</h3>
+  <ul>
+    <li><strong>Reduces complexity:</strong> Other modules don&apos;t need to know internal details, reducing cognitive load on developers.</li>
+    <li><strong>Localizes change:</strong> If an implementation changes, only the module itself is affected. This minimizes ripple effects &mdash; the single biggest source of software maintenance cost.</li>
+    <li><strong>Improves security:</strong> Sensitive data (passwords, encryption keys, business rules) remains encapsulated and inaccessible to unauthorized callers.</li>
+    <li><strong>Enhances reusability:</strong> Modules are decoupled and self-contained, making them suitable for use in different contexts.</li>
+    <li><strong>Supports parallel development:</strong> Multiple developers can work on different modules simultaneously once interfaces are frozen.</li>
+  </ul>
+
+  <h3>Parnas&apos;s Criteria for Module Decomposition</h3>
+  <p>David Parnas proposed that modules should be designed to hide <strong>design decisions that are likely to change</strong>. Examples of such "secrets" include:</p>
+  <ul>
+    <li>Data structures used (e.g., array vs. linked list)</li>
+    <li>Hardware/device interfaces</li>
+    <li>Algorithm implementations</li>
+    <li>External file formats and protocols</li>
+    <li>Business rules and validation logic</li>
+  </ul>
+  <p>The interface should be designed to be <strong>stable and minimal</strong> &mdash; it should reveal as few design decisions as possible. When the hidden decision changes, only the single module needs to be modified, not the entire system.</p>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Information_hiding.svg" alt="Information hiding concept" loading="lazy">
+    <div class="caption">Figure: Information hiding — module internals are hidden behind an interface</div>
+  </div>
+
+  <div class="example">
+    <strong> Example — Information Hiding:</strong><br>
+    A <code>BankAccount</code> class exposes <code>deposit()</code> and <code>withdraw()</code> but hides the internal <code>balance</code> variable and the transaction-log algorithm. Other modules cannot directly modify <code>balance</code> &mdash; preventing accidental corruption and enforcing business rules (e.g., no negative balance).
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How is information hiding different from abstraction?</p>
+    <p><span class="a">A:</span> Abstraction focuses on <strong>what</strong> a module does (essential features), while information hiding focuses on <strong>what is hidden</strong> (implementation details). Abstraction is the "tip of the iceberg" visible to the outside; information hiding is the mass below the waterline.</p>
+  </div>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>In 2020, the <strong>SolarWinds supply chain attack</strong> exploited the fact that a build/deployment module had full visibility into the internals of the entire software stack. If the build pipeline had been designed with strict information hiding (each component signed and verified independently), a single compromised module could not have injected backdoors into 18,000 downstream organizations.</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=5qe8n3T6mXg" target="_blank" rel="noopener"> Information Hiding</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=clPpYHqQFrY" target="_blank" rel="noopener"> Information Hiding (Hindi)</a></p>
+</div>
+
+<!-- ===== 5. EFFECTIVE MODULAR DESIGN: COHESION & COUPLING ===== -->
+<div class="section">
+  <h2><span class="num">6</span> Effective Modular Design — Cohesion &amp; Coupling</h2>
+  <p>The most widely used criteria for evaluating module quality are <strong>cohesion</strong> (intra-module) and <strong>coupling</strong> (inter-module). The goal: <strong>high cohesion, low coupling</strong>.</p>
+
+  <h3>5.1 Cohesion (Types from Worst to Best)</h3>
+  <p>Cohesion measures the degree to which the elements of a module <strong>belong together</strong>. Higher cohesion means the module has a single, well-defined purpose. Pressman identifies seven levels of cohesion, ranked from worst to best:</p>
+
+  <table>
+    <tr><th>Type</th><th>Rank</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Coincidental</td><td>Worst (1)</td><td>Elements grouped arbitrarily with no meaningful relationship (e.g., a "MiscUtils" module)</td><td>A module containing <code>printInvoice()</code>, <code>calculateSqrt()</code>, and <code>sendEmail()</code> — no conceptual connection</td></tr>
+    <tr><td>Logical</td><td>2</td><td>Elements perform related functions; one is selected via a parameter/flag</td><td><code>doOperation(type)</code> — a switch statement selects create/read/update/delete based on the <code>type</code> parameter</td></tr>
+    <tr><td>Temporal</td><td>3</td><td>Elements are grouped because they happen at the same time (during the same phase of execution)</td><td><code>systemInitialize()</code> — opens log files, sets configuration flags, connects to database, loads cache &mdash; all done at startup</td></tr>
+    <tr><td>Procedural</td><td>4</td><td>Elements are grouped because they follow a sequential procedure, though they don&apos;t share data</td><td><code>processOrder()</code> — calls <code>validatePayment()</code>, <code>checkInventory()</code>, <code>shipOrder()</code> in sequence; no data passed between them</td></tr>
+    <tr><td>Communicational</td><td>5</td><td>Elements operate on the same input data or produce the same output data</td><td><code>updateEmployeeRecord()</code> — modifies name, salary, and department fields in a single database record</td></tr>
+    <tr><td>Sequential</td><td>6</td><td>Output of one element becomes the input to the next element within the module</td><td><code>parseInput()</code> &rarr; <code>validateData()</code> &rarr; <code>saveToDB()</code> — each step feeds the next</td></tr>
+    <tr><td>Functional</td><td>Best (7)</td><td>All elements contribute to a single, well-defined function with a single objective</td><td><code>calculateIncomeTax(income, deductions)</code> — does exactly one thing: computes tax. All internal operations serve that single purpose.</td></tr>
+  </table>
+
+  <p><strong>Detailed explanation of each cohesion type:</strong></p>
+  <ul>
+    <li><strong>Coincidental:</strong> The worst form. Elements are thrown together in the same module because the programmer was "too lazy" to create separate modules. Such modules are completely non-reusable and impossible to understand in isolation. Common in poorly maintained legacy systems.</li>
+    <li><strong>Logical:</strong> Slightly better, but still poor. A logical module combines related functions selectable by a flag. The problem is that the module is often large (handling many cases) and the interface is cluttered with parameters only relevant to some cases. Testing becomes difficult because the module has many execution paths.</li>
+    <li><strong>Temporal:</strong> All activities related in time (initialization, cleanup, shutdown). While organizationally convenient, temporal modules often mix unrelated operations that just happen to run at the same time. A change in one initialization step can affect unrelated steps.</li>
+    <li><strong>Procedural:</strong> The module follows a sequence but doesn&apos;t share data. This is common in batch processing. The weakness is that the sequence might change based on business rules, and unrelated operations are forced into a fixed order.</li>
+    <li><strong>Communicational:</strong> Operations share data but are not necessarily sequential. For example, a "customer report" module that computes total sales, average order value, and top products — all from the same sales data. Good but could be further decomposed.</li>
+    <li><strong>Sequential:</strong> Strong cohesion because there is a clear data flow. However, if the intermediate data is not really needed (e.g., you could compute the final result directly), the module might be artificially coupling steps that could be separate.</li>
+    <li><strong>Functional:</strong> The ideal. The module does exactly one thing and does it completely. The operations are indivisible &mdash; you cannot meaningfully split the module into smaller pieces that each perform part of the same function.</li>
+  </ul>
+
+  <div class="trick-box">
+    <strong> Trick to Remember — Cohesion Types (Worst to Best):</strong>
+    <p><strong>"Cows Love To Play Chess So Fun"</strong></p>
+    <ul>
+      <li><strong>C</strong> — Coincidental</li>
+      <li><strong>L</strong> — Logical</li>
+      <li><strong>T</strong> — Temporal</li>
+      <li><strong>P</strong> — Procedural</li>
+      <li><strong>C</strong> — Communicational</li>
+      <li><strong>S</strong> — Sequential</li>
+      <li><strong>F</strong> — Functional</li>
+    </ul>
+  </div>
+
+  <h3>5.2 Coupling (Types from Worst to Best)</h3>
+  <p>Coupling measures the degree of <strong>interdependence</strong> between modules. Lower coupling is always better because changes in one module are less likely to affect others. Six levels are recognized, from worst to best:</p>
+
+  <table>
+    <tr><th>Type</th><th>Rank</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Content</td><td>Worst (1)</td><td>One module directly modifies internal data or control flow of another module</td><td>Module A uses pointer arithmetic to access a private variable in Module B&apos;s memory space; <code>goto</code> into another module&apos;s code</td></tr>
+    <tr><td>Common</td><td>2</td><td>Modules share a global data area (global variables)</td><td>Two modules read/write the same global <code>config</code> variable or global database connection</td></tr>
+    <tr><td>External</td><td>3</td><td>Modules share an externally imposed data format, protocol, or device interface</td><td>Both modules must parse the same fixed XML file format; if the format changes, both must change</td></tr>
+    <tr><td>Control</td><td>4</td><td>One module passes control flags or parameters to another to influence its behavior</td><td><code>doOperation(flag, data)</code> — the flag tells the callee which operation to perform, making the caller dependent on the callee&apos;s internal logic</td></tr>
+    <tr><td>Stamp (Data-Structured)</td><td>5</td><td>Modules share a composite data structure but only use a subset of its fields</td><td>Passing an entire <code>Employee</code> object to <code>printNameLabel()</code> when only the <code>name</code> field is needed</td></tr>
+    <tr><td>Data</td><td>Best (6)</td><td>Modules communicate only via simple atomic data parameters (scalars or well-defined types)</td><td><code>addProduct(String name, double price, int qty)</code> — all parameters are simple values; no shared structures</td></tr>
+  </table>
+
+  <p><strong>Detailed explanation of each coupling type:</strong></p>
+  <ul>
+    <li><strong>Content coupling:</strong> The worst form. One module directly accesses the internal data or code of another. In modern languages, this is prevented by access modifiers (private, protected, etc.), but it can still occur through reflection, pointer arithmetic, or <code>friend</code> declarations in C++. Content coupling makes modules completely dependent on each other&apos;s internal structure &mdash; changing one module&apos;s internals will break the other. This should never be allowed in production code.</li>
+    <li><strong>Common coupling:</strong> Multiple modules share a global data area. While convenient, global variables create invisible dependencies. Any module can modify the global, potentially corrupting data used by all other modules. Debugging becomes a nightmare because the source of corruption could be anywhere in the codebase. Limited use of globals (e.g., true constants) is acceptable, but mutable globals should be avoided.</li>
+    <li><strong>External coupling:</strong> Modules are coupled to external artifacts like file formats, communication protocols, or device interfaces. While sometimes unavoidable (e.g., two modules process the same CSV file), external coupling makes the system fragile to changes in external formats. Using adapters or translation layers can mitigate this.</li>
+    <li><strong>Control coupling:</strong> A caller passes a control flag that determines the callee&apos;s behavior. This violates the principle that a module should know <em>what</em> to do, not <em>how</em> to do it. It also creates a telltale sign of poor decomposition: a flag parameter that splits the callee into multiple logical functions. Better: split into separate functions and let the caller decide which to call.</li>
+    <li><strong>Stamp coupling:</strong> Passing a composite data structure when only part of it is needed. This creates a dependency on the entire structure&apos;s definition; if the structure changes (even fields the callee doesn&apos;t use), the callee must be recompiled. Better: pass only the required fields as individual parameters.</li>
+    <li><strong>Data coupling:</strong> The ideal form. Modules communicate only through simple data parameters. The interface reveals only what the module needs, and changes in one module&apos;s internals never affect the other as long as the parameter contracts remain the same.</li>
+  </ul>
+
+  <div class="trick-box">
+    <strong> Trick to Remember — Coupling Types (Worst to Best):</strong>
+    <p><strong>"Cats Can Eat Cod So Sweet"</strong></p>
+    <ul>
+      <li><strong>C</strong> — Content (worst)</li>
+      <li><strong>C</strong> — Common</li>
+      <li><strong>E</strong> — External</li>
+      <li><strong>C</strong> — Control</li>
+      <li><strong>S</strong> — Stamp</li>
+      <li><strong>D</strong> — Data (best)</li>
+    </ul>
+  </div>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cohesion_vs_coupling.svg" alt="Cohesion vs Coupling comparison" loading="lazy">
+    <div class="caption">Figure: The ideal design zone — high cohesion with low coupling</div>
+  </div>
+
+  <h3>5.3 Real Design Comparison</h3>
+  <table>
+    <tr><th>Attribute</th><th>Poor Design (Low Cohesion, High Coupling)</th><th>Good Design (High Cohesion, Low Coupling)</th></tr>
+    <tr><td>Module Example</td><td><code>ProcessAll()</code> — validates, computes tax, sends email, logs</td><td><code>validateOrder()</code>, <code>computeTax()</code>, <code>sendInvoice()</code>, <code>logActivity()</code></td></tr>
+    <tr><td>Coupling</td><td>Content / Common — global variables, direct data manipulation</td><td>Data coupling — simple parameter passing</td></tr>
+    <tr><td>Testability</td><td>Hard — one change breaks many tests</td><td>Easy — each module tested in isolation</td></tr>
+    <tr><td>Maintainability</td><td>Low — fixing one bug introduces three new ones</td><td>High — changes are localized</td></tr>
+    <tr><td>Reusability</td><td>Near zero</td><td>High — modules are self-contained</td></tr>
+  </table>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>In 2016, a <strong>WhatsApp backdoor</strong> controversy arose because one module (message encryption) shared internal state (the session key) with a reporting module via a global variable (Content coupling). This allowed a theoretical attacker to force re-encryption of messages. If the encryption module had used Data coupling (only outputting ciphertext), the attack vector wouldn&apos;t exist. <strong>Lesson:</strong> Tight coupling creates attack surfaces.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Why is high cohesion + low coupling considered the holy grail of design?</p>
+    <p><span class="a">A:</span> High cohesion means each module has a focused purpose (easy to understand, test, maintain). Low coupling means changes in one module rarely require changes in others (resilient to change). Together, they yield software that is adaptable, testable, and robust. This principle holds for entire architectures (microservices) as well as individual classes.</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=4Kw3B0aQkFs" target="_blank" rel="noopener"> Cohesion &amp; Coupling</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=3_mQKZ0N6N8" target="_blank" rel="noopener"> Cohesion &amp; Coupling (Hindi)</a></p>
+</div>
+
+<!-- ===== 6. DESIGN MODEL & DESIGN DOCUMENTS ===== -->
+<div class="section">
+  <h2><span class="num">7</span> Design Model &amp; Design Documents</h2>
+
+  <h3>6.1 The Design Model</h3>
+  <p>The design model represents the software at different levels of abstraction. It comprises four distinct views, each serving a specific purpose:</p>
+  <ul>
+    <li><strong>Data Design:</strong> Translates the data dictionary and ER model from analysis into concrete data structures, database schemas (tables, indexes, constraints), and file formats. Uses class diagrams to represent persistent entities.</li>
+    <li><strong>Architectural Design:</strong> Defines the high-level structure using component diagrams, deployment diagrams, and package diagrams. Shows how subsystems interact and how they map to hardware nodes.</li>
+    <li><strong>Interface Design:</strong> Specifies the internal and external interfaces. Includes sequence diagrams (inter-module communication), UI wireframes/mockups (human-computer interface), and API specifications (application programming interface).</li>
+    <li><strong>Component Design:</strong> Provides the detailed internal view of each module/class: full class diagrams with methods, attributes, and visibility; state machine diagrams (for stateful components); and pseudocode/flowcharts for critical algorithms.</li>
+  </ul>
+  <p>The design model is not a single document; it is a <strong>collection of models</strong> that together provide a complete view of the system. Each model is related &mdash; for example, an architectural component diagram identifies components that are then detailed in class diagrams, and those class attributes are realized as database columns in the data design.</p>
+
+  <h3>6.2 UML Diagrams in Design</h3>
+  <p>The Unified Modeling Language (UML) is the standard notation for documenting software designs. Key diagrams used:</p>
+  <table>
+    <tr><th>Diagram Type</th><th>Purpose</th><th>Design Phase</th></tr>
+    <tr><td>Class Diagram</td><td>Structure of classes, attributes, methods, relationships</td><td>Data + Component Design</td></tr>
+    <tr><td>Sequence Diagram</td><td>Interaction flow between objects over time</td><td>Interface Design</td></tr>
+    <tr><td>Component Diagram</td><td>Physical components and their dependencies</td><td>Architectural Design</td></tr>
+    <tr><td>Deployment Diagram</td><td>Physical deployment on hardware nodes</td><td>Deployment Design</td></tr>
+    <tr><td>State Machine Diagram</td><td>Lifecycle of an object (states, transitions)</td><td>Component Design</td></tr>
+    <tr><td>Activity Diagram</td><td>Workflow and business process flows</td><td>Architectural Design</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/UML_diagrams.svg" alt="UML Diagrams overview" loading="lazy">
+    <div class="caption">Figure: Overview of UML diagram types used in software design</div>
+  </div>
+
+  <h3>6.3 Design Documents (SDD)</h3>
+  <p>A <strong>Software Design Document (SDD)</strong> is a written specification that captures all design decisions. The SDD serves as a communication tool among stakeholders, a baseline for design reviews, and a reference for implementers and maintainers. The IEEE 1016 standard recommends the following structure:</p>
+  <ol>
+    <li><strong>Introduction</strong> — Purpose, scope, definitions, acronyms, references to related documents</li>
+    <li><strong>Architectural Design</strong> — System context diagram, decomposition into subsystems, hardware/software mapping, architectural styles used</li>
+    <li><strong>Detailed Design</strong> — Component descriptions (name, responsibility, interface signatures), data structures, algorithms, error handling strategies</li>
+    <li><strong>User Interface Design</strong> — Screen layouts, navigation flows, input validation rules, help system design</li>
+    <li><strong>Database Design</strong> — Schema (tables, views, indexes), relationships (ERD), stored procedures, access patterns and transactions</li>
+    <li><strong>Constraints &amp; Assumptions</strong> — Performance requirements (response time, throughput), memory constraints, security requirements, platform dependencies</li>
+  </ol>
+
+  <h3>6.4 Design Reviews</h3>
+  <p>Design quality is ensured through systematic review processes. Two common types:</p>
+  <ul>
+    <li><strong>Design Walkthrough:</strong> An informal presentation of the design to the team. The designer explains the design, and team members ask questions and suggest improvements. No formal records; used early in design.</li>
+    <li><strong>Formal Design Review:</strong> A structured meeting with a prepared agenda, specific roles (presenter, reviewers, recorder), and documented findings. The review checklist includes: correctness (does it meet requirements?), consistency (are all models aligned?), completeness (are all requirements addressed?), and quality (high cohesion, low coupling?).</li>
+  </ul>
+  <p>The design review should be conducted <strong>before</strong> coding begins. Major defects found during design review cost 10&times; less to fix than defects found during testing (the 1:10:100 rule).</p>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How detailed should a design document be?</p>
+    <p><span class="a">A:</span> Enough that a competent programmer can implement it without needing to consult the original designer. For the compiler/intermediate course level, an SDD should include class diagrams, sequence diagrams for key scenarios, interface signatures, and critical algorithms.</p>
+  </div>
+
+  <div class="hack">
+    <strong> Real-World Hacker View</strong>
+    <p>The <strong>Marriott / Starwood data breach (2018)</strong> — 500 million guest records stolen &mdash; was partially attributed to undocumented third-party components. The design model didn&apos;t capture the full dependency graph, so when a vendor component had a known vulnerability, nobody knew it was present. <strong>Lesson:</strong> A complete design document is a security asset. If you don&apos;t know what&apos;s in your system, you can&apos;t defend it.</p>
+  </div>
+
+  <p><a class="video-link" href="https://www.youtube.com/watch?v=OkC7HKtiZC0" target="_blank" rel="noopener"> Design Documents</a><a class="video-link hindi" href="https://www.youtube.com/watch?v=Gm3T5o7zKMg" target="_blank" rel="noopener"> UML &amp; Design Model (Hindi)</a></p>
+</div>
+
+<!-- ===== 7. APPLICATIONS ===== -->
+<div class="section">
+  <h2><span class="num">8</span> Applications of Design Fundamentals</h2>
+  <ul>
+    <li><strong>Microservices Architecture:</strong> The ultimate expression of high cohesion and low coupling. Each service owns exactly one business capability (functional cohesion) and communicates with other services via REST/gRPC with simple data contracts (data coupling). This allows independent deployment, scaling, and team ownership.</li>
+    <li><strong>Layered Enterprise Applications:</strong> Classic application of horizontal partitioning. The presentation layer (UI), business logic layer (rules/validation), and persistence layer (database) each hide their internal implementations behind interfaces. Changes to the database (e.g., migrating from MySQL to PostgreSQL) only affect the persistence layer.</li>
+    <li><strong>Embedded Systems (e.g., ABS Braking):</strong> Stepwise refinement from system level (Anti-lock Braking System) through subsystems (sensor reading, actuator control, fault monitoring) down to individual hardware register operations. Information hiding protects safety-critical modules from accidental corruption.</li>
+    <li><strong>Mobile App Development:</strong> Clean modular design separates networking (REST/GraphQL clients), local persistence (SQLite/Room), UI rendering (ViewModels/Compose), and analytics/logging. Each module can be tested independently &mdash; you can test the database module with mock data without needing a network.</li>
+    <li><strong>Game Engines:</strong> Highly cohesive subsystems for physics (collision detection, rigid body dynamics), rendering (DirectX/OpenGL, shaders), audio (mixer, spatial audio), and input (keyboard, mouse, controller). These communicate through a well-defined game loop interface with data coupling (simple position/state updates each frame).</li>
+    <li><strong>DevOps Pipelines:</strong> Each CI/CD stage (build, unit test, integration test, security scan, deploy) is a cohesive module. Stages are coupled only through artifact repositories (a form of data coupling). If one stage fails, earlier stages don&apos;t need to re-run because they are independently cached.</li>
+    <li><strong>Compiler Design:</strong> The classic pipe-and-filter architecture: lexical analysis &rarr; syntax analysis &rarr; semantic analysis &rarr; intermediate code generation &rarr; optimization &rarr; code generation. Each phase is a cohesive module; coupling is through well-defined intermediate representations (tokens, AST, IR).</li>
+    <li><strong>Healthcare / FDA-Regulated Software:</strong> Information hiding is critical. Patient data, dosage calculations, and device control algorithms must be strictly separated. The &ldquo;protection&rdquo; property of modularity ensures that a bug in the reporting module cannot corrupt dosage computation.</li>
+  </ul>
+</div>
+
+<!-- ===== 8. COHESION & COUPLING REFERENCE TABLE ===== -->
+<div class="section">
+  <h2><span class="num">9</span> Cohesion &amp; Coupling Levels — Quick Reference</h2>
+
+  <h3>Cohesion Levels (Higher &rarr; Better)</h3>
+  <table>
+    <tr><th>Level</th><th>Type</th><th>Memonic Word</th><th>Quality</th></tr>
+    <tr><td>1 (Worst)</td><td>Coincidental</td><td><strong>C</strong>ows</td><td>Random grouping; avoid</td></tr>
+    <tr><td>2</td><td>Logical</td><td><strong>L</strong>ove</td><td>Poor; hard to test</td></tr>
+    <tr><td>3</td><td>Temporal</td><td><strong>T</strong>o</td><td>Weak; time-based grouping</td></tr>
+    <tr><td>4</td><td>Procedural</td><td><strong>P</strong>lay</td><td>Moderate; sequential steps</td></tr>
+    <tr><td>5</td><td>Communicational</td><td><strong>C</strong>hess</td><td>Good; shared data focus</td></tr>
+    <tr><td>6</td><td>Sequential</td><td><strong>S</strong>o</td><td>Very good; output &rarr; input</td></tr>
+    <tr><td>7 (Best)</td><td>Functional</td><td><strong>F</strong>un</td><td>Excellent; single purpose</td></tr>
+  </table>
+
+  <h3>Coupling Levels (Lower &rarr; Better)</h3>
+  <table>
+    <tr><th>Level</th><th>Type</th><th>Memonic Word</th><th>Quality</th></tr>
+    <tr><td>1 (Worst)</td><td>Content</td><td><strong>C</strong>ats</td><td>Direct data manipulation; never use</td></tr>
+    <tr><td>2</td><td>Common</td><td><strong>C</strong>an</td><td>Global variables; avoid</td></tr>
+    <tr><td>3</td><td>External</td><td><strong>E</strong>at</td><td>External format dependency; minimize</td></tr>
+    <tr><td>4</td><td>Control</td><td><strong>C</strong>od</td><td>Flag passing; reduce</td></tr>
+    <tr><td>5</td><td>Stamp</td><td><strong>S</strong>o</td><td>Data structure passing; refactor</td></tr>
+    <tr><td>6 (Best)</td><td>Data</td><td><strong>D</strong>elicious</td><td>Simple parameter passing; ideal</td></tr>
+  </table>
+</div>
+
+<!-- ===== 9. QUICK RECAP TABLE ===== -->
+<div class="section">
+  <h2><span class="num">10</span> Quick Recap — Unit 4 at a Glance</h2>
+  <table>
+    <tr><th>Topic</th><th>Key Point</th><th>Relation</th></tr>
+    <tr><td>Design Process</td><td>5 steps: Data &rarr; Architecture &rarr; Interface &rarr; Component &rarr; Deployment</td><td>Translates requirements &rarr; blueprint</td></tr>
+    <tr><td>Abstraction</td><td>Hide details; expose essentials (procedural, data, control)</td><td>Enables information hiding</td></tr>
+    <tr><td>Refinement</td><td>Top-down stepwise decomposition (Wirth)</td><td>Complements abstraction</td></tr>
+    <tr><td>Modularity</td><td>Independent, named modules; decomposability + composability</td><td>Enables team work + reuse</td></tr>
+    <tr><td>Control Hierarchy</td><td>Depth, width, fan-in, fan-out</td><td>Visualizes module control structure</td></tr>
+    <tr><td>Partitioning</td><td>Horizontal (layers) vs Vertical (slices)</td><td>Manages complexity</td></tr>
+    <tr><td>Information Hiding</td><td>Hide internals; communicate via interfaces</td><td>Localizes change + security</td></tr>
+    <tr><td>Cohesion</td><td>7 types (Coincidental &rarr; Functional)</td><td>Intra-module quality</td></tr>
+    <tr><td>Coupling</td><td>6 types (Content &rarr; Data)</td><td>Inter-module dependency</td></tr>
+    <tr><td>Design Model</td><td>Data, architectural, interface, component models (UML)</td><td>Complete design representation</td></tr>
+    <tr><td>SDD</td><td>IEEE 1016: Architecture + Detailed Design + UI + DB</td><td>Official design documentation</td></tr>
+  </table>
+</div>
+
+<!-- ===== 10. SUMMARY ===== -->
+<div class="section">
+  <h2><span class="num">11</span> Summary Box</h2>
+  <div class="summary-box">
+    <strong> Unit 4 — Key Takeaways</strong>
+    <ul>
+      <li>Software design is a <strong>multi-step process</strong> (data &rarr; architecture &rarr; interface &rarr; component &rarr; deployment) that produces a blueprint for coding.</li>
+      <li><strong>Abstraction, refinement, modularity</strong> are foundational concepts that reduce complexity and enable teamwork.</li>
+      <li><strong>Software architecture</strong> defines the system&apos;s high-level structure: control hierarchy, partitioning, and data organization.</li>
+      <li><strong>Information hiding</strong> (Parnas) encapsulates module internals behind stable interfaces, enhancing changeability and security.</li>
+      <li><strong>High cohesion + low coupling</strong> is the golden rule: aim for functional cohesion and data coupling.</li>
+      <li><strong>Cohesion types</strong> from worst to best: Coincidental, Logical, Temporal, Procedural, Communicational, Sequential, Functional.</li>
+      <li><strong>Coupling types</strong> from worst to best: Content, Common, External, Control, Stamp, Data.</li>
+      <li>The <strong>Design Model</strong> uses UML diagrams (class, sequence, component, deployment) to capture all design views.</li>
+      <li>A <strong>Software Design Document (SDD)</strong> based on IEEE 1016 records all design decisions for implementation and maintenance.</li>
+      <li><strong>Bad design has real security consequences</strong> — from Equifax to Heartbleed to SolarWinds, poor modularity and tight coupling amplify cyber risk.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 11. ADVANCED QUESTIONS ===== -->
+<div class="section">
+  <h2><span class="num">12</span> Advanced Questions (A1–A10)</h2>
+
+  <div class="qa">
+    <p><span class="q">A1:</span> Explain why &ldquo;high cohesion and low coupling&rdquo; is desirable in software design.</p>
+    <p><span class="a">Ans:</span> High cohesion ensures each module has a single, focused responsibility &mdash; making it easier to understand, test, and maintain. Low coupling minimizes dependencies between modules, so a change in one module has minimal ripple effects. Together, they improve readability, reusability, maintainability, and testability. This principle scales from classes to microservices.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A2:</span> Compare and contrast abstraction and refinement.</p>
+    <p><span class="a">Ans:</span> <strong>Abstraction</strong> is a bottom-up or top-down mechanism for hiding unnecessary detail; it defines <em>what</em> a component does (the interface). <strong>Refinement</strong> is a top-down process that decomposes a high-level specification into lower-level steps; it defines <em>how</em> the component achieves its function. Abstraction suppresses detail; refinement adds detail. They are complementary: abstraction helps design interfaces early; refinement helps elaborate internals.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A3:</span> Distinguish between horizontal and vertical partitioning with examples.</p>
+    <p><span class="a">Ans:</span> <strong>Horizontal partitioning</strong> splits the system into layers by function (e.g., UI layer &rarr; API layer &rarr; DB layer). Example: A three-tier web app. <strong>Vertical partitioning</strong> splits the system into end-to-end feature slices (e.g., Product Catalog, Shopping Cart, Payments). Example: In microservices, each service owns its data + logic end-to-end.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A4:</span> What is the significance of fan-in and fan-out in a structure chart?</p>
+    <p><span class="a">Ans:</span> <strong>Fan-in</strong> = number of modules calling a given module. High fan-in suggests a utility module (good reuse). <strong>Fan-out</strong> = number of modules called by a given module. High fan-out suggests a complex coordinator module (may need refactoring). The ideal is moderate fan-in (reuse) with fan-out &le; 7 &plusmn; 2 (Miller&apos;s law).</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A5:</span> Explain the 1:10:100 rule in the context of software design.</p>
+    <p><span class="a">Ans:</span> The rule states that the cost of fixing a defect increases by an order of magnitude at each stage: $1 if caught in design, $10 if caught in testing, $100 if caught in production. This underscores the importance of thorough design review before coding begins.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A6:</span> How does information hiding improve software security?</p>
+    <p><span class="a">Ans:</span> By hiding internal data structures and implementation details, modules expose only a minimal interface. This prevents other modules (including compromised or malicious ones) from directly accessing sensitive data or invoking internal functions. Attackers must first break through the module interface, greatly increasing the difficulty of exploitation.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A7:</span> Give an example where content coupling might occur accidentally in C/C++ and explain why it&apos;s dangerous.</p>
+    <p><span class="a">Ans:</span> Using <code>friend</code> classes in C++ or declaring <code>extern</code> global variables in C creates content coupling. Example: <code>extern int password_hash;</code> declared in multiple files. Danger: any module can overwrite the hash, bypassing authentication. It makes debugging extremely hard because the corruption source is not localized.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A8:</span> What is the difference between stamp coupling and data coupling? Provide a Java example.</p>
+    <p><span class="a">Ans:</span> <strong>Stamp coupling:</strong> Passing an entire object when only some fields are used. Example: <code>printReport(Employee e)</code> when only <code>e.getName()</code> is used. <strong>Data coupling:</strong> Passing only what&apos;s needed. Example: <code>printReport(String name)</code>. Data coupling is better because it reduces unintended dependencies on unused parts of the object.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A9:</span> Describe the role of the Software Design Document (SDD) in large projects.</p>
+    <p><span class="a">Ans:</span> The SDD serves as the single source of truth for design decisions. It allows new team members to understand the system quickly, provides a basis for design reviews, and documents rationale for future maintainers. In regulated industries (healthcare, aviation, finance), the SDD is a deliverable required for compliance (e.g., FDA, FAA, PCI-DSS).</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">A10:</span> Can a module have both high cohesion and high coupling? Is this desirable?</p>
+    <p><span class="a">Ans:</span> Yes, possible but undesirable. Example: A <code>StringUtils</code> module with high functional cohesion (only string operations) but it accesses 10 global data structures (common coupling). While the module is internally focused, its high coupling means changes to any global structure break it. The goal is <strong>high cohesion AND low coupling</strong> simultaneously.</p>
+  </div>
+</div>
+
+<!-- ===== 12. TRICKS TO REMEMBER ===== -->
+<div class="section">
+  <h2><span class="num">13</span> Tricks to Remember</h2>
+
+  <div class="trick-box">
+    <strong> Mnemonic for Cohesion Types (Worst to Best):</strong>
+    <p>&ldquo;<strong>C</strong>ows <strong>L</strong>ove <strong>T</strong>o <strong>P</strong>lay <strong>C</strong>hess <strong>S</strong>o <strong>F</strong>un&rdquo;</p>
+    <ul>
+      <li><strong>C</strong>oincidental (worst) &rarr; <strong>L</strong>ogical &rarr; <strong>T</strong>emporal &rarr; <strong>P</strong>rocedural &rarr; <strong>C</strong>ommunicational &rarr; <strong>S</strong>equential &rarr; <strong>F</strong>unctional (best)</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong> Mnemonic for Coupling Types (Worst to Best):</strong>
+    <p>&ldquo;<strong>C</strong>ats <strong>C</strong>an <strong>E</strong>at <strong>C</strong>od <strong>S</strong>o <strong>D</strong>elicious&rdquo;</p>
+    <ul>
+      <li><strong>C</strong>ontent (worst) &rarr; <strong>C</strong>ommon &rarr; <strong>E</strong>xternal &rarr; <strong>C</strong>ontrol &rarr; <strong>S</strong>tamp &rarr; <strong>D</strong>ata (best)</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong> Design Process Steps:</strong>
+    <p>&ldquo;<strong>D</strong>ogs <strong>A</strong>re <strong>I</strong>ncredibly <strong>C</strong>ute <strong>D</strong>ogs&rdquo; &rarr; <strong>D</strong>ata &rarr; <strong>A</strong>rchitecture &rarr; <strong>I</strong>nterface &rarr; <strong>C</strong>omponent &rarr; <strong>D</strong>eployment</p>
+  </div>
+
+  <div class="trick-box">
+    <strong> Golden Rule:</strong>
+    <p>&ldquo;<strong>HCLC</strong>&rdquo; = <strong>H</strong>igh <strong>C</strong>ohesion, <strong>L</strong>ow <strong>C</strong>oupling &mdash; the mantra of every good designer.</p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="header" style="border-top:1px solid #334155;border-bottom:none;margin-top:40px;padding:24px 0;">
+  <p style="color:#64748b;font-size:13px;">
+    <strong>References:</strong> Pressman, R. S. — Software Engineering: A Practitioner&apos;s Approach (6th Ed) &bull;
+    Mall, R. — Fundamentals of Software Engineering (4th Ed) &bull;
+    Sommerville, I. — Software Engineering (9th Ed) &bull;
+    Parnas, D. L. — "On the Criteria To Be Used in Decomposing Systems into Modules" (1972)
+  </p>
+  <p style="color:#475569;font-size:12px;margin-top:6px;">
+    IT3502 Software Engineering &bull; Unit 4: Design Fundamentals &bull; B.Tech IT Semester 5
+  </p>
+</div>
+
+</div>
+
+</body>
+</html>

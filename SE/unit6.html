@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 — Software Testing Techniques & Strategies | Software Engineering</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; line-height: 1.7; min-height: 100vh; }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+.header { text-align: center; padding: 48px 0 32px; border-bottom: 1px solid #334155; margin-bottom: 40px; }
+.header h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header p { color: #94a3b8; margin-top: 8px; }
+.header .badge { display: inline-block; background: #1e40af; color: #93c5fd; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; margin-bottom: 28px; transition: box-shadow 0.2s; }
+.section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size: 22px; font-weight: 700; color: #60a5fa; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #1e40af; border-radius: 8px; font-size: 14px; color: #fff; flex-shrink: 0; }
+.section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+.section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+.section p { color: #cbd5e1; margin-bottom: 10px; }
+.section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+.section li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 10px; overflow: hidden; font-size: 14px; }
+th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2a42; }
+tr:nth-child(even) td { background: #1a2538; }
+.example { background: linear-gradient(135deg, #0f2e1a, #0a1f12); border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.example strong { color: #86efac; }
+.highlight { background: linear-gradient(135deg, #2e1f0a, #1f1508); border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.highlight strong { color: #fcd34d; }
+.hack { background: linear-gradient(135deg, #2a0f0f, #1a0808); border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.hack strong { color: #fca5a5; }
+.video-link { display: inline-flex; align-items: center; gap: 6px; background: #312e81; color: #a5b4fc; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s; }
+.video-link:hover { background: #4338ca; color: #e0e7ff; }
+.video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+.video-link.hindi:hover { background: #6d28d9; }
+.qa { background: linear-gradient(135deg, #1a1a2e, #16213e); border-left: 4px solid #818cf8; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.qa strong { color: #a5b4fc; }
+.qa .q { color: #fbbf24; font-weight: 600; }
+.qa .a { color: #86efac; }
+.summary-box { background: linear-gradient(135deg, #1e1b4b, #172554); border: 1px solid #4338ca; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.summary-box strong { color: #a5b4fc; }
+.summary-box ul { margin: 6px 0 0 16px; }
+.summary-box li { color: #c7d2fe; }
+.trick-box { background: linear-gradient(135deg, #2e1f0a, #1f1508); border: 1px solid #f59e0b; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.trick-box strong { color: #fcd34d; }
+.trick-box ul { margin: 6px 0 0 16px; }
+.trick-box li { color: #c7d2fe; }
+.diagram { text-align: center; margin: 16px 0; }
+.diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+.diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+.img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.img-row .diagram { flex: 1; min-width: 250px; }
+.code { background: #0f172a; padding: 14px 18px; border-radius: 8px; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 13px; overflow-x: auto; margin: 10px 0; border: 1px solid #334155; color: #e2e8f0; }
+.code .kw { color: #c084fc; }
+.code .fn { color: #60a5fa; }
+.code .str { color: #86efac; }
+.code .cm { color: #64748b; }
+.code .num { color: #fbbf24; }
+@media (max-width: 600px) { .container { padding: 16px; } .section { padding: 20px; } table { font-size: 12px; } th, td { padding: 6px 8px; } .diagram img, .diagram svg { max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Unit 6: Software Testing Techniques &amp; Strategies</h1>
+  <p>IT3502 — Software Engineering &bull; B.Tech IT, Semester 5</p>
+  <span class="badge">07 Hours &bull; CO4</span>
+</div>
+
+<div class="section">
+  <h2><span class="num">1</span> Software Testing Fundamentals</h2>
+  <p><strong>Software testing</strong> is the process of executing a program with the intent of finding errors. It is a critical element of software quality assurance and represents the ultimate review of specification, design, and coding. According to <strong>Pressman</strong>, testing is the process of exercising a program with the specific intent of finding defects prior to delivery.</p>
+
+  <h3>Key Testing Principles (Myers' Seven Principles)</h3>
+  <ol>
+    <li><strong>Testing shows presence of defects</strong> — cannot prove absence of bugs</li>
+    <li><strong>Exhaustive testing is impossible</strong> — complete testing of all inputs/conditions is infeasible</li>
+    <li><strong>Early testing</strong> — testing activities should begin as early as possible in SDLC</li>
+    <li><strong>Defect clustering</strong> — a small number of modules contain most defects (Pareto: 80% of bugs in 20% of code)</li>
+    <li><strong>Pesticide paradox</strong> — repeated execution of same tests yields no new defects; tests must be reviewed/updated</li>
+    <li><strong>Testing is context dependent</strong> — different testing methods for different application types</li>
+    <li><strong>Absence-of-errors fallacy</strong> — building the wrong system correctly is still failure</li>
+  </ol>
+
+  <h3>Test Case Design</h3>
+  <p>A <strong>test case</strong> is a set of conditions under which a tester determines whether a software application works correctly. Each test case includes: a unique identifier, preconditions, input data, execution steps, expected results, actual results, and pass/fail status.</p>
+
+  <div class="example">
+    <strong>Test Case Example — Login Form</strong><br>
+    <strong>Test ID:</strong> TC_LGN_001<br>
+    <strong>Title:</strong> Verify successful login with valid credentials<br>
+    <strong>Precondition:</strong> User is registered with email "user@example.com" and password "Pass@123"<br>
+    <strong>Steps:</strong> 1. Open login page 2. Enter email 3. Enter password 4. Click Submit<br>
+    <strong>Expected:</strong> Redirect to dashboard with welcome message<br>
+    <strong>Actual:</strong> (to be filled during execution)<br>
+    <strong>Status:</strong> Pass / Fail
+  </div>
+
+  <h3>Verification vs Validation</h3>
+  <table>
+    <tr><th>Aspect</th><th>Verification</th><th>Validation</th></tr>
+    <tr><td>Focus</td><td>Are we building the product right?</td><td>Are we building the right product?</td></tr>
+    <tr><td>Activity</td><td>Static (reviews, inspections, walkthroughs)</td><td>Dynamic (execution-based testing)</td></tr>
+    <tr><td>Performed at</td><td>Early phases (SRS, design)</td><td>Later phases (after code is ready)</td></tr>
+    <tr><td>Objective</td><td>Check compliance with specification</td><td>Check customer's actual needs</td></tr>
+    <tr><td>Example</td><td>Code review, checklist inspection</td><td>User acceptance testing (UAT)</td></tr>
+  </table>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the goal of software testing?</span><br>
+    <strong>A:</strong> <span class="a">The goal is to find defects, ensure the software meets requirements, and build confidence in its quality. Testing cannot prove absence of bugs — it only shows their presence.</span>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the difference between a test case and a test scenario?</span><br>
+    <strong>A:</strong> <span class="a">A test scenario is a high-level description of what to test (e.g., "test login functionality"), while a test case is a detailed set of inputs, steps, and expected outputs for a specific condition.</span>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Software_testing_life_cycle.svg" alt="STLC" loading="lazy" style="max-height:300px">
+    <div class="caption">Software Testing Life Cycle (STLC)</div>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker / Real-World View — Therac-25 Radiation Overdose (1985–87)</strong><br>
+    The Therac-25 medical radiation therapy machine delivered massive radiation overdoses to patients due to software race conditions that were never properly tested. A <strong>race condition</strong> in the control software allowed the electron beam to fire in high-energy mode without the proper beam spreader in place. Six patients received fatal overdoses. <strong>Root cause:</strong> inadequate testing, no fault-tolerant design, and reuse of previously buggy software from Therac-20 without re-testing. <em>Lesson: Safety-critical systems demand exhaustive testing and formal verification.</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=Q1N7m6KFVvY" target="_blank"> Neso — Software Testing</a>
+  <a class="video-link" href="https://www.youtube.com/watch?v=VCm2qXce2mk" target="_blank"> Education 4u — Testing Intro</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=7pDtaV0I2Nw" target="_blank"> Gate Smashers — Testing Basics</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=8yHn4YF1FYw" target="_blank"> 5 Minutes Engineering — STLC</a>
+
+  <div class="summary-box">
+    <strong> Summary — Fundamentals</strong>
+    <ul>
+      <li>Testing reveals defects — cannot guarantee absence</li>
+      <li>Test case = ID + Input + Steps + Expected + Actual + Status</li>
+      <li>Verification = Correct build? ; Validation = Right product built?</li>
+      <li>Pareto principle: 80% defects concentrated in 20% code</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">2</span> White Box Testing</h2>
+  <p><strong>White box testing</strong> (also called glass box, structural, or clear box testing) uses the internal code structure to design test cases. The tester has access to the source code and designs tests to exercise specific paths, conditions, and loops.</p>
+
+  <h3>Statement Coverage</h3>
+  <p>Every executable statement is executed at least once. <em>Weakest</em> coverage metric.</p>
+  <div class="code">
+    <span class="kw">def</span> <span class="fn">check_score</span>(s):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> s >= 40:        <span class="cm"># Line 1</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Pass"</span>) <span class="cm"># Line 2</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Done"</span>)     <span class="cm"># Line 3</span>
+  </div>
+  <p><strong>Test for 100% statement coverage:</strong> <code>check_score(50)</code> executes lines 1, 2, 3.</p>
+
+  <h3>Branch / Decision Coverage</h3>
+  <p>Every possible branch (true/false) of each decision point is taken at least once. Stronger than statement coverage.</p>
+  <div class="code">
+    <span class="kw">def</span> <span class="fn">check_score</span>(s):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> s >= 40:        <span class="cm"># T/F branches</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Pass"</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">else</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Fail"</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="str">"Done"</span>)
+  </div>
+  <p><strong>Tests:</strong> <code>check_score(50)</code> (T-branch) and <code>check_score(30)</code> (F-branch).</p>
+
+  <h3>Path Coverage</h3>
+  <p>All possible paths through the code are tested. <em>Strongest</em> but often impractical due to path explosion (loops).</p>
+  <div class="code">
+    <span class="kw">def</span> <span class="fn">example</span>(a, b):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;x = 0<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> a > 0: x += 1   <span class="cm"># branch 1</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> b > 0: x += 1   <span class="cm"># branch 2</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> x
+  </div>
+  <p><strong>Paths:</strong> (T,T), (T,F), (F,T), (F,F) — 4 test cases needed. For loops with n iterations, paths = 2<sup>n</sup>.</p>
+
+  <h3>Basis Path Testing (McCabe's Cyclomatic Complexity)</h3>
+  <p>Cyclomatic complexity V(G) = E − N + 2 (edges − nodes + 2). It defines the number of <strong>linearly independent paths</strong> through the program. This is the minimum number of test cases needed for path coverage.</p>
+  <table>
+    <tr><th>Construct</th><th>Complexity Contribution</th></tr>
+    <tr><td>Sequential statements</td><td>+1</td></tr>
+    <tr><td><code>if-else</code></td><td>+1 per decision</td></tr>
+    <tr><td><code>while/for</code> loop</td><td>+1 per loop</td></tr>
+    <tr><td><code>case/switch</code> (n cases)</td><td>+n−1</td></tr>
+  </table>
+  <p><strong>Formula:</strong> V(G) = Number of regions + 1 = Number of predicates + 1</p>
+
+  <div class="example">
+    <strong> Example — Cyclomatic Complexity</strong><br>
+    For code with 3 <code>if-else</code> decisions = 3 predicates + 1 = <strong>4 independent paths</strong>.<br>
+    <strong>Test cases needed:</strong> 4 at minimum for basis path coverage.
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">Why is white-box testing important?</span><br>
+    <strong>A:</strong> <span class="a">It ensures internal code structure is valid, detects hidden errors (dead code, incorrect logic), and achieves thorough coverage metrics that black-box cannot guarantee.</span>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/White_box_testing.svg" alt="White Box Testing" loading="lazy" style="max-height:250px">
+    <div class="caption">White Box Testing — Internal code structure visibility</div>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — Buffer Overflow Exploits</strong><br>
+    White-box techniques are extensively used in <strong>penetration testing</strong> and <strong>exploit development</strong>. Ethical hackers analyze source code to find buffer overflows, format string vulnerabilities, and race conditions. The <strong>Morris Worm (1988)</strong> exploited a buffer overflow in <code>fingerd</code> — a classic failure of white-box coverage testing.
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=PAXPx-NiI64" target="_blank"> Neso — White Box Testing</a>
+  <a class="video-link" href="https://www.youtube.com/watch?v=ZENWNc5djCk" target="_blank"> Education 4u — White Box</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=7H96nftaRQY" target="_blank"> Gate Smashers — White Box</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=O91D_qpMbGM" target="_blank"> 5 Minutes — Cyclomatic Complexity</a>
+
+  <div class="summary-box">
+    <strong> Summary — White Box Testing</strong>
+    <ul>
+      <li>Statement coverage (weakest) → Branch coverage → Path coverage (strongest)</li>
+      <li>Cyclomatic complexity = minimum independent paths</li>
+      <li>Uses source code to design test cases</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">3</span> Black Box Testing</h2>
+  <p><strong>Black box testing</strong> (also called behavioural or specification-based testing) treats the software as a black box — inputs are given and outputs are verified against the specification. The internal code structure is <strong>not</strong> considered.</p>
+
+  <h3>Equivalence Partitioning (EP)</h3>
+  <p>The input domain is divided into <strong>equivalence classes</strong> such that testing one representative from each class is sufficient to catch errors from that class. Classes are valid (inside domain) and invalid (outside domain).</p>
+
+  <div class="example">
+    <strong> Example — Age Input (18–60 valid)</strong><br>
+    <strong>Valid class:</strong> 18 ≤ age ≤ 60 &rarr; Test with age = 30<br>
+    <strong>Invalid class (low):</strong> age &lt; 18 &rarr; Test with age = 10<br>
+    <strong>Invalid class (high):</strong> age &gt; 60 &rarr; Test with age = 70<br>
+    <strong>Non-numeric class:</strong> "abc" &rarr; Test with string input
+  </div>
+
+  <h3>Boundary Value Analysis (BVA)</h3>
+  <p>Errors often occur at <strong>boundaries</strong> of input ranges. BVA tests values at boundaries: min, min+1, nominal, max−1, max.</p>
+
+  <div class="example">
+    <strong> Example — Age Input (18–60)</strong><br>
+    Test values: <strong>17, 18, 19, 30, 59, 60, 61</strong><br>
+    <table>
+      <tr><th>Test Value</th><th>Boundary</th><th>Expected</th></tr>
+      <tr><td>17</td><td>Below min</td><td>Reject</td></tr>
+      <tr><td>18</td><td>Min boundary</td><td>Accept</td></tr>
+      <tr><td>19</td><td>Min + 1</td><td>Accept</td></tr>
+      <tr><td>30</td><td>Nominal</td><td>Accept</td></tr>
+      <tr><td>59</td><td>Max − 1</td><td>Accept</td></tr>
+      <tr><td>60</td><td>Max boundary</td><td>Accept</td></tr>
+      <tr><td>61</td><td>Above max</td><td>Reject</td></tr>
+    </table>
+  </div>
+
+  <h3>Decision Table Testing</h3>
+  <p>Used when actions depend on combinations of conditions. A decision table lists all possible condition combinations and corresponding actions.</p>
+  <table>
+    <tr><th>Condition / Rule</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th></tr>
+    <tr><td>Valid User?</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+    <tr><td>Valid Password?</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+    <tr><td><strong>Action: Login</strong></td><td>Allow</td><td>Deny</td><td>Deny</td><td>Deny</td></tr>
+  </table>
+
+  <h3>State Transition Testing</h3>
+  <p>Used for systems that change state based on events (e.g., login, elevator, ATM). Tests cover valid and invalid state transitions.</p>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">When should black-box testing be preferred?</span><br>
+    <strong>A:</strong> <span class="a">Black-box testing is preferred during system testing, acceptance testing, and when source code is unavailable (third-party components, APIs). It focuses on the specification and user perspective.</span>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Black_box_testing.svg" alt="Black Box Testing" loading="lazy" style="max-height:250px">
+    <div class="caption">Black Box Testing — No internal knowledge</div>
+  </div>
+
+  <div class="img-row">
+    <div class="diagram">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Equivalence_partitioning.svg" alt="Equivalence Partitioning" loading="lazy" style="max-height:180px">
+      <div class="caption">Equivalence Partitioning</div>
+    </div>
+    <div class="diagram">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boundary_value_analysis.svg" alt="Boundary Value Analysis" loading="lazy" style="max-height:180px">
+      <div class="caption">Boundary Value Analysis</div>
+    </div>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — OWASP &amp; Security Testing</strong><br>
+    Black-box security testing is the foundation of <strong>penetration testing</strong>. The OWASP Top 10 lists critical web app risks (SQLi, XSS, broken auth). Black-box testers use tools like <strong>Burp Suite</strong>, <strong>Nmap</strong>, and <strong>SQLMap</strong> without source code access. The <strong>Knight Capital $440M loss (2012)</strong> occurred due to untested boundary conditions in a trading algorithm — a BVA failure at scale.
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=Djf3hBzFrvY" target="_blank"> Neso — Black Box Testing</a>
+  <a class="video-link" href="https://www.youtube.com/watch?v=3EppgvfmUMg" target="_blank"> Education 4u — Black Box</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=Pl-UFQg7CAA" target="_blank"> Gate Smashers — Black Box</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=OWFXgYlOGhk" target="_blank"> 5 Minutes — EP &amp; BVA</a>
+
+  <div class="summary-box">
+    <strong> Summary — Black Box Testing</strong>
+    <ul>
+      <li>No code knowledge required — specification-based</li>
+      <li>EP: divide input into classes; test one per class</li>
+      <li>BVA: test boundary values (min, min+1, max−1, max)</li>
+      <li>Decision tables and state transitions for complex logic</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">4</span> Control Structure Testing</h2>
+  <p><strong>Control structure testing</strong> focuses on testing the control flow of the program — specifically <strong>conditions</strong> and <strong>loops</strong> — beyond basic path coverage.</p>
+
+  <h3>Condition Testing</h3>
+  <p>Also called <strong>decision/condition coverage</strong>. It tests both the overall decision outcome and each individual condition within a compound boolean expression.</p>
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Example (A &amp;&amp; B || C)</th></tr>
+    <tr><td>Branch testing</td><td>Each decision true/false</td><td>(True, any), (False, any)</td></tr>
+    <tr><td>Condition testing</td><td>Each atomic condition true/false</td><td>A=T, A=F; B=T, B=F; C=T, C=F</td></tr>
+    <tr><td>Branch + Condition</td><td>Both combined</td><td>All condition combos with decisions</td></tr>
+    <tr><td>MC/DC (Modified Condition/Decision Coverage)</td><td>Each condition independently affects decision outcome</td><td>DO-178B standard for aviation</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong> MC/DC Example — A &amp;&amp; B</strong><br>
+    <strong>Tests required:</strong> (T,T)=T, (T,F)=F, (F,T)=F — three tests show each condition independently flips the outcome.<br>
+    MC/DC is required by DO-178C for level-A avionics software.
+  </div>
+
+  <h3>Loop Testing</h3>
+  <p>Loops are the primary source of path explosion. Loop testing strategies:</p>
+  <ol>
+    <li><strong>Simple loops</strong> (single loop): test with 0, 1, 2, min−1, min, min+1, max−1, max, max+1 iterations</li>
+    <li><strong>Nested loops</strong>: start innermost loop, keep outer loops at min, gradually increase</li>
+    <li><strong>Concatenated loops</strong>: test independently if independent, else treat as nested</li>
+    <li><strong>Unstructured loops</strong>: restructure or test exhaustively</li>
+  </ol>
+
+  <div class="example">
+    <strong> Example — Simple Loop (for i in 0..n-1)</strong><br>
+    <strong>n = 0:</strong> zero iterations (empty) &rarr; no loop body<br>
+    <strong>n = 1:</strong> one iteration &rarr; boundary check<br>
+    <strong>n = 2:</strong> two iterations &rarr; normal minimum<br>
+    <strong>n = MAX−1:</strong> near max &rarr; high boundary<br>
+    <strong>n = MAX:</strong> maximum &rarr; max boundary<br>
+    <strong>n = MAX+1:</strong> exceed max &rarr; overflow
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">Why is MC/DC considered rigorous?</span><br>
+    <strong>A:</strong> <span class="a">MC/DC ensures every condition independently influences the outcome, catching subtle logic errors that branch or condition coverage miss. It is mandatory for safety-critical systems (aviation, medical).</span>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — Loop Overflow in Mars Climate Orbiter (1999)</strong><br>
+    A simple loop boundary error caused the $125M orbiter to burn up. The software used imperial units (pound-force seconds) instead of metric (newton-seconds). No loop-boundary or condition tests caught the unit mismatch. <em>Lesson: Loop boundary testing is critical in scientific computation.</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=_g4T_X73Cfc" target="_blank"> Neso — Control Structures</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=8JPbRyjH3mo" target="_blank"> Gate Smashers — Loop Testing</a>
+
+  <div class="summary-box">
+    <strong> Summary — Control Structure Testing</strong>
+    <ul>
+      <li>Condition testing: branch, condition, MC/DC</li>
+      <li>Loop testing: 0, 1, 2, min−1, min, min+1, max−1, max, max+1</li>
+      <li>MC/DC is the gold standard for safety-critical software</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">5</span> Strategic Approach to Testing</h2>
+  <p>Testing is a <strong>strategic activity</strong> — it must be planned, resourced, and integrated into the software process. Pressman defines strategic testing issues that must be addressed for effective testing.</p>
+
+  <h3>Strategic Issues (Pressman)</h3>
+  <ol>
+    <li><strong>Test planning before coding</strong> — testing strategy must be defined during design</li>
+    <li><strong>Independent test team</strong> — objective perspective, free from developer bias</li>
+    <li><strong>Test traceability</strong> — every test must trace back to requirements</li>
+    <li><strong>Test documentation</strong> — test plan, test cases, test logs, defect reports</li>
+    <li><strong>Testing as an iterative process</strong> — incremental testing throughout development</li>
+    <li><strong>Test automation</strong> — use tools for regression, load, and performance testing</li>
+    <li><strong>Risk-driven testing</strong> — prioritize critical/high-risk modules</li>
+  </ol>
+
+  <h3>Testing Levels (V-Model)</h3>
+  <p>The V-Model links each development phase to a corresponding test phase:</p>
+  <table>
+    <tr><th>Development Phase</th><th>Corresponding Test Phase</th><th>Focus</th></tr>
+    <tr><td>Requirements Analysis</td><td>Acceptance Testing</td><td>User needs, business rules</td></tr>
+    <tr><td>System Design</td><td>System Testing</td><td>Overall system behaviour</td></tr>
+    <tr><td>Architecture Design</td><td>Integration Testing</td><td>Interface between modules</td></tr>
+    <tr><td>Module Design</td><td>Unit Testing</td><td>Individual components</td></tr>
+    <tr><td>Coding</td><td>Unit Testing</td><td>Code correctness</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/V-Model.svg" alt="V-Model Testing" loading="lazy" style="max-height:280px">
+    <div class="caption">V-Model — Development vs Testing phases</div>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the significance of an independent test team?</span><br>
+    <strong>A:</strong> <span class="a">An independent team provides unbiased defect detection, avoids the "author blindness" where developers miss their own errors, and ensures objective quality assessment.</span>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Test_cycle.svg" alt="Test Cycle" loading="lazy" style="max-height:250px">
+    <div class="caption">Software Test Cycle</div>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — Equifax Data Breach (2017)</strong><br>
+    A critical Apache Struts vulnerability (CVE-2017-5638) went unpatched because the vulnerability was not properly tested and no <strong>risk-driven testing</strong> was applied to the patch management process. <strong>Result:</strong> 147M records stolen, $1.4B in losses. <em>Lesson: Strategic risk-based testing must include security patch verification.</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=IlFqB6E4IMs" target="_blank"> Neso — Test Strategy</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=_qj6jzlv1t4" target="_blank"> Gate Smashers — V-Model</a>
+
+  <div class="summary-box">
+    <strong> Summary — Strategic Approach</strong>
+    <ul>
+      <li>Plan testing early — trace tests to requirements</li>
+      <li>Independent test team reduces bias</li>
+      <li>V-Model pairs each dev phase with a test phase</li>
+      <li>Risk-driven: test critical modules first</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">6</span> Unit Testing &amp; Integration Testing</h2>
+
+  <h3>Unit Testing</h3>
+  <p><strong>Unit testing</strong> tests individual components (functions, classes, modules) in isolation. Typically done by the developer using <strong>stubs</strong> and <strong>drivers</strong>.</p>
+  <ul>
+    <li><strong>Driver:</strong> calls the unit-under-test with test inputs</li>
+    <li><strong>Stub:</strong> replaces lower-level modules called by the unit</li>
+  </ul>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Unit_testing.svg" alt="Unit Testing" loading="lazy" style="max-height:220px">
+    <div class="caption">Unit Testing — Isolated module verification</div>
+  </div>
+
+  <div class="example">
+    <strong> Example — Unit Test for isEven()</strong>
+    <div class="code">
+      <span class="kw">def</span> <span class="fn">isEven</span>(n):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> n % 2 == 0<br><br>
+      <span class="cm"># Unit tests</span><br>
+      assert isEven(0) == True   <span class="cm"># Edge</span><br>
+      assert isEven(2) == True   <span class="cm"># Positive even</span><br>
+      assert isEven(3) == False  <span class="cm"># Positive odd</span><br>
+      assert isEven(-4) == True  <span class="cm"># Negative even</span>
+    </div>
+  </div>
+
+  <h3>Integration Testing</h3>
+  <p>Combines modules and tests their <strong>interaction</strong>. Three strategies:</p>
+
+  <table>
+    <tr><th>Strategy</th><th>Approach</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>Top-Down</td><td>Start with top-level module; use stubs for lower</td><td>Early prototype, design verified early</td><td>Stub complexity, late I/O testing</td></tr>
+    <tr><td>Bottom-Up</td><td>Start with lowest modules; use drivers for upper</td><td>Early I/O testing, easier error isolation</td><td>Late design validation, no prototype</td></tr>
+    <tr><td>Sandwich (Hybrid)</td><td>Combine top-down (top tier) + bottom-up (bottom tier)</td><td>Balance of both strategies</td><td>Complex coordination required</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Integration_testing.svg" alt="Integration Testing" loading="lazy" style="max-height:250px">
+    <div class="caption">Integration Testing — Module interaction verification</div>
+  </div>
+
+  <h3>Regression Testing</h3>
+  <p>After changes or bug fixes, <strong>regression testing</strong> re-runs existing test cases to ensure no new defects were introduced. Automation is critical for regression.</p>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the difference between a stub and a driver?</span><br>
+    <strong>A:</strong> <span class="a">A <strong>stub</strong> is a dummy module called by the unit-under-test; a <strong>driver</strong> is a temporary module that calls the unit-under-test with test data. Stubs are for top-down; drivers are for bottom-up integration.</span>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — Ariane 5 Explosion (1996)</strong><br>
+    The Ariane 5 rocket exploded 40 seconds after launch due to an <strong>integration failure</strong>. The inertial reference system software (from Ariane 4) was reused without proper integration testing. A 64-bit floating-point (horizontal velocity) overflowed into a 16-bit integer, causing an exception that triggered the self-destruct. <strong>Cost:</strong> $370M. <em>Lesson: Reused modules must be re-integration-tested in the new system context.</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=62qA57Wl3IE" target="_blank"> Neso — Unit Testing</a>
+  <a class="video-link" href="https://www.youtube.com/watch?v=Ni0R_O2au64" target="_blank"> Education 4u — Integration Testing</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=vX3vMqQQrPI" target="_blank"> Gate Smashers — Unit vs Integration</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=VLg2AUfx4No" target="_blank"> 5 Minutes — Integration Strategies</a>
+
+  <div class="summary-box">
+    <strong> Summary — Unit &amp; Integration Testing</strong>
+    <ul>
+      <li>Unit: single module isolation (stubs/drivers)</li>
+      <li>Integration: top-down (stubs), bottom-up (drivers), sandwich (both)</li>
+      <li>Regression: re-run old tests after changes to prevent breakage</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">7</span> Validation Testing &amp; System Testing</h2>
+
+  <h3>Validation Testing</h3>
+  <p><strong>Validation</strong> answers: "Does the software meet the customer's real needs?" Validation testing ensures the software behaves as expected in the user's environment. The key question: <em>Are we building the right product?</em></p>
+  <ul>
+    <li><strong>Alpha Testing:</strong> Performed by internal testers at the developer's site, in a controlled environment</li>
+    <li><strong>Beta Testing:</strong> Performed by a limited number of real users in their own environment (field testing)</li>
+  </ul>
+
+  <h3>System Testing</h3>
+  <p><strong>System testing</strong> evaluates the complete, integrated system against its requirements. Multiple types:</p>
+
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Recovery Testing</td><td>Forces system to fail and checks recovery</td><td>Cut power to server; verify DB recovery after reboot</td></tr>
+    <tr><td>Security Testing</td><td>Tests protection mechanisms against unauthorized access</td><td>Penetration test, SQL injection, XSS attempts</td></tr>
+    <tr><td>Stress Testing</td><td>Pushes beyond normal capacity to breaking point</td><td>10,000 concurrent users on a 500-user system</td></tr>
+    <tr><td>Performance Testing</td><td>Measures response time, throughput, resource usage</td><td>API response under 200ms for 95% of requests</td></tr>
+    <tr><td>Usability Testing</td><td>Evaluates user-friendliness and learnability</td><td>Task completion time for new users</td></tr>
+    <tr><td>Compatibility Testing</td><td>Tests across browsers, OS, devices</td><td>Chrome, Firefox, Safari, Edge rendering</td></tr>
+    <tr><td>Smoke Testing</td><td>Quick check of core functionality before deep testing</td><td>Does the app load? Can user log in?</td></tr>
+    <tr><td>Sanity Testing</td><td>Narrow check after a minor build change</td><td>Did bug fix break related feature?</td></tr>
+  </table>
+
+  <div class="example">
+    <strong> Example — System Test Case: E-commerce Checkout</strong><br>
+    <strong>Test ID:</strong> TC_SYS_045<br>
+    <strong>Type:</strong> Performance Testing<br>
+    <strong>Scenario:</strong> 500 concurrent users add items to cart and checkout simultaneously<br>
+    <strong>Expected:</strong> Avg response time &lt; 3s, success rate &gt; 99%, no timeout errors<br>
+    <strong>Tool:</strong> Apache JMeter
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the difference between alpha and beta testing?</span><br>
+    <strong>A:</strong> <span class="a">Alpha testing is done at the developer's site by internal teams (developers + QA) in a controlled environment. Beta testing is done at the customer's site by real end-users in their own (uncontrolled) environment.</span>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/V-Model.svg" alt="Validation Testing" loading="lazy" style="max-height:260px">
+    <div class="caption">Validation Testing in the V-Model context</div>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — Knight Capital $440M Loss (2012)</strong><br>
+    Knight Capital deployed untested trading software to production. A <strong>defunct flag (no longer used)</strong> was repurposed but the deployment code failed on 7 out of 8 servers. The old code on 7 servers misinterpreted the flag, causing 4 million erroneous trades in 45 minutes. <strong>Failure modes:</strong> no recovery testing, no smoke testing before go-live, no security/access controls on deployment. <em>Lesson: System testing must include deployment scripts and configuration management.</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=xNsC8IsZ7G4" target="_blank"> Neso — Validation &amp; System Testing</a>
+  <a class="video-link" href="https://www.youtube.com/watch?v=0bMRou3v5Q4" target="_blank"> Education 4u — System Testing</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=6pghwggVYlA" target="_blank"> Gate Smashers — Alpha vs Beta</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=rxKgn9ZnA1Y" target="_blank"> 5 Minutes — System Testing Types</a>
+
+  <div class="summary-box">
+    <strong> Summary — Validation &amp; System Testing</strong>
+    <ul>
+      <li>Validation: alpha (internal) → beta (real users)</li>
+      <li>System testing: recovery, security, stress, performance, usability</li>
+      <li>Smoke testing = sanity check before deep testing</li>
+      <li>Regression testing is essential after every change</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">8</span> Self Study — Case Study: Software Project Management Tools</h2>
+  <p>Modern software testing heavily relies on <strong>project management and testing tools</strong> for automation, issue tracking, and collaboration. This case study explores tools that integrate testing into the project lifecycle.</p>
+
+  <h3>JIRA (Atlassian)</h3>
+  <ul>
+    <li>Issue tracking, sprint planning, test case management via Zephyr plugin</li>
+    <li>Used for bug tracking, traceability, and test execution reporting</li>
+  </ul>
+
+  <h3>Selenium</h3>
+  <ul>
+    <li>Automated browser testing — open-source</li>
+    <li>Supports WebDriver for cross-browser test automation</li>
+    <li>POM (Page Object Model) for maintainable test frameworks</li>
+  </ul>
+
+  <h3>Jenkins</h3>
+  <ul>
+    <li>CI/CD pipeline automation</li>
+    <li>Automated test execution on every commit</li>
+    <li>Integrates with Selenium, JUnit, pytest, SonarQube</li>
+  </ul>
+
+  <h3>SonarQube</h3>
+  <ul>
+    <li>Static analysis, code quality, technical debt measurement</li>
+    <li>Identifies bugs, vulnerabilities, code smells, and duplications</li>
+  </ul>
+
+  <h3>Apache JMeter</h3>
+  <ul>
+    <li>Performance and load testing</li>
+    <li>Simulates heavy loads on servers, APIs, databases</li>
+  </ul>
+
+  <div class="example">
+    <strong> CI/CD Testing Pipeline</strong><br>
+    Developer commits code → Jenkins triggers build → Unit tests (JUnit/pytest) → Static analysis (SonarQube) → Integration tests → Deploy to staging → Smoke tests → Performance tests (JMeter) → Deploy to production → Regression tests
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">Why is CI/CD important for testing?</span><br>
+    <strong>A:</strong> <span class="a">CI/CD enables automated test execution on every code change, providing immediate feedback, reducing integration conflicts, and ensuring bugs are caught early (shift-left testing).</span>
+  </div>
+
+  <div class="hack">
+    <strong> Hacker View — SolarWinds Supply Chain Attack (2020)</strong><br>
+    Attackers compromised the CI/CD build pipeline of SolarWinds, injecting malicious code into the Orion software. <strong>Result:</strong> 18,000 customers received trojanized updates. <em>Lesson: Testing must include CI/CD pipeline security verification — build integrity checks, signed commits, and SBOM (Software Bill of Materials).</em>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=SCQJg_2MknA" target="_blank"> Neso — Selenium Intro</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=FW2jcN5Cv8Q" target="_blank"> Gate Smashers — CI/CD Jenkins</a>
+
+  <div class="summary-box">
+    <strong> Summary — SPM Tools</strong>
+    <ul>
+      <li>JIRA: bug tracking + test management</li>
+      <li>Selenium: browser test automation</li>
+      <li>Jenkins: CI/CD with automated test pipelines</li>
+      <li>SonarQube: static analysis and quality gates</li>
+      <li>JMeter: load and performance testing</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> Testing Techniques Comparison Table</h2>
+  <table>
+    <tr><th>Dimension</th><th>White Box Testing</th><th>Black Box Testing</th></tr>
+    <tr><td>Knowledge required</td><td>Source code, internal logic</td><td>Only specification / requirements</td></tr>
+    <tr><td>Also called</td><td>Structural, glass box, clear box</td><td>Behavioural, specification-based</td></tr>
+    <tr><td>Performed by</td><td>Developers (usually)</td><td>Testers, QA team</td></tr>
+    <tr><td>Coverage metrics</td><td>Statement, branch, path, condition</td><td>Requirements coverage only</td></tr>
+    <tr><td>Focus</td><td>Internal correctness, logic errors</td><td>Functional correctness, missing features</td></tr>
+    <tr><td>Types</td><td>Basis path, loop, condition, mutation</td><td>EP, BVA, decision table, state transition</td></tr>
+    <tr><td>Best for</td><td>Unit testing, security code review</td><td>System testing, UAT, integration testing</td></tr>
+  </table>
+
+  <h3>Static vs Dynamic Testing</h3>
+  <table>
+    <tr><th>Aspect</th><th>Static Testing</th><th>Dynamic Testing</th></tr>
+    <tr><td>Code execution?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Techniques</td><td>Reviews, walkthroughs, inspections, static analysis</td><td>All functional and structural testing</td></tr>
+    <tr><td>Tools</td><td>SonarQube, ESLint, Pylint, Checkmarx</td><td>Selenium, JUnit, JMeter, Postman</td></tr>
+    <tr><td>Finds</td><td>Coding standard violations, security flaws early</td><td>Runtime errors, performance, functional bugs</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> Applications of Software Testing</h2>
+  <ul>
+    <li><strong>Web Applications:</strong> Cross-browser testing, security testing (XSS, CSRF, SQLi), load testing</li>
+    <li><strong>Mobile Apps:</strong> Device fragmentation testing, battery/performance, gesture/UX testing</li>
+    <li><strong>Embedded Systems:</strong> Real-time constraints, memory leaks, safety-critical testing (DO-178C, ISO 26262)</li>
+    <li><strong>AI/ML Systems:</strong> Model validation, data drift detection, adversarial testing, fairness testing</li>
+    <li><strong>Financial Systems:</strong> Transaction correctness, audit trails, regulatory compliance (SOX, PCI-DSS)</li>
+    <li><strong>Healthcare:</strong> HIPAA compliance, patient data privacy, medical device validation (FDA, IEC 62304)</li>
+    <li><strong>Cloud/DevOps:</strong> Infrastructure-as-code testing, container security (Docker scan, Trivy), pipeline security</li>
+    <li><strong>API Testing:</strong> Contract testing (Pact), performance (k6), security (OWASP Zap)</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> 10 Advanced Questions (A1–A10)</h2>
+  <ol>
+    <li><strong>A1.</strong> What is the difference between verification and validation? Give an example of each.</li>
+    <li><strong>A2.</strong> Explain mutation testing. How does it evaluate test quality?</li>
+    <li><strong>A3.</strong> What is regression testing? Why is automation essential for it?</li>
+    <li><strong>A4.</strong> Explain the concept of "shift-left testing" and its benefits.</li>
+    <li><strong>A5.</strong> Compare top-down vs bottom-up integration testing with clear examples.</li>
+    <li><strong>A6.</strong> What is MC/DC coverage? Why is it required for DO-178C Level A?</li>
+    <li><strong>A7.</strong> Describe the OWASP Top 10 and its role in security testing.</li>
+    <li><strong>A8.</strong> Explain fuzz testing (fuzzing). How does it find zero-day vulnerabilities?</li>
+    <li><strong>A9.</strong> What is the difference between smoke testing and sanity testing?</li>
+    <li><strong>A10.</strong> How does test-driven development (TDD) change the testing process?</li>
+  </ol>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">A8: Explain fuzz testing. How does it find zero-day vulnerabilities?</span><br>
+    <strong>A:</strong> <span class="a">Fuzz testing automatically generates random/invalid inputs and feeds them to the program. Unexpected crashes reveal potential vulnerabilities (buffer overflows, null-pointer dereferences). Tools: AFL, libFuzzer, OSS-Fuzz. It discovered Heartbleed, Stagefright, and many Chrome zero-days.</span>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">A9: What is the difference between smoke testing and sanity testing?</span><br>
+    <strong>A:</strong> <span class="a">Smoke testing is a broad check of core functionality to decide if the build is testable (e.g., does the app launch?). Sanity testing is a narrow, focused check after a minor change to verify a specific fix works without deep exploration.</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> Tricks to Remember</h2>
+
+  <div class="trick-box">
+    <strong> Testing Levels Order (Memory Aid)</strong>
+    <p><strong>U</strong>nit → <strong>I</strong>ntegration → <strong>S</strong>ystem → <strong>A</strong>cceptance</p>
+    <p><strong>Mnemonic:</strong> <em>"Uncle <strong>I</strong>s <strong>S</strong>o <strong>A</strong>wesome"</em> &rarr; U-I-S-A</p>
+    <p><strong>Alternative:</strong> <em>"U <strong>I</strong>ndians <strong>S</strong>peak <strong>A</strong>rabic"</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong> White-Box Coverage Types (Least to Most Thorough)</strong>
+    <p><strong>S</strong>tatement → <strong>B</strong>ranch → <strong>C</strong>ondition → <strong>P</strong>ath</p>
+    <p><strong>Mnemonic:</strong> <em>"<strong>S</strong>mart <strong>B</strong>oys <strong>C</strong>reate <strong>P</strong>rograms"</em></p>
+    <p><strong>Note:</strong> S &lt; B &lt; C &lt; P in terms of thoroughness</p>
+  </div>
+
+  <div class="trick-box">
+    <strong> Black-Box Techniques</strong>
+    <p><strong>E</strong>quivalence → <strong>B</strong>oundary → <strong>D</strong>ecision → <strong>S</strong>tate</p>
+    <p><strong>Mnemonic:</strong> <em>"<strong>E</strong>very <strong>B</strong>ug <strong>D</strong>oes <strong>S</strong>trike"</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong> System Testing Types</strong>
+    <p><strong>R</strong>ecovery, <strong>S</strong>ecurity, <strong>S</strong>tress, <strong>P</strong>erformance</p>
+    <p><strong>Mnemonic:</strong> <em>"<strong>R</strong>eally <strong>S</strong>trong <strong>S</strong>ystems <strong>P</strong>erform"</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong> V-Model Pairing — Dev vs Test</strong>
+    <table>
+      <tr><th>Phase Mnemonic</th><th>Dev → Test</th></tr>
+      <tr><td><strong>R</strong>equirements</td><td>→ <strong>A</strong>cceptance</td></tr>
+      <tr><td><strong>S</strong>ystem Design</td><td>→ <strong>S</strong>ystem Testing</td></tr>
+      <tr><td><strong>A</strong>rchitecture</td><td>→ <strong>I</strong>ntegration</td></tr>
+      <tr><td><strong>M</strong>odule Design</td><td>→ <strong>U</strong>nit</td></tr>
+    </table>
+    <p><strong>Mnemonic:</strong> <em>"<strong>R</strong>andy <strong>S</strong>ings <strong>A</strong>nd <strong>M</strong>arches"</em> &rarr; R-S-A-M → A-S-I-U</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> Quick Recap Table</h2>
+  <table>
+    <tr><th>Topic</th><th>Key Concept</th><th>Key Technique</th><th>Best Used For</th></tr>
+    <tr><td>White Box</td><td>Code structure</td><td>Basis path, loop, condition</td><td>Unit testing, security review</td></tr>
+    <tr><td>Black Box</td><td>Specification</td><td>EP, BVA, decision table</td><td>System testing, UAT</td></tr>
+    <tr><td>Control Structure</td><td>Conditions &amp; loops</td><td>MC/DC, loop boundary</td><td>Safety-critical systems</td></tr>
+    <tr><td>Unit Testing</td><td>Isolated modules</td><td>Stubs/drivers</td><td>Development phase</td></tr>
+    <tr><td>Integration</td><td>Module interaction</td><td>Top-down, bottom-up, sandwich</td><td>After unit testing</td></tr>
+    <tr><td>Validation</td><td>Customer needs</td><td>Alpha, beta testing</td><td>Pre-release</td></tr>
+    <tr><td>System Testing</td><td>Complete system</td><td>Recovery, security, stress, perf</td><td>Before deployment</td></tr>
+    <tr><td>Regression</td><td>No new bugs</td><td>Automated re-execution</td><td>After every change</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong> Key Mnemonic for Exam:</strong> "W-Box tests CODE, B-Box tests SPEC, U-I-S-A for levels, R-S-S-P for system types."
+  </div>
+</div>
+
+<div class="section">
+  <h2><span class="num">★</span> References</h2>
+  <ul>
+    <li><strong>Pressman, R. S.</strong> (2014). <em>Software Engineering: A Practitioner's Approach</em> (7th Ed.). McGraw-Hill. Chapters 17–20.</li>
+    <li><strong>Mall, R.</strong> (2018). <em>Fundamentals of Software Engineering</em> (4th Ed.). PHI Learning. Chapters 8–9.</li>
+    <li><strong>Sommerville, I.</strong> (2015). <em>Software Engineering</em> (9th Ed.). Pearson. Chapters 8–9.</li>
+    <li><strong>Myers, G. J.</strong> (2011). <em>The Art of Software Testing</em> (3rd Ed.). Wiley.</li>
+    <li><strong>OWASP Foundation.</strong> (2021). <em>OWASP Top 10 Web Application Security Risks</em>.</li>
+    <li><strong>RTCA/DO-178C.</strong> (2011). <em>Software Considerations in Airborne Systems and Equipment Certification</em>.</li>
+  </ul>
+</div>
+
+<div class="section" style="text-align:center; border:2px solid #4338ca;">
+  <p style="font-size:18px; font-weight:600; color:#a5b4fc;">
+    "Testing is an infinite process. Compare the number of bugs in the code to the number of atoms in the universe. No, that's a bad analogy — there are fewer bugs." — <em>Anonymous</em>
+  </p>
+  <p style="color:#64748b; margin-top:8px;">
+    Unit 6 Complete &bull; IT3502 &bull; B.Tech IT &bull; Semester 5
+  </p>
+</div>
+
+</div>
+</body>
+</html>

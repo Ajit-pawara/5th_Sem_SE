@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Software Engineering — Complete Revision Guide</h1>
+    <p>All 6 Units: Process Models + Design + Testing + Project Management</p>
+    <span class="badge">IT3502 — Last-Minute Revision</span>
+  </div>
+
+  <!-- UNIT 1 -->
+  <div class="section">
+    <h2><span class="num">1</span> Introduction &amp; Process Models</h2>
+    <p><span class="key">Software:</span> Programs + Data + Documentation + Procedures.</p>
+    <p><span class="key">Software Crisis:</span> Over-budget, late, low-quality — only ~36% projects succeed (CHAOS Report).</p>
+    <p><span class="key">SDLC Phases:</span> Communication → Planning → Modeling → Construction → Deployment → Maintenance.</p>
+    <p><span class="key">Process Models:</span></p>
+    <table class="mini-table">
+      <tr><th>Model</th><th>Key Feature</th><th>Best For</th></tr>
+      <tr><td>Waterfall</td><td>Sequential phases</td><td>Stable requirements</td></tr>
+      <tr><td>Prototyping</td><td>Quick mock-up for feedback</td><td>Unclear requirements</td></tr>
+      <tr><td>RAD</td><td>Component-based, 60-90 day cycles</td><td>Modular systems</td></tr>
+      <tr><td>Incremental</td><td>Deliver core first, add features</td><td>Early value needed</td></tr>
+      <tr><td>Spiral</td><td>Risk-driven, 4 quadrants</td><td>Large, high-risk projects</td></tr>
+      <tr><td>4GT</td><td>Auto code generation from spec</td><td>Low-code / CRUD apps</td></tr>
+      <tr><td>Agile (Scrum/XP)</td><td>Iterative, customer collaboration</td><td>Evolving requirements</td></tr>
+      <tr><td>RUP</td><td>Use-case driven, iterative phases</td><td>Enterprise apps</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Waterfall = rigid; Agile = flexible; Spiral = risk-aware"</strong><br>
+      Brooks' Law: "Adding manpower to a late project makes it later."<br>
+      Agile Manifesto: Individuals & interactions > processes & tools.
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+  <div class="section">
+    <h2><span class="num">2</span> Requirements Engineering</h2>
+    <p><span class="key">Types:</span> <span class="def">Functional</span> (what system does) vs <span class="def">Non-functional</span> (quality attributes — performance, security).</p>
+    <p><span class="key">RE Process:</span> Elicitation → Analysis → Specification → Validation → Management.</p>
+    <p><span class="key">SRS (Software Requirements Specification):</span> Document defining all requirements.</p>
+    <p><span class="key">Techniques:</span> Interviews, Surveys, Observation, Use Cases, User Stories, Brainstorming.</p>
+    <p><span class="key">DFD (Data Flow Diagram):</span> Processes (circles), Data stores (lines), External entities (rectangles), Data flows (arrows).</p>
+    <p><span class="key">UML Diagrams:</span> Use Case (behavior), Class (structure), Sequence (interaction), Activity (flow).</p>
+    <div class="trick-box">
+      <strong>"Functional = WHAT; Non-functional = HOW WELL"</strong><br>
+      SRS = contract between client and developer. Must be clear, complete, consistent, verifiable.<br>
+      DFD levels: 0 (context) → 1 → 2 (increasing detail).
+    </div>
+  </div>
+
+  <!-- UNIT 3 -->
+  <div class="section">
+    <h2><span class="num">3</span> Software Design</h2>
+    <p><span class="key">Design Principles:</span></p>
+    <table class="mini-table">
+      <tr><th>Principle</th><th>Meaning</th></tr>
+      <tr><td>Abstraction</td><td>Hide implementation details</td></tr>
+      <tr><td>Modularity</td><td>Divide into independent modules</td></tr>
+      <tr><td>Cohesion</td><td>High — module does one thing well</td></tr>
+      <tr><td>Coupling</td><td>Low — modules minimally dependent</td></tr>
+      <tr><td>Encapsulation</td><td>Hide internal data</td></tr>
+      <tr><td>Separation of Concerns</td><td>Each concern in its own module</td></tr>
+    </table>
+    <p><span class="key">Architectural Styles:</span> Layered, Client-Server, MVC, Pipe &amp; Filter, Repository, Event-driven.</p>
+    <p><span class="key">Design Patterns:</span> <span class="def">Creational</span> (Singleton, Factory), <span class="def">Structural</span> (Adapter, Decorator), <span class="def">Behavioral</span> (Observer, Strategy).</p>
+    <div class="trick-box">
+      <strong>"High cohesion + Low coupling = Good design"</strong><br>
+      MVC = Model (data) + View (UI) + Controller (logic).<br>
+      SOLID: S=Single responsibility, O=Open-closed, L=Liskov, I=Interface seg, D=Dependency inversion.
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+  <div class="section">
+    <h2><span class="num">4</span> Software Testing</h2>
+    <p><span class="key">Levels:</span></p>
+    <table class="mini-table">
+      <tr><th>Level</th><th>What is tested</th></tr>
+      <tr><td>Unit Testing</td><td>Individual modules/functions</td></tr>
+      <tr><td>Integration Testing</td><td>Interaction between modules</td></tr>
+      <tr><td>System Testing</td><td>Complete system against requirements</td></tr>
+      <tr><td>Acceptance Testing</td><td>User validates against needs</td></tr>
+    </table>
+    <p><span class="key">Black-box (functional):</span> Equivalence partitioning, Boundary value analysis, Decision tables.</p>
+    <p><span class="key">White-box (structural):</span> Statement coverage, Branch coverage, Path coverage, Cyclomatic complexity.</p>
+    <p><span class="formula">Cyclomatic complexity = E − N + 2P</span> (Edges − Nodes + 2 × connected components).</p>
+    <div class="trick-box">
+      <strong>"Black = input/output only; White = internal logic"</strong><br>
+      V-model = testing corresponds to each development phase.<br>
+      Boundary values = most common source of bugs.
+    </div>
+  </div>
+
+  <!-- UNIT 5 -->
+  <div class="section">
+    <h2><span class="num">5</span> Software Maintenance</h2>
+    <p><span class="key">Types:</span></p>
+    <ul>
+      <li><span class="def">Corrective</span> — fix bugs (≈20%)</li>
+      <li><span class="def">Adaptive</span> — adapt to environment changes (≈25%)</li>
+      <li><span class="def">Perfective</span> — add new features (≈50% — largest!)</li>
+      <li><span class="def">Preventive</span> — prevent future issues (≈5%)</li>
+    </ul>
+    <p><span class="key">Re-engineering:</span> Restructure/rewrite to improve maintainability. <span class="def">Reverse engineering</span> = understand existing code. <span class="def">Forward engineering</span> = create new version.</p>
+    <p><span class="key">Refactoring:</span> Improve code structure without changing behavior.</p>
+    <div class="trick-box">
+      <strong>"CAP — Corrective, Adaptive, Perfective"</strong><br>
+      50-70% of total cost goes to maintenance. Perfective is the biggest slice.<br>
+      Legacy systems = old but critical → need careful maintenance strategy.
+    </div>
+  </div>
+
+  <!-- UNIT 6 -->
+  <div class="section">
+    <h2><span class="num">6</span> Project Management</h2>
+    <p><span class="key">Estimation:</span> <span class="def">Lines of Code</span> (KLOC), <span class="def">Function Points</span> (FP), <span class="def">COCOMO</span> model.</p>
+    <p><span class="formula">Effort = a × (KLOC)<sup>b</sup></span> (Basic COCOMO: Organic=2.4×1.05, Semi-detached=3.0×1.12, Embedded=3.6×1.20).</p>
+    <p><span class="key">Project Scheduling:</span> <span class="def">Gantt Chart</span> (tasks over time), <span class="def">PERT/CPM</span> (dependencies + critical path).</p>
+    <p><span class="key">Risk Management:</span> Identify → Analyze → Plan → Monitor → Mitigate.</p>
+    <p><span class="key">Quality Metrics:</span> Defect density, MTBF, Customer satisfaction, Schedule variance.</p>
+    <p><span class="key">CM (Configuration Management):</span> Version control (Git), change tracking, builds.</p>
+    <div class="trick-box">
+      <strong>"COCOMO = Cost Constructive Model — effort from KLOC"</strong><br>
+      Critical path = longest path in PERT chart → determines minimum project duration.<br>
+      Earned Value Management: EV = %complete × budget.
+    </div>
+  </div>
+
+  <!-- MASTER TABLE -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Unit Summary</h2>
+    <table>
+      <tr><th>Unit</th><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>1</td><td>Intro &amp; Models</td><td>Waterfall, Agile, Spiral, RAD, Incremental, RUP</td></tr>
+      <tr><td>2</td><td>Requirements</td><td>Functional vs Non-functional, SRS, DFD, UML</td></tr>
+      <tr><td>3</td><td>Design</td><td>High cohesion, low coupling, SOLID, MVC, Patterns</td></tr>
+      <tr><td>4</td><td>Testing</td><td>Unit/Integration/System, Black-box, White-box, Cyclomatic</td></tr>
+      <tr><td>5</td><td>Maintenance</td><td>CAP (Corrective/Adaptive/Perfective), Refactoring</td></tr>
+      <tr><td>6</td><td>Project Mgmt</td><td>COCOMO, Gantt, PERT/CPM, Risk mgmt, Git/CM</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

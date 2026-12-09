@@ -1,0 +1,165 @@
+================================================================
+  PROMPT: AUTO-GENERATE EXAM ANSWERS FOR HTML QUESTION PAPER
+================================================================
+
+Copy everything below the line and paste it into any AI tool
+(ChatGPT, Claude, Gemini, etc.) along with your HTML file.
+
+================================================================
+
+INSTRUCTIONS FOR THE AI:
+========================
+
+You are given an HTML file containing exam questions organized in
+sections (MSE/ISE/ESE with Part A and Part B). Your job is to:
+
+1. READ the entire HTML file carefully.
+2. IDENTIFY every <div class="qa"> that does NOT have a matching
+   <div class="a"> immediately after it (i.e., questions without
+   answers).
+3. For EACH unanswered question, ADD a complete answer section
+   immediately after the question's closing </div>.
+
+ANSWER FORMAT FOR EACH QUESTION:
+=================================
+
+After each <div class="qa">...</div>, insert this exact structure:
+
+    <div class="a" style="margin-top:8px;">
+      <h4>[Clear Topic Title]</h4>
+
+      [Definition in 1-2 sentences]
+
+      <p><strong>Key Points:</strong></p>
+      <ul>
+        <li><strong>Point 1:</strong> [Explanation with example]</li>
+        <li><strong>Point 2:</strong> [Explanation with example]</li>
+        <li><strong>Point 3:</strong> [Explanation with example]</li>
+        <li><strong>Point 4:</strong> [Explanation with example]</li>
+      </ul>
+
+      <!-- INCLUDE A TABLE FOR COMPARISONS -->
+      <table>
+        <tr><th>Feature</th><th>Column A</th><th>Column B</th></tr>
+        <tr><td>[Feature]</td><td>[Detail]</td><td>[Detail]</td></tr>
+      </table>
+
+      <!-- INCLUDE AN SVG DIAGRAM (MANDATORY) -->
+      <div class="diagram">
+        <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg"
+             style="max-width:480px;">
+          <text x="240" y="18" fill="#fbbf24" font-size="13"
+                font-weight="bold" text-anchor="middle">
+            [DIAGRAM TITLE]
+          </text>
+          <!-- Draw boxes, circles, arrows, labels here -->
+          <!-- Use these colors:
+               Blue boxes: fill="#1e3a5f" stroke="#3b82f6"
+               Green boxes: fill="#0f766e" stroke="#14b8a6"
+               Orange boxes: fill="#3d1a0d" stroke="#f59e0b"
+               Purple boxes: fill="#4c1d95" stroke="#a855f7"
+               Red boxes: fill="#7f1d1d" stroke="#ef4444"
+               Text on dark: fill="#94a3b8"
+               Title text: fill="#fbbf24"
+               Labels: fill="#5eead4" or "#93c5fd"
+          -->
+        </svg>
+      </div>
+
+      <!-- INCLUDE A TRICK/MNEMONIC BOX (MANDATORY) -->
+      <div class="trick-box">
+        <strong>🧠 Trick:</strong> [One-line memorable phrase]<br>
+        <strong>Mnemonic:</strong> [Acronym or sentence to remember
+        the list]<br>
+        <strong>Exam tip:</strong> [How to score marks with this
+        answer]
+      </div>
+    </div>
+
+DIAGRAM REQUIREMENTS:
+=====================
+
+Every answer MUST include at least one SVG diagram. Use these
+diagram types based on the question topic:
+
+TOPIC                          DIAGRAM TYPE
+-------                        ------------
+Process Models                 Flowchart (boxes + arrows)
+DFD / Data Flow                Circles + rectangles + arrows
+UML / Class Diagram            Rectangles with 3 sections
+Flow Graph / CFG               Circles (nodes) + arrows (edges)
+Structure Chart                Tree hierarchy (boxes + lines)
+Spectrum / Scale               Horizontal colored bar
+V-Model                        V-shape with left/right sides
+Comparison                     Side-by-side boxes
+Architecture                   Layered/circular boxes
+Testing Coverage               Flowchart with highlighted paths
+
+DIAGRAM STYLE RULES:
+- viewBox should be 480x200 or similar (wide, not tall)
+- Use rounded rectangles: rx="6"
+- Use dashed lines for optional/feedback: stroke-dasharray="4,3"
+- Font sizes: title=13, headers=11, labels=9-10, small=8
+- Always label every box, circle, and arrow
+- Add a bottom text explaining the diagram in 1 line
+
+CONTENT QUALITY RULES:
+======================
+
+1. ANSWERS must be TEXTBOOK ACCURATE (Pressman, Sommerville, IEEE)
+2. Use POINT-WISE format (bullets, numbered lists, tables)
+3. Include DEFINITION → EXPLANATION → EXAMPLE → COMPARISON
+4. For "Compare/Differentiate" questions, ALWAYS use a TABLE
+5. For "Draw/Explain with diagram" questions, the SVG is MANDATORY
+6. For "Define" questions, include the source (e.g., "IEEE 830 defines...")
+7. For numerical problems, show STEP-BY-STEP calculations
+8. Trick boxes must include at least one MNEMONIC (memory phrase)
+
+TRICK/MNEMONIC RULES:
+=====================
+
+Each trick-box must contain:
+1. A ONE-LINE trick (e.g., "Spiral = Plan → Risk → Develop → Review")
+2. A MNEMONIC ACROMYM (e.g., "Cows Love To Play Chess, Sometimes Fun")
+3. An EXAM TIP (e.g., "Draw the diagram for full marks")
+
+EXAMPLE TRICK BOX:
+<div class="trick-box">
+  <strong>🧠 Trick:</strong> "Cohesion = Inside module, Coupling = Between
+  modules"<br>
+  <strong>Mnemonic:</strong> "Cows Love To Play Chess, Sometimes Fun" =
+  Coincidental, Logical, Temporal, Procedural, Communicational,
+  Sequential, Functional<br>
+  <strong>Exam tip:</strong> Always draw the spectrum diagram showing
+  Worst → Best for both cohesion and coupling.
+</div>
+
+DO NOT:
+========
+- Do NOT modify any existing content in the HTML
+- Do NOT change any existing answers or diagrams
+- Do NOT remove or alter CSS styles
+- Do NOT remove or alter the JavaScript toggle functionality
+- Do NOT add answers to questions that already have them
+- Do NOT create new HTML files — edit the existing one only
+
+WORKFLOW:
+=========
+1. Read the full HTML file
+2. List all unanswered questions with their line numbers
+3. Add answers one section at a time
+4. Verify HTML validity after all edits
+5. Count: questions = answers (must match)
+
+OUTPUT VERIFICATION:
+====================
+After completing all edits, run this check:
+- Count all <div class="qa"> = N
+- Count all <div class="a" style = N (must be equal!)
+- Every answer must contain at least one <svg> diagram
+- Every answer must contain at least one <div class="trick-box">
+- HTML must remain valid (no unclosed tags)
+
+================================================================
+END OF PROMPT
+================================================================

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Fundamentals of Software Engineering</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+  .trick-box {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border: 1px solid #f59e0b; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #fcd34d; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Unit 1: Fundamentals of Software Engineering</h1>
+    <p>SE Product · Software Crisis · Process Models · Waterfall · Prototyping · RAD · Incremental · Spiral · 4GT · Agile · RUP · CASE Tools</p>
+    <span class="badge">B.Tech IT — Semester V | Software Engineering (IT3502)</span>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 1: SOFTWARE ENGINEERING — PRODUCT, ROLE, CHARACTERISTICS, ETC.   -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">1</span> Software Engineering — The Software Product</h2>
+
+    <h3>What is Software?</h3>
+    <p>Software is not just a program — it is a <strong>systematic collection of programs, data, and documentation</strong> that together deliver a desired functionality. IEEE defines software as: <em>"The collection of computer programs, procedures, rules, and associated documentation and data."</em></p>
+
+    <h3>Components of Software</h3>
+    <table>
+      <tr><th>Component</th><th>Description</th><th>Example</th></tr>
+      <tr><td>Program</td><td>Executable code that performs the task</td><td>.exe, .jar, .py</td></tr>
+      <tr><td>Data</td><td>Structured information processed by the program</td><td>Database, config files</td></tr>
+      <tr><td>Documentation</td><td>Manuals, design docs, user guides</td><td>SRS, API docs, README</td></tr>
+      <tr><td>Procedures</td><td>Steps/rules governing software usage</td><td>Installation guides</td></tr>
+    </table>
+
+    <h3>Evolving Role of Software</h3>
+    <table>
+      <tr><th>Era</th><th>Role</th><th>Key Development</th></tr>
+      <tr><td>1950s–60s</td><td>Batch processing / Scientific</td><td>FORTRAN, COBOL; hardware-centric</td></tr>
+      <tr><td>1970s–80s</td><td>System software &amp; interactive</td><td>OS, DBMS; structured programming</td></tr>
+      <tr><td>1990s</td><td>Web &amp; enterprise</td><td>Internet boom; client-server; Java</td></tr>
+      <tr><td>2000s–10s</td><td>Mobile &amp; cloud</td><td>iOS, Android, AWS; SaaS model</td></tr>
+      <tr><td>2020+</td><td>AI, IoT, autonomous systems</td><td>ML pipelines, edge computing</td></tr>
+    </table>
+
+    <h3>Software Characteristics (Pressman)</h3>
+    <table>
+      <tr><th>Characteristic</th><th>Explanation</th></tr>
+      <tr><td>Intangible</td><td>Cannot be touched or weighed; measured only indirectly (function points, KLOC)</td></tr>
+      <tr><td>Malleable</td><td>Easily changed if designed well, but changes can introduce defects</td></tr>
+      <tr><td>No wear-out</td><td>Software does not rust or physically degrade — but it does suffer from <em>obsolescence</em></td></tr>
+      <tr><td>Complex</td><td>Many interacting components; non-linear failure modes</td></tr>
+      <tr><td>Duplicate cost ~0</td><td>Copying is nearly free; development cost dominates</td></tr>
+      <tr><td>Human-intensive</td><td>Still largely hand-crafted despite automation advances</td></tr>
+    </table>
+
+    <h3>Software Applications (Boehm's Classification)</h3>
+    <table>
+      <tr><th>Category</th><th>Examples</th></tr>
+      <tr><td>System Software</td><td>OS, compilers, device drivers</td></tr>
+      <tr><td>Application Software</td><td>ERP, CRM, MS Office, games</td></tr>
+      <tr><td>Engineering/Scientific</td><td>MATLAB, ANSYS, CAD/CAM</td></tr>
+      <tr><td>Embedded Software</td><td>Firmware in cars, medical devices</td></tr>
+      <tr><td>Web/Mobile Apps</td><td>E-commerce, social media</td></tr>
+      <tr><td>AI/Data Science</td><td>Recommendation engines, NLP</td></tr>
+    </table>
+
+    <h3>What is Software Engineering?</h3>
+    <p>IEEE Definition: <em>"The application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software."</em> In simple terms — <strong>Engineering applied to Software.</strong></p>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Why can't we just "write code" like in college projects for real-world products?</span><br>
+      <strong>A:</strong> <span class="a">Real software involves teams of 10–500+ people, millions of lines of code, years of maintenance, changing requirements, and high cost of failure. Without SE discipline, projects fail spectacularly (see the Hacker box below).</span>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Difference between Computer Science and Software Engineering?</span><br>
+      <strong>A:</strong> <span class="a">CS focuses on theory, algorithms, and computation fundamentals. SE focuses on <em>building reliable software</em> within time/budget using processes, measurements, and team management.</span>
+    </div>
+
+    <div class="example">
+      <strong>Real-World Example — Google Docs:</strong> Software = Executable JavaScript (program) + Your documents (data) + Help menus (documentation) + Auto-save rules (procedures). All four components are essential.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER / REAL-WORLD VIEW — The Therac-25 Disaster:</strong> Between 1985–87, a radiation therapy machine called Therac-25 delivered lethal radiation overdoses due to a software race condition. The software was developed by a single person with no formal process, no testing plan, and inadequate documentation. <strong>3 patients died, several severely injured.</strong> Lesson: Software engineering rigor is <em>life-critical</em> — process exists to protect humans.
+    </div>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Software_Engineering_Process_Model.svg" loading="lazy" alt="Software Engineering Process Model">
+      <div class="caption">Fig 1.1 — Software Engineering integrates process, methods, and tools (Pressman)</div>
+    </div>
+
+    <p><strong>Textbook References:</strong> Pressman Ch.1, Sommerville Ch.1, Mall Ch.1, Jalote Ch.1</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/WxkMNfxjTTM" target="_blank">Neso Academy — SE Introduction</a>
+      <a class="video-link" href="https://youtu.be/f0xjP2UxUpw" target="_blank">Education 4u — SE Overview</a>
+      <a class="video-link hindi" href="https://youtu.be/WnN_d5X5hjs" target="_blank">Gate Smashers — What is SE?</a>
+      <a class="video-link hindi" href="https://youtu.be/R5xVvjOQwGg" target="_blank">5 Minutes Engineering — SE Components</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 1:</strong>
+      <ul>
+        <li>Software = Programs + Data + Documentation + Procedures</li>
+        <li>Characteristics: Intangible, Malleable, No wear-out, Complex, Copy-cost ~0</li>
+        <li>Applications: System, Application, Scientific, Embedded, Web, AI</li>
+        <li>SE applies engineering discipline to software development</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 2: SOFTWARE CRISIS AND MYTHS                                     -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">2</span> Software Crisis &amp; Software Myths</h2>
+
+    <h3>The Software Crisis</h3>
+    <p>The term <strong>Software Crisis</strong> was coined in the late 1960s at the first NATO Software Engineering Conference. It refers to the chronic inability of the software industry to deliver projects <strong>on time, within budget, with acceptable quality</strong>.</p>
+
+    <h4>Major Symptoms of the Crisis</h4>
+    <table>
+      <tr><th>Symptom</th><th>Description</th></tr>
+      <tr><td>Budget overruns</td><td>Projects often exceed budget by 40–200%</td></tr>
+      <tr><td>Schedule slippage</td><td>Deadlines missed by months or years</td></tr>
+      <tr><td>Low quality</td><td>Buggy releases, crashes, security holes</td></tr>
+      <tr><td>Wrong functionality</td><td>Product does not meet actual user needs</td></tr>
+      <tr><td>Maintenance nightmare</td><td>50–70% of total cost goes to maintenance</td></tr>
+      <tr><td>Poor productivity</td><td>1–10 lines of correct code per person-hour is typical</td></tr>
+    </table>
+
+    <h4>CHAOS Report Data (Standish Group)</h4>
+    <table>
+      <tr><th>Year</th><th>Successful</th><th>Challenged</th><th>Failed</th></tr>
+      <tr><td>1994</td><td>16%</td><td>53%</td><td>31%</td></tr>
+      <tr><td>2004</td><td>29%</td><td>53%</td><td>18%</td></tr>
+      <tr><td>2015</td><td>36%</td><td>52%</td><td>12%</td></tr>
+    </table>
+
+    <h3>Software Myths (Pressman)</h3>
+    <table>
+      <tr><th>Myth</th><th>Reality</th></tr>
+      <tr><td>"Adding more programmers will speed up a late project"</td><td>Brooks' Law: Adding manpower to a late project makes it later (communication overhead)</td></tr>
+      <tr><td>"Once code is written, job is done"</td><td>60–80% of effort goes to testing &amp; maintenance</td></tr>
+      <tr><td>"We can skip documentation to save time"</td><td>No documentation = unmaintainable = eventual rewrite</td></tr>
+      <tr><td>"If it compiles, it works"</td><td>Compilation != correctness; logic bugs are invisible</td></tr>
+      <tr><td>"Better tools alone solve everything"</td><td>Tools help but cannot fix bad process or incompetent management</td></tr>
+      <tr><td>"Customer knows exactly what they want upfront"</td><td>Requirements always evolve; iterative validation is essential</td></tr>
+    </table>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Is the software crisis still relevant today (2020s)?</span><br>
+      <strong>A:</strong> <span class="a">Yes. While Agile practices and DevOps have improved delivery rates, the CHAOS report still shows only ~36% project success. Billions are still wasted annually on failed projects (Healthcare.gov launch failure, Boeing 737 MAX software issues).</span>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">What causes the software crisis at its root?</span><br>
+      <strong>A:</strong> <span class="a">(1) Software is inherently complex. (2) Requirements change. (3) Estimation is poor. (4) Communication gaps between stakeholders. (5) Lack of disciplined process.</span>
+    </div>
+
+    <div class="example">
+      <strong>Analogy:</strong> Software crisis is like building a skyscraper with no blueprint, no civil engineer, changing the floor plan every week, and promising delivery in 6 months. Would you live in that building? Yet we accept this for software every day.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — Failed Projects Hall of Shame:</strong>
+      <ul>
+        <li><strong>Denver Airport BLS (1994):</strong> $560M baggage system failed — software was over-engineered, never fully tested; airport opened 16 months late.</li>
+        <li><strong>Healthcare.gov (2013):</strong> $2B+ website crashed on day one — no load testing, monolithic architecture, political deadlines overrode engineering judgment.</li>
+        <li><strong>Boeing 737 MAX MCAS (2018–19):</strong> Flawed software design + inadequate testing + suppressed safety reports = 346 lives lost. The rush to compete with Airbus bypassed rigorous SE process.</li>
+      </ul>
+      <strong>Lesson:</strong> When you skip SE process, people die — or at least millions of dollars burn.
+    </div>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Standish_Group_CHAOS_Report_2015.png" loading="lazy" alt="CHAOS Report Statistics">
+      <div class="caption">Fig 2.1 — Standish Group CHAOS Report: Project outcomes (2015)</div>
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.1 (Myths), Mall Ch.1, Sommerville Ch.1</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/WxkMNfxjTTM" target="_blank">Neso — Software Crisis</a>
+      <a class="video-link hindi" href="https://youtu.be/-pzBmFsVv2c" target="_blank">Gate Smashers — Software Crisis</a>
+      <a class="video-link hindi" href="https://youtu.be/vh3Eo7EWLmc" target="_blank">5 Minutes Engineering — Crisis &amp; Myths</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 2:</strong>
+      <ul>
+        <li>Software Crisis: over-budget, late, low-quality software</li>
+        <li>CHAOS Report: only ~36% projects succeed</li>
+        <li>Myths: "Add more programmers", "Code is done", "No docs needed" — all false</li>
+        <li>Real failures: Therac-25, Denver Airport, Boeing 737 MAX</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 3: SOFTWARE ENGINEERING PROCESS — DEVELOPMENT PHASES             -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">3</span> Software Engineering Process — Development Phases</h2>
+
+    <h3>The Software Process</h3>
+    <p>A <strong>software process</strong> is a structured set of activities required to develop a software system. It defines <strong>who</strong> does <strong>what</strong>, <strong>when</strong>, and <strong>how</strong> to achieve a goal.</p>
+
+    <h3>Generic Process Framework (Pressman)</h3>
+    <table>
+      <tr><th>Phase / Activity</th><th>Description</th><th>Output</th></tr>
+      <tr><td>1. Communication</td><td>Understand stakeholders, elicit requirements</td><td>SRS (Software Requirements Specification)</td></tr>
+      <tr><td>2. Planning</td><td>Estimate effort, schedule, resources</td><td>Project Plan, WBS</td></tr>
+      <tr><td>3. Modeling</td><td>Design architecture &amp; data structures</td><td>Design Documents, UML diagrams</td></tr>
+      <tr><td>4. Construction</td><td>Write code &amp; unit test</td><td>Source code, test reports</td></tr>
+      <tr><td>5. Deployment</td><td>Delivery, installation, user training</td><td>Release notes, user manual</td></tr>
+    </table>
+
+    <h3>Umbrella Activities (Throughout the Process)</h3>
+    <ul>
+      <li><strong>Project tracking &amp; control</strong> — monitor progress vs plan</li>
+      <li><strong>Risk management</strong> — identify &amp; mitigate risks</li>
+      <li><strong>Quality assurance</strong> — reviews, audits, standards</li>
+      <li><strong>Configuration management</strong> — version control, change tracking</li>
+      <li><strong>Measurement</strong> — metrics (LOC, function points, defect density)</li>
+      <li><strong>Reusability management</strong> — components, libraries</li>
+      <li><strong>Document preparation</strong> — SRS, design docs, user manuals</li>
+    </ul>
+
+    <h3>Detailed Software Development Life Cycle (SDLC) Phases</h3>
+    <table>
+      <tr><th>#</th><th>Phase</th><th>Key Activities</th><th>Key Deliverable</th></tr>
+      <tr><td>1</td><td>Requirement Analysis</td><td>Feasibility study, stakeholder interviews, use-case modeling</td><td>SRS Document</td></tr>
+      <tr><td>2</td><td>System Design</td><td>Architecture, module decomposition, data design, interface design</td><td>SDD (Software Design Document)</td></tr>
+      <tr><td>3</td><td>Implementation (Coding)</td><td>Writing code, code reviews, unit testing</td><td>Source code, unit test results</td></tr>
+      <tr><td>4</td><td>Testing</td><td>Integration, system, acceptance, regression testing</td><td>Test reports, bug logs</td></tr>
+      <tr><td>5</td><td>Deployment</td><td>Installation, data migration, user training</td><td>Deployed system, user manuals</td></tr>
+      <tr><td>6</td><td>Maintenance</td><td>Bug fixes, enhancements, support</td><td>Updated versions, patches</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Software_Engineering_Process_Model.svg" loading="lazy" alt="Generic Software Process">
+      <div class="caption">Fig 3.1 — Generic software process activities (Communication, Planning, Modeling, Construction, Deployment)</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">What is the difference between "Software Process" and "Software Life Cycle"?</span><br>
+      <strong>A:</strong> <span class="a">Software Life Cycle is the <em>sequence of phases</em> a product goes through (inception → retirement). Software Process is the <em>framework of activities</em> performed within those phases. The process prescribes <strong>how</strong> to do the work in each life-cycle phase.</span>
+    </div>
+
+    <div class="example">
+      <strong>Analogy — Building a House:</strong>
+      <ul>
+        <li><strong>Communication</strong> = Discuss with family what kind of house they want</li>
+        <li><strong>Planning</strong> = Budget, timeline, hire contractor</li>
+        <li><strong>Modeling</strong> = Architect creates blueprints (like design docs)</li>
+        <li><strong>Construction</strong> = Bricklaying, plumbing, wiring (coding)</li>
+        <li><strong>Deployment</strong> = Move in, furnish</li>
+        <li><strong>Maintenance</strong> = Fix leaks, repaint walls</li>
+      </ul>
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — The "Code-First" Anti-Pattern:</strong> Startups often skip requirements &amp; design to "move fast." This results in <em>technical debt</em> — a tangled codebase that takes 3x longer to modify. Facebook famously had a "move fast and break things" culture but eventually transitioned to "move fast with stable infrastructure" after multiple outages affecting billions of users. Lesson: Process scales; cowboy coding does not.
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.2, Mall Ch.2, Sommerville Ch.2</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/QlkpUfQJmlo" target="_blank">Neso — SDLC Phases</a>
+      <a class="video-link" href="https://youtu.be/Fi3_BjVzpqk" target="_blank">Education 4u — Software Process</a>
+      <a class="video-link hindi" href="https://youtu.be/uqJ6M4IXw_M" target="_blank">Gate Smashers — SDLC</a>
+      <a class="video-link hindi" href="https://youtu.be/i-Ut0o6yYIY" target="_blank">5 Minutes Engineering — Process Framework</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 3:</strong>
+      <ul>
+        <li>Software Process = Communication → Planning → Modeling → Construction → Deployment</li>
+        <li>Umbrella activities run across all phases (QA, CM, risk mgmt)</li>
+        <li>SDLC: Analysis → Design → Code → Test → Deploy → Maintain</li>
+        <li>Process enables predictability, quality, and coordination</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 4: WATERFALL MODEL & PROTOTYPING MODEL                           -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">4</span> Waterfall Model &amp; Prototyping Model</h2>
+
+    <!-- WATERFALL -->
+    <h3>4.1 Waterfall Model (Classic Lifecycle)</h3>
+    <p>Proposed by <strong>Winston Royce (1970)</strong>. The waterfall model is a <strong>sequential, non-iterative</strong> process where progress flows steadily downward through phases like a waterfall.</p>
+
+    <h4>Phases of Waterfall Model</h4>
+    <table>
+      <tr><th>Phase</th><th>Description</th></tr>
+      <tr><td>1. Requirements</td><td>Gather &amp; document all requirements completely</td></tr>
+      <tr><td>2. Design</td><td>Create system architecture &amp; detailed design</td></tr>
+      <tr><td>3. Implementation</td><td>Write code for each module</td></tr>
+      <tr><td>4. Testing</td><td>Unit, integration, system testing</td></tr>
+      <tr><td>5. Deployment</td><td>Install &amp; deliver to customer</td></tr>
+      <tr><td>6. Maintenance</td><td>Fix issues &amp; add enhancements</td></tr>
+    </table>
+
+    <h4>When to Use Waterfall?</h4>
+    <ul>
+      <li>Requirements are <strong>well-understood</strong> and unlikely to change</li>
+      <li>Project is <strong>small to medium</strong> in size</li>
+      <li><strong>Technology stack is mature</strong> and familiar</li>
+      <li>Safety-critical systems (aerospace, medical) where upfront verification is required</li>
+    </ul>
+
+    <h4>Advantages &amp; Disadvantages</h4>
+    <table>
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Simple and easy to understand</td><td>Inflexible — changes are expensive</td></tr>
+      <tr><td>Well-defined milestones</td><td>Customer sees product only at the end</td></tr>
+      <tr><td>Good documentation discipline</td><td>No feedback loop until late stages</td></tr>
+      <tr><td>Works for stable requirements</td><td>Not suitable for complex, evolving projects</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Waterfall_model.svg" loading="lazy" alt="Waterfall Model">
+      <div class="caption">Fig 4.1 — Waterfall Model: Sequential phases with feedback arrows (Royce, 1970)</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">What does the feedback arrows in Royce's original diagram mean?</span><br>
+      <strong>A:</strong> <span class="a">Royce actually included feedback arrows indicating that you should iterate between adjacent phases — but most implementations ignored them, leading to the rigid view of Waterfall.</span>
+    </div>
+
+    <!-- PROTOTYPING -->
+    <h3>4.2 Prototyping Model</h3>
+    <p>When requirements are <strong>unclear or uncertain</strong>, a <strong>prototype</strong> (working model) is built quickly to help users visualize and refine their needs. The prototype is typically thrown away or evolved into the final system.</p>
+
+    <h4>Steps in Prototyping</h4>
+    <ol>
+      <li><strong>Quick Design:</strong> Build a minimal version with core features</li>
+      <li><strong>Build Prototype:</strong> Rapid development using high-level tools</li>
+      <li><strong>Customer Evaluation:</strong> User interacts with prototype and gives feedback</li>
+      <li><strong>Refine Requirements:</strong> Update based on feedback</li>
+      <li><strong>Repeat</strong> until user is satisfied, then develop final system</li>
+    </ol>
+
+    <h4>Types of Prototypes</h4>
+    <table>
+      <tr><th>Type</th><th>Description</th></tr>
+      <tr><td>Throw-away / Rapid</td><td>Quick disposable prototype to clarify requirements; final system built from scratch</td></tr>
+      <tr><td>Evolutionary</td><td>Prototype is gradually refined into the final product</td></tr>
+      <tr><td>Incremental</td><td>Each increment adds a piece of the full system</td></tr>
+      <tr><td>Extreme</td><td>Used in web development — prototypes for each UI screen</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Prototyping_model.svg" loading="lazy" alt="Prototyping Model">
+      <div class="caption">Fig 4.2 — Prototyping Model: Iterative cycle of build, evaluate, refine</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Difference between throw-away and evolutionary prototyping?</span><br>
+      <strong>A:</strong> <span class="a">Throw-away is used only to <em>understand requirements</em> — then discarded, and the real system is built cleanly. Evolutionary prototyping <em>becomes</em> the final system — the prototype is gradually improved. Evolutionary is riskier because early design decisions may constrain the final architecture.</span>
+    </div>
+
+    <div class="example">
+      <strong>Real-World — Gmail Beta (2004–2009):</strong> Google launched Gmail as a "perpetual beta." Users got new features incrementally, the UI was constantly refined. They used <em>evolutionary prototyping</em> — the original prototype grew into the world's most popular email service. Gmail was "beta" for 5 years while continuously evolving.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — When Prototyping Fails:</strong> Prototyping can lead to <em>scope creep</em> — users keep asking for "just one more feature" since they see a working system. Without strict change control, the project never ends. Also, a poorly built throw-away prototype might be pressure-released into production (the "prototype becomes product" anti-pattern). Microsoft Windows 95's early prototypes were nearly shipped prematurely due to executive pressure.
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.2, Mall Ch.2, Sommerville Ch.2</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/ktiOLkd7SXk" target="_blank">Neso — Waterfall Model</a>
+      <a class="video-link" href="https://youtu.be/TU-PM7vQN4E" target="_blank">Education 4u — Waterfall &amp; Prototyping</a>
+      <a class="video-link hindi" href="https://youtu.be/LgExr7hOOcU" target="_blank">Gate Smashers — Waterfall Model</a>
+      <a class="video-link hindi" href="https://youtu.be/0O4qSFfHUZQ" target="_blank">Gate Smashers — Prototyping</a>
+      <a class="video-link hindi" href="https://youtu.be/VfTn44XASa8" target="_blank">5 Min Engineering — Prototyping</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 4:</strong>
+      <ul>
+        <li>Waterfall: Sequential, rigid, good for stable requirements</li>
+        <li>Prototyping: Build quick model to get user feedback; handles uncertainty</li>
+        <li>Throw-away vs Evolutionary vs Incremental prototypes</li>
+        <li>Risk of scope creep in prototyping</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 5: RAD MODEL & INCREMENTAL MODEL                                 -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">5</span> RAD Model &amp; Incremental Model</h2>
+
+    <!-- RAD -->
+    <h3>5.1 RAD Model (Rapid Application Development)</h3>
+    <p>Proposed by <strong>James Martin (1991)</strong>. RAD is an adaptation of the waterfall model that emphasizes <strong>extremely short development cycles</strong> (60–90 days) using component-based construction.</p>
+
+    <h4>Phases of RAD</h4>
+    <table>
+      <tr><th>Phase</th><th>Activity</th></tr>
+      <tr><td>1. Business Modeling</td><td>Define business processes, data flow</td></tr>
+      <tr><td>2. Data Modeling</td><td>Identify data objects &amp; relationships</td></tr>
+      <tr><td>3. Process Modeling</td><td>Define data transformations (DFDs)</td></tr>
+      <tr><td>4. Application Generation</td><td>Use 4GL / component libraries to build</td></tr>
+      <tr><td>5. Testing &amp; Turnover</td><td>Test components and deliver</td></tr>
+    </table>
+
+    <h4>When to Use RAD?</h4>
+    <ul>
+      <li>System can be <strong>modularized</strong> into independent components</li>
+      <li>Large reusable component libraries exist</li>
+      <li>Domain is <strong>well-understood</strong></li>
+      <li>Customer is available for rapid feedback</li>
+    </ul>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Difference between RAD and Prototyping?</span><br>
+      <strong>A:</strong> <span class="a">Prototyping is about <em>requirement clarification</em> via a quick mock-up. RAD is a full methodology for <em>rapid delivery</em> using components, 4GL, and strong time-boxing. RAD = reuse-heavy prototyping + strict deadlines.</span>
+    </div>
+
+    <!-- INCREMENTAL -->
+    <h3>5.2 Incremental Model</h3>
+    <p>In the incremental model, the product is designed, implemented, and tested <strong>incrementally</strong> (piece by piece) until the full product is ready. Each increment delivers a <strong>working version</strong> with added functionality.</p>
+
+    <h4>Key Features</h4>
+    <ul>
+      <li>First increment — core features (kernel)</li>
+      <li>Subsequent increments — add more capabilities</li>
+      <li>Each increment goes through its own SDLC (design → code → test)</li>
+      <li>Customer gets partial functionality early</li>
+    </ul>
+
+    <h4>Advantages &amp; Disadvantages</h4>
+    <table>
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Early delivery of core features</td><td>Requires good decomposition upfront</td></tr>
+      <tr><td>Easier to manage risk (smaller pieces)</td><td>May lead to "integration hell" later</td></tr>
+      <tr><td>Customer can provide feedback on each increment</td><td>Hard to get right architecture for future increments</td></tr>
+      <tr><td>Parallel development possible</td><td>Management overhead of multiple increments</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Incremental_model.svg" loading="lazy" alt="Incremental Model">
+      <div class="caption">Fig 5.1 — Incremental Model: Each increment adds functionality</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Incremental vs Iterative — same?</span><br>
+      <strong>A:</strong> <span class="a">No. <strong>Incremental</strong> = adding pieces of functionality (like stacking blocks). <strong>Iterative</strong> = refining the same piece through repeated cycles (like sculpting). Many modern models combine both: each increment is developed iteratively.</span>
+    </div>
+
+    <div class="example">
+      <strong>Real-World — Microsoft Windows:</strong> Windows XP → Vista → 7 → 8 → 10 is <em>not</em> incremental of one product. But <em>within a version</em>, Windows 10 used incremental model through feature updates (1903, 1909, 20H1, 20H2) — each a new increment adding capabilities to the same core OS.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — The "Integration Hell" Trap:</strong> When teams work on different increments in parallel without continuous integration, they hit <em>integration hell</em> at the end. Microsoft's "Integration Bus" for Windows Vista was legendary — hundreds of engineers merging code into one tree caused months of delays. Lesson: Use <strong>continuous integration</strong> (CI) with incremental model.
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.2 (RAD &amp; Incremental), Mall Ch.2</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/JeBeMxMG8VM" target="_blank">Education 4u — RAD Model</a>
+      <a class="video-link" href="https://youtu.be/h7u3zqKP9xY" target="_blank">Neso — Incremental Model</a>
+      <a class="video-link hindi" href="https://youtu.be/UdHjIym2MXc" target="_blank">Gate Smashers — RAD Model</a>
+      <a class="video-link hindi" href="https://youtu.be/AaGtNjUed1E" target="_blank">Gate Smashers — Incremental Model</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 5:</strong>
+      <ul>
+        <li>RAD: Component-based, 60–90 day cycles, requires reusable libraries</li>
+        <li>Incremental: Deliver core first, then add features in increments</li>
+        <li>Both give early value to customer but need good upfront architecture</li>
+        <li>RAD = time-boxed; Incremental = function-sized chunks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 6: SPIRAL MODEL & 4GT MODEL                                       -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">6</span> Spiral Model &amp; 4GT Model</h2>
+
+    <!-- SPIRAL -->
+    <h3>6.1 Spiral Model (Boehm, 1988)</h3>
+    <p>The <strong>Spiral Model</strong> by Barry Boehm is a <strong>risk-driven</strong> process model that combines prototyping with waterfall-like phases, organized in a spiral with four quadrants repeated in each loop.</p>
+
+    <h4>Four Quadrants of Each Spiral Loop</h4>
+    <table>
+      <tr><th>Quadrant</th><th>Activity</th></tr>
+      <tr><td>1. Determine Objectives</td><td>Set goals, constraints, alternatives for this iteration</td></tr>
+      <tr><td>2. Identify &amp; Resolve Risks</td><td>Analyze risks (technical, schedule, cost); build prototypes to mitigate</td></tr>
+      <tr><td>3. Develop &amp; Test</td><td>Design, code, test the next-level product</td></tr>
+      <tr><td>4. Plan Next Iteration</td><td>Review results and plan the next spiral loop</td></tr>
+    </table>
+
+    <h4>Key Concepts</h4>
+    <ul>
+      <li>Each loop produces an <strong>increasingly complete version</strong> of the software</li>
+      <li><strong>Risk analysis</strong> is the distinguishing feature — no other model emphasizes this</li>
+      <li>Inner loops = early prototyping, outer loops = full development</li>
+      <li>Number of loops is flexible</li>
+    </ul>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Spiral_model.svg" loading="lazy" alt="Spiral Model">
+      <div class="caption">Fig 6.1 — Spiral Model: Risk-driven iterative model (Boehm, 1988)</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">What makes spiral better for large projects?</span><br>
+      <strong>A:</strong> <span class="a">Risk analysis upfront prevents major failures. Large projects (NASA, defense) have high uncertainty — spiral's explicit risk handling makes it suitable. It also accommodates changes well since each loop is a fresh cycle.</span>
+    </div>
+
+    <!-- 4GT -->
+    <h3>6.2 Fourth Generation Techniques (4GT)</h3>
+    <p>4GT refers to the use of <strong>high-level specification languages</strong> and automated tools to <strong>generate executable code automatically</strong> from requirements. The idea: specify <em>what</em> the system should do — the tool generates <em>how</em>.</p>
+
+    <h4>4GT Development Process</h4>
+    <ol>
+      <li>User specifies requirements in a <strong>high-level language</strong> (e.g., SQL, report generators)</li>
+      <li>4GL tool <strong>translates</strong> specification into executable code</li>
+      <li>User evaluates results and <strong>iterates</strong></li>
+    </ol>
+
+    <h4>Examples of 4GL Tools</h4>
+    <table>
+      <tr><th>Category</th><th>Examples</th></tr>
+      <tr><td>Database Query</td><td>SQL, Oracle Forms</td></tr>
+      <tr><td>Report Generators</td><td>Crystal Reports, JasperReports</td></tr>
+      <tr><td>GUI Builders</td><td>Visual Basic, Delphi, MS Access</td></tr>
+      <tr><td>Code Generators</td><td>MATLAB Code Generator, Xtext</td></tr>
+      <tr><td>Modern Low-Code</td><td>OutSystems, Mendix, Power Apps</td></tr>
+    </table>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Is 4GT relevant today with AI code generation (GitHub Copilot, ChatGPT)?</span><br>
+      <strong>A:</strong> <span class="a">Absolutely. Modern low-code platforms and AI code generators are the <em>evolution</em> of 4GT. The same principle applies: describe intent (prompt/spec) → get generated code. The challenges remain: generated code quality, maintenance, and debugging still require human expertise.</span>
+    </div>
+
+    <div class="example">
+      <strong>Real-World — OutSystems (Low-Code):</strong> Companies use OutSystems to build enterprise apps 10x faster by visually specifying logic, data models, and UI — the platform generates entire web/mobile apps. This is a modern 4GT approach. Even Bank of America uses it for rapid prototyping.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — The 4GT Pitfall:</strong> 4GLs generate <strong>unmaintainable, bloated code</strong> when pushed beyond their intended domain. Many 4GL projects of the 1990s (like PowerBuilder, Delphi) ended up as "legacy platforms" that no one could extend. Same risk exists with today's low-code platforms — they work great for CRUD apps but fail for complex business logic. Always evaluate the <em>exit strategy</em> before committing to a 4GT platform.
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.2 (Spiral, 4GT), Mall Ch.2</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/YH4v5GZKrRM" target="_blank">Neso — Spiral Model</a>
+      <a class="video-link hindi" href="https://youtu.be/rHmXbsqBOnc" target="_blank">Gate Smashers — Spiral Model</a>
+      <a class="video-link hindi" href="https://youtu.be/ZJyrOAsKXBo" target="_blank">5 Minutes Engineering — Spiral Model</a>
+      <a class="video-link" href="https://youtu.be/OGDh1EIHN7I" target="_blank">Education 4u — 4GT Model</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 6:</strong>
+      <ul>
+        <li>Spiral: Risk-driven model with 4 quadrants per loop</li>
+        <li>Best for large, high-risk, complex projects</li>
+        <li>4GT: High-level spec → automatic code generation</li>
+        <li>Modern 4GT = Low-code platforms &amp; AI code generation</li>
+        <li>Caution: Generated code can become unmaintainable</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TOPIC 7: AGILE, RUP & CASE TOOLS                                       -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">7</span> Agile Process Model, RUP &amp; CASE Tools</h2>
+
+    <!-- AGILE -->
+    <h3>7.1 Agile Software Development</h3>
+    <p>Agile emerged in 2001 with the <strong>Agile Manifesto</strong> (17 signatories including Beck, Fowler, Schwaber). It prioritizes <strong>individuals and interactions</strong> over processes and tools, <strong>working software</strong> over comprehensive documentation, <strong>customer collaboration</strong> over contract negotiation, and <strong>responding to change</strong> over following a plan.</p>
+
+    <h4>12 Agile Principles</h4>
+    <ol>
+      <li>Customer satisfaction through early &amp; continuous delivery</li>
+      <li>Welcome changing requirements (even late in development)</li>
+      <li>Deliver working software frequently (weeks, not months)</li>
+      <li>Business people &amp; developers work together daily</li>
+      <li>Build projects around motivated individuals; trust them</li>
+      <li>Face-to-face conversation is the best communication</li>
+      <li>Working software is the primary measure of progress</li>
+      <li>Maintain a constant pace indefinitely (sustainable development)</li>
+      <li>Continuous attention to technical excellence &amp; good design</li>
+      <li>Simplicity — maximizing work <em>not done</em> is essential</li>
+      <li>Self-organizing teams produce the best architectures</li>
+      <li>Regular reflection and adjustment (retrospectives)</li>
+    </ol>
+
+    <h4>Popular Agile Methods</h4>
+    <table>
+      <tr><th>Method</th><th>Key Features</th></tr>
+      <tr><td>Scrum</td><td>30-day sprints, daily stand-ups, product backlog, sprint review</td></tr>
+      <tr><td>XP (Extreme Programming)</td><td>Pair programming, TDD, continuous integration, simple design</td></tr>
+      <tr><td>Kanban</td><td>Visual board, work-in-progress limits, continuous flow</td></tr>
+      <tr><td>Lean</td><td>Eliminate waste, amplify learning, decide as late as possible</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Agile_software_development.svg" loading="lazy" alt="Agile Software Development">
+      <div class="caption">Fig 7.1 — Agile Development Cycle: Iterative, incremental, customer-centric</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Is Agile just "no documentation / cowboy coding"?</span><br>
+      <strong>A:</strong> <span class="a">No. Agile values <em>working software over comprehensive documentation</em> — but documentation is still created when it adds value. Agile projects produce SRS, design docs, and test plans — but only as much as needed. "No documentation" is a dangerous misinterpretation.</span>
+    </div>
+
+    <!-- RUP -->
+    <h3>7.2 Rational Unified Process (RUP)</h3>
+    <p>RUP is an <strong>iterative software development framework</strong> created by Rational Software (now IBM). It combines elements of all process models while being use-case driven, architecture-centric, and iterative.</p>
+
+    <h4>RUP — 4 Phases</h4>
+    <table>
+      <tr><th>Phase</th><th>Key Milestone</th><th>Focus</th></tr>
+      <tr><td>Inception</td><td>Lifecycle Objectives Milestone</td><td>Scope, business case, feasibility</td></tr>
+      <tr><td>Elaboration</td><td>Lifecycle Architecture Milestone</td><td>Architecture, risk reduction, detailed plan</td></tr>
+      <tr><td>Construction</td><td>Initial Operational Capability</td><td>Code &amp; test majority of functionality</td></tr>
+      <tr><td>Transition</td><td>Product Release</td><td>Beta testing, deployment, user training</td></tr>
+    </table>
+
+    <h4>RUP — 6 Engineering Workflows</h4>
+    <ul>
+      <li><strong>Business Modeling</strong> — understanding the business</li>
+      <li><strong>Requirements</strong> — use-case driven elicitation</li>
+      <li><strong>Analysis &amp; Design</strong> — architecture design</li>
+      <li><strong>Implementation</strong> — coding &amp; unit testing</li>
+      <li><strong>Test</strong> — integration &amp; system testing</li>
+      <li><strong>Deployment</strong> — delivery &amp; installation</li>
+    </ul>
+    Plus 3 supporting workflows: Configuration Mgmt, Project Mgmt, Environment.
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/RUP_phases.svg" loading="lazy" alt="RUP Phases">
+      <div class="caption">Fig 7.2 — RUP: Phases (x-axis) and Workflows (y-axis) across iterations</div>
+    </div>
+
+    <!-- CASE -->
+    <h3>7.3 CASE Tools (Computer-Aided Software Engineering)</h3>
+    <p>CASE tools are <strong>automated tools</strong> that support software engineering activities — from requirements to maintenance. They help reduce manual effort, enforce standards, and improve quality.</p>
+
+    <h4>Classification of CASE Tools</h4>
+    <table>
+      <tr><th>Category</th><th>Purpose</th><th>Examples</th></tr>
+      <tr><td>Upper CASE</td><td>Support planning, analysis, design (front-end)</td><td>Microsoft Visio, Lucidchart, StarUML</td></tr>
+      <tr><td>Lower CASE</td><td>Support coding, testing, maintenance (back-end)</td><td>GitHub, JUnit, Selenium, Docker</td></tr>
+      <tr><td>Integrated CASE</td><td>Cover entire life cycle</td><td>IBM Rational Rose, Eclipse, Visual Studio</td></tr>
+      <tr><td>Diagramming</td><td>Create DFDs, ER diagrams, UML</td><td>draw.io, Enterprise Architect</td></tr>
+      <tr><td>Testing Tools</td><td>Automated testing &amp; coverage analysis</td><td>Selenium, JMeter, SonarQube</td></tr>
+      <tr><td>Configuration Mgmt</td><td>Version control and change management</td><td>Git, SVN, Jira, GitHub Actions</td></tr>
+      <tr><td>Reverse Engineering</td><td>Generate design from source code</td><td>Understand, IDA Pro, Ghidra</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/CASE_tools.svg" loading="lazy" alt="CASE Tools">
+      <div class="caption">Fig 7.3 — CASE tools support all phases of software development</div>
+    </div>
+
+    <div class="qa">
+      <strong>Q:</strong> <span class="q">Difference between Upper CASE and Lower CASE?</span><br>
+      <strong>A:</strong> <span class="a">Upper CASE focuses on <em>front-end</em> activities (requirements, design, modeling) — they help you think before you code. Lower CASE focuses on <em>back-end</em> (code generation, testing, maintenance). Ideally, you use integrated CASE tools that cover both.</span>
+    </div>
+
+    <div class="example">
+      <strong>Real-World — Spotify's Agile Model:</strong> Spotify uses a custom Agile model with <strong>Squads</strong> (autonomous teams like Scrum), <strong>Tribes</strong> (collection of squads), <strong>Chapters</strong> (horizontal skill groups), and <strong>Guilds</strong> (communities of interest). This is an evolution of Agile for large-scale organizations — showing that Agile must be adapted, not blindly followed.
+    </div>
+
+    <div class="hack">
+      <strong>HACKER VIEW — Agile Anti-Patterns (aka "Agile Fall"):</strong>
+      <ul>
+        <li><strong>"Scrum But":</strong> "We do Scrum but no retrospective, no sprint planning, no PO." That is NOT Scrum.</li>
+        <li><strong>Water-Scrum-Fall:</strong> Doing Waterfall planning for 6 months, then 2-week "sprints" for coding, then 6 months of testing. Misses the point entirely.</li>
+        <li><strong>Cargo Cult Agile:</strong> Using Jira boards and daily stand-ups but with no actual empowerment or customer collaboration.</li>
+        <li><strong>Metric Manipulation:</strong> Teams optimize for velocity (story points per sprint) instead of delivering real value. Leads to burnout and technical debt.</li>
+      </ul>
+      <strong>Lesson:</strong> Agile is a <em>mindset</em>, not a checklist. If you are not delivering working software frequently and adapting to change, you are not Agile.
+    </div>
+
+    <p><strong>Textbook Refs:</strong> Pressman Ch.3-4 (Agile), Ch.28 (CASE); Mall Ch.2 (RUP), Ch.4 (Agile); Sommerville Ch.3 (Agile)</p>
+    <div class="video-links">
+      <a class="video-link" href="https://youtu.be/OtorO0y5Rgs" target="_blank">Neso — Agile Model</a>
+      <a class="video-link" href="https://youtu.be/cR2uMnCLLk8" target="_blank">Education 4u — Agile</a>
+      <a class="video-link" href="https://youtu.be/UQe2BcFk2ds" target="_blank">Neso — RUP</a>
+      <a class="video-link hindi" href="https://youtu.be/Z9QbYZh1UcI" target="_blank">Gate Smashers — Agile</a>
+      <a class="video-link hindi" href="https://youtu.be/fQbwB6r4mBE" target="_blank">Gate Smashers — RUP</a>
+      <a class="video-link hindi" href="https://youtu.be/MtQQHrtcT10" target="_blank">5 Minutes Engineering — CASE Tools</a>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary — Topic 7:</strong>
+      <ul>
+        <li>Agile: 4 values + 12 principles; Scrum, XP, Kanban are key methods</li>
+        <li>RUP: 4 phases (Inception → Transition) x 6 engineering workflows</li>
+        <li>CASE Tools: Upper (design) + Lower (code/test) — automate process</li>
+        <li>Beware of Agile anti-patterns: "Scrum But", Cargo Cult Agile</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- FINAL COMPREHENSIVE COMPARISON TABLE                                  -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">C</span> Process Model Comparison — Comprehensive Table</h2>
+
+    <table>
+      <tr>
+        <th>Parameter</th><th>Waterfall</th><th>Prototyping</th><th>Incremental</th>
+        <th>RAD</th><th>Spiral</th><th>Agile</th><th>RUP</th>
+      </tr>
+      <tr>
+        <td>Nature</td>
+        <td>Sequential</td><td>Iterative feedback</td><td>Incremental builds</td>
+        <td>Component-based</td><td>Risk-driven</td><td>Iterative + Incremental</td><td>Iterative + Use-case driven</td>
+      </tr>
+      <tr>
+        <td>Requirement clarity</td>
+        <td>Must be clear upfront</td><td>Unclear/uncertain</td><td>Partially clear</td>
+        <td>Well-understood</td><td>Evolving</td><td>Evolving (accepted)</td><td>Evolving (refined iteratively)</td>
+      </tr>
+      <tr>
+        <td>Risk handling</td>
+        <td>Poor</td><td>Medium</td><td>Medium</td>
+        <td>Low</td><td>Excellent (primary focus)</td><td>Good (short iterations)</td><td>Good (architecture-centric in elaboration)</td>
+      </tr>
+      <tr>
+        <td>Customer involvement</td>
+        <td>Only at beginning &amp; end</td><td>High (evaluates prototype)</td><td>Medium (reviews increments)</td>
+        <td>High (rapid feedback)</td><td>Medium (reviews at milestones)</td><td>Very high (continuous)</td><td>Moderate</td>
+      </tr>
+      <tr>
+        <td>Team size</td>
+        <td>Medium–Large</td><td>Small–Medium</td><td>Medium</td>
+        <td>Small + Specialists</td><td>Large (needs risk analysts)</td><td>Small (5–9 per team)</td><td>Large (enterprise)</td>
+      </tr>
+      <tr>
+        <td>Documentation</td>
+        <td>Heavy</td><td>Moderate</td><td>Moderate</td>
+        <td>Light</td><td>Moderate</td><td>Minimal (but sufficient)</td><td>Heavy (formal)</td>
+      </tr>
+      <tr>
+        <td>Flexibility to change</td>
+        <td>Very low</td><td>High (during prototyping)</td><td>Medium</td>
+        <td>Low</td><td>High</td><td>Very high</td><td>High</td>
+      </tr>
+      <tr>
+        <td>Delivery speed</td>
+        <td>Slow</td><td>Moderate</td><td>Moderate–Fast</td>
+        <td>Very fast</td><td>Slow (many iterations)</td><td>Fast (2–4 week cycles)</td><td>Moderate</td>
+      </tr>
+      <tr>
+        <td>Best suited for</td>
+        <td>Stable requirements, safety-critical</td><td>UI-heavy, unclear needs</td><td>Large projects with core/release planning</td>
+        <td>Well-understood, modular, GUI-centric</td><td>High-risk, large-scale, R&amp;D</td><td>Most modern business apps, startups</td><td>Enterprise, long-lived systems</td>
+      </tr>
+      <tr>
+        <td>Maintenance cost</td>
+        <td>Very high</td><td>Moderate</td><td>Low–Moderate</td>
+        <td>Low (if well-componentized)</td><td>Moderate</td><td>Low (refactoring built-in)</td><td>Moderate</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- APPLICATIONS SECTION                                                   -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">A</span> Real-World Applications of Software Engineering</h2>
+
+    <table>
+      <tr><th>Domain</th><th>Application</th><th>SE Process Used</th></tr>
+      <tr><td>Aerospace</td><td>NASA Mars Rover software (2.5M lines C++)</td><td>Waterfall + Spiral with rigorous reviews</td></tr>
+      <tr><td>Healthcare</td><td>Epic Systems (Electronic Health Records)</td><td>Incremental + RUP (regulatory compliance)</td></tr>
+      <tr><td>E-Commerce</td><td>Amazon.com recommendation engine</td><td>Agile (Scrum) — continuous A/B testing</td></tr>
+      <tr><td>Banking</td><td>SWIFT payment network</td><td>RUP + rigorous testing (uptime 99.999%)</td></tr>
+      <tr><td>Social Media</td><td>Facebook/Meta newsfeed algorithm</td><td>Agile + DevOps (multiple deployments/day)</td></tr>
+      <tr><td>Automotive</td><td>Tesla Autopilot (real-time AI)</td><td>Spiral (risk-driven for safety) + Agile updates</td></tr>
+      <tr><td>Gaming</td><td>Fortnite (Unreal Engine 5)</td><td>Agile + Incremental (weekly content updates)</td></tr>
+      <tr><td>Telecom</td><td>5G Network Management Systems</td><td>Incremental (feature rollout across towers)</td></tr>
+      <tr><td>Government</td><td>India's Aadhaar (largest biometric ID)</td><td>Incremental + Prototyping (scaled gradually)</td></tr>
+      <tr><td>Education</td><td>BYJU'S learning platform</td><td>Agile (sprint-based feature delivery)</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Key Insight:</strong> No single process fits all. Organizations often <strong>combine models</strong> — e.g., using Waterfall for requirements + Agile for development + Spiral for risk management. This is called a <strong>hybrid process</strong>.
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 10 ADVANCED QUESTIONS                                                  -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">Q</span> Advanced Questions (A1–A10)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">"The Waterfall model is dead." Critically analyze this statement with modern software trends.</span><br>
+      <strong>Answer:</strong> <span class="a">Waterfall is not dead — it is domain-appropriate. Safety-critical systems (medical devices, avionics, nuclear plants) still use Waterfall-style processes because they need <em>traceability</em>, <em>formal verification</em>, and <em>upfront certification</em>. DO-178C (aerospace) mandates document-heavy phases. However, for most business apps where requirements evolve, Agile is superior. The blanket statement "Waterfall is dead" is an oversimplification.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">A startup has a brilliant idea but zero market validation. Which process model should they use and why?</span><br>
+      <strong>Answer:</strong> <span class="a">They should use <strong>Prototyping + Agile (Lean Startup)</strong>. Build a Minimum Viable Product (MVP) quickly using prototyping, get customer feedback, and iterate. The Lean Startup methodology (Eric Ries) formalizes this: Build → Measure → Learn loop. Spiral is too heavy, Waterfall too rigid. The goal is <em>validated learning</em>, not feature-complete delivery.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">Compare and contrast the role of risk analysis in the Spiral model vs. Agile risk management.</span><br>
+      <strong>Answer:</strong> <span class="a">Spiral has <em>explicit, formal risk analysis</em> in every loop — identifying, prioritizing, and mitigating risks before development. Agile handles risk <em>implicitly</em> through short iterations — any mistake costs at most 2–4 weeks. Spiral is proactive (predict risks), Agile is reactive (fail fast, recover fast). For high-risk projects (NASA, defense), Spiral's formal risk management is essential. For web apps, Agile's fail-fast is sufficient.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">What is the main reason software projects fail even with Agile? Discuss with the "Agile Industrial Complex."</span><br>
+      <strong>Answer:</strong> <span class="a">Agile fails when teams adopt <em>rituals without values</em>. The "Agile Industrial Complex" refers to certification mills, tool vendors, and consultants who sell Agile-as-a-product rather than Agile-as-a-mindset. Common failures: (1) Daily stand-ups become status reports to management (not peer coordination). (2) Sprints are planned with unrealistic scope (Waterfall thinking in sprints). (3) Retrospectives become blame sessions. The CHAOS report shows Agile projects still fail ~20% of the time — usually due to <em>cultural</em> not <em>process</em> issues.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">Explain the concept of "technical debt" and how different process models handle it.</span><br>
+      <strong>Answer:</strong> <span class="a">Technical debt is the implied cost of future rework caused by choosing an easy (quick and dirty) solution now instead of a better approach. <strong>Waterfall</strong> generates huge technical debt because design flaws are discovered only during testing. <strong>Agile</strong> manages it through continuous refactoring and the principle of "leave the code cleaner than you found it." <strong>Spiral</strong> mitigates it by addressing architectural risks early. Extreme Programming (XP) explicitly includes refactoring as a core practice. Ignoring technical debt leads to "broken windows" — the codebase deteriorates exponentially.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">Draw a parallel between the software process and the construction of the Burj Khalifa. Which model best represents it?</span><br>
+      <strong>Answer:</strong> <span class="a">The Burj Khalifa was built using a <strong>Waterfall-like approach with strong prototyping and simulation</strong> for wind engineering. The design had to be <em>complete upfront</em> because changing the foundation after construction was impossible. They built large-scale physical prototypes (wind tunnel models) to validate the design — analogous to throw-away prototyping. However, interior fit-outs used an incremental approach (floor by floor). Real mega-projects are <strong>hybrid</strong> — different phases use different models.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">What is the "Iron Triangle" of software engineering? How do different process models bend it?</span><br>
+      <strong>Answer:</strong> <span class="a">The Iron Triangle: <strong>Scope × Time × Cost = Quality.</strong> You cannot change one without affecting another. <strong>Waterfall</strong> fixes scope and time first → cost and quality adjust (often quality suffers). <strong>Agile</strong> fixes time and cost (fixed sprint duration, fixed team size) → scope is variable (prioritized backlog). <strong>RUP</strong> fixes scope and quality → time/cost are negotiated. Modern thinking adds a fourth vertex: <strong>Risk</strong> — making it a diamond.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">Compare the role of "process" in open-source software development vs. proprietary development.</span><br>
+      <strong>Answer:</strong> <span class="a">Open-source projects (Linux, Python) often use a <strong>Bazaar model</strong> (Raymond, 1997) — many eyeballs, decentralized, trust-based, informal process. Proprietary development uses <strong>Cathedral model</strong> — centralized, planned, formal milestones. However, modern OSS projects like Kubernetes follow structured processes (SIGs, release teams, CI/CD, code review) that resemble Agile/RUP. The gap is narrowing — both recognize that <em>some</em> process is necessary for quality at scale.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">How does DevOps relate to the software process models discussed in this unit?</span><br>
+      <strong>Answer:</strong> <span class="a">DevOps is not a new process model — it is a <strong>cultural and technical movement</strong> that extends <em>Agile</em> into operations. It adds continuous integration (CI), continuous deployment (CD), infrastructure-as-code, and monitoring. While Agile focuses on Dev-Customer collaboration, DevOps focuses on Dev-Ops collaboration. The underlying process remains iterative/incremental, but with <em>automated pipelines</em> that reduce deployment risk. It effectively compresses the "deployment and maintenance" phases into every sprint.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">You are the CTO of a company building a Mars rover. Which process model would you choose? Justify step by step.</span><br>
+      <strong>Answer:</strong> <span class="a">I would choose a <strong>Hybrid: Waterfall + Spiral</strong>. (1) <strong>Requirements:</strong> Fixed, extensively documented (NASA standards). Waterfall-style phase. (2) <strong>Architecture:</strong> Spiral model with multiple risk-driven loops — radiation hardening, real-time constraints, redundancy analysis are high-risk areas addressed in early spirals. (3) <strong>Software components:</strong> For low-risk modules (telemetry logging), use Agile within the spiral iteration. (4) <strong>Testing:</strong> Formal V&amp;V (verification &amp; validation) following Waterfall's test-each-phase approach. (5) <strong>Deployment:</strong> One-shot deployment (no updates possible on Mars) — requires exhaustive pre-deployment testing. The dominant theme is <strong>risk management</strong> because a software bug costs $2B+ and cannot be patched.</span>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TRICKS TO REMEMBER (MNEMONICS)                                        -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">T</span> Tricks &amp; Mnemonics to Remember</h2>
+
+    <div class="trick-box">
+      <strong>1. "WATER" — Waterfall Model Phases:</strong>
+      <ul>
+        <li><strong>W</strong> — Write Requirements</li>
+        <li><strong>A</strong> — Architecture Design</li>
+        <li><strong>T</strong> — Technology Coding</li>
+        <li><strong>E</strong> — Execute Testing</li>
+        <li><strong>R</strong> — Release &amp; Maintain</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>2. "SPIRAL" — Spiral Model Quadrants:</strong>
+      <ul>
+        <li><strong>S</strong> — Set objectives (Quadrant 1)</li>
+        <li><strong>P</strong> — Pinpoint &amp; resolve risks (Quadrant 2)</li>
+        <li><strong>I</strong> — Implement &amp; test (Quadrant 3)</li>
+        <li><strong>R</strong> — Review &amp; plan next (Quadrant 4)</li>
+        <li><strong>A</strong> — Always involve customer</li>
+        <li><strong>L</strong> — Loop until done</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>3. Agile Manifesto — "ICRC" (4 Core Values):</strong>
+      <ul>
+        <li><strong>I</strong> — Individuals &amp; Interactions (over processes &amp; tools)</li>
+        <li><strong>C</strong> — Customer Collaboration (over contract negotiation)</li>
+        <li><strong>R</strong> — Responding to Change (over following a plan)</li>
+        <li><strong>C</strong> — Comprehensive... wait, <strong>Working Software</strong> (over comprehensive documentation)</li>
+      </ul>
+      <em>Better mnemonic: "I Can Run Code" — Individuals, Collaboration, Respond, Code (working software).</em>
+    </div>
+
+    <div class="trick-box">
+      <strong>4. "RAPID" — RAD Model Phases:</strong>
+      <ul>
+        <li><strong>R</strong> — Requirements (Business Modeling)</li>
+        <li><strong>A</strong> — Application Generation (4GL code gen)</li>
+        <li><strong>P</strong> — Process Modeling</li>
+        <li><strong>I</strong> — Implementation (Testing &amp; Turnover)</li>
+        <li><strong>D</strong> — Data Modeling</li>
+      </ul>
+      <em>Order: Business → Data → Process → Generate → Test. Mnemonic: "Big Data Programs Generate Results".</em>
+    </div>
+
+    <div class="trick-box">
+      <strong>5. "PRIMES" — Characteristics of Software:</strong>
+      <ul>
+        <li><strong>P</strong> — Product (not a physical good)</li>
+        <li><strong>R</strong> — Replicable (zero marginal cost)</li>
+        <li><strong>I</strong> — Intangible (cannot touch it)</li>
+        <li><strong>M</strong> — Malleable (easy to change, also easy to break)</li>
+        <li><strong>E</strong> — Ever-changing (maintenance never ends)</li>
+        <li><strong>S</strong> — System (many interacting components)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>6. "ICET" — RUP Phases (in order):</strong>
+      <ul>
+        <li><strong>I</strong> — Inception</li>
+        <li><strong>C</strong> — Construction</li>
+        <li><strong>E</strong> — Elaboration</li>
+        <li><strong>T</strong> — Transition</li>
+      </ul>
+      <em>Correction: True order is I → E → C → T. Mnemonic: "I Eat Cake Too".</em>
+    </div>
+
+    <div class="trick-box">
+      <strong>7. "12 Agile Principles" — Quick Mental Shortcut:</strong>
+      "Customers want working software frequently. Business people &amp; developers talk face-to-face. Motivated teams build good designs simply. Self-organizing teams reflect regularly."
+      <br><em>Number categories: 4 delivery (1-4), 3 people (5-7), 3 technical (8-10), 2 team (11-12).</em>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- QUICK RECAP TABLE                                                     -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">R</span> Quick Recap</h2>
+
+    <table>
+      <tr><th>Concept</th><th>One-Liner</th></tr>
+      <tr><td>Software Engineering</td><td>Systematic, disciplined approach to building software</td></tr>
+      <tr><td>Software Crisis</td><td>Chronic failure to deliver on time, budget, and quality</td></tr>
+      <tr><td>Software Myths</td><td>"More programmers = faster" (Brooks' Law); "If it compiles, it works"</td></tr>
+      <tr><td>Generic Process</td><td>Communication → Planning → Modeling → Construction → Deployment</td></tr>
+      <tr><td>SDLC Phases</td><td>Req Analysis → Design → Implementation → Testing → Deployment → Maintenance</td></tr>
+      <tr><td>Waterfall Model</td><td>Sequential, rigid, best for stable requirements</td></tr>
+      <tr><td>Prototyping Model</td><td>Quick mock-up to clarify requirements; throw-away or evolutionary</td></tr>
+      <tr><td>RAD Model</td><td>Component-based rapid delivery; 60–90 day cycles</td></tr>
+      <tr><td>Incremental Model</td><td>Deliver core first, add features in increments</td></tr>
+      <tr><td>Spiral Model</td><td>Risk-driven; four quadrants per loop</td></tr>
+      <tr><td>4GT Model</td><td>High-level spec → auto code generation</td></tr>
+      <tr><td>Agile Model</td><td>Iterative, customer-centric, 12 principles, Scrum/XP/Kanban</td></tr>
+      <tr><td>RUP</td><td>Iterative framework: 4 phases × 6 engineering workflows</td></tr>
+      <tr><td>CASE Tools</td><td>Automated tools supporting SE activities (Upper/Lower/Integrated)</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Exam Tip:</strong> Questions often ask to "compare Waterfall and Spiral" or "explain when to use each model." Always structure your answer with: <em>Definition → Diagram → Steps → Advantages → Disadvantages → When to use → Example.</em> This 7-point structure guarantees full marks.
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TEXTBOOK REFERENCES                                                    -->
+  <!-- ====================================================================== -->
+  <div class="section">
+    <h2><span class="num">B</span> Textbook References</h2>
+    <table>
+      <tr><th>Author</th><th>Book</th><th>Edition</th><th>Relevant Chapters</th></tr>
+      <tr><td>Roger S. Pressman</td><td>Software Engineering: A Practitioner's Approach</td><td>6th / 7th / 8th</td><td>Ch.1 (SE &amp; Myths), Ch.2 (Process Models), Ch.3-4 (Agile), Ch.28 (CASE)</td></tr>
+      <tr><td>Ian Sommerville</td><td>Software Engineering</td><td>9th / 10th</td><td>Ch.1 (Introduction), Ch.2 (Process), Ch.3 (Agile)</td></tr>
+      <tr><td>Rajib Mall</td><td>Fundamentals of Software Engineering</td><td>4th</td><td>Ch.1 (Intro), Ch.2 (Process Models), Ch.4 (Agile)</td></tr>
+      <tr><td>Pankaj Jalote</td><td>An Integrated Approach to Software Engineering</td><td>3rd</td><td>Ch.1 (SE Concepts), Ch.2 (Life Cycle Models)</td></tr>
+      <tr><td>Barry W. Boehm</td><td>Spiral Model Paper (1988)</td><td>—</td><td>Original paper: "A Spiral Model of Software Development and Enhancement"</td></tr>
+    </table>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- FOOTER                                                                 -->
+  <!-- ====================================================================== -->
+  <div style="text-align:center; color:#64748b; font-size:13px; padding:24px 0 0; border-top:1px solid #334155; margin-top:24px;">
+    <p>Unit 1 — Fundamentals of Software Engineering | IT3502 Software Engineering | B.Tech IT Semester V</p>
+    <p>Content compiled from Pressman, Sommerville, Mall &amp; Jalote | Prepared for academic reference</p>
+  </div>
+</div>
+</body>
+</html>

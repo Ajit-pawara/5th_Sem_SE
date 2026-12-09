@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 — Design Methods | Software Engineering</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; line-height: 1.7; min-height: 100vh; }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+.header { text-align: center; padding: 48px 0 32px; border-bottom: 1px solid #334155; margin-bottom: 40px; }
+.header h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header p { color: #94a3b8; margin-top: 8px; }
+.header .badge { display: inline-block; background: #1e40af; color: #93c5fd; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; margin-bottom: 28px; transition: box-shadow 0.2s; }
+.section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size: 22px; font-weight: 700; color: #60a5fa; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #1e40af; border-radius: 8px; font-size: 14px; color: #fff; flex-shrink: 0; }
+.section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+.section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+.section p { color: #cbd5e1; margin-bottom: 10px; }
+.section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+.section li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 10px; overflow: hidden; font-size: 14px; }
+th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2a42; }
+tr:nth-child(even) td { background: #1a2538; }
+.example { background: linear-gradient(135deg, #0f2e1a, #0a1f12); border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.example strong { color: #86efac; }
+.highlight { background: linear-gradient(135deg, #2e1f0a, #1f1508); border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.highlight strong { color: #fcd34d; }
+.hack { background: linear-gradient(135deg, #2a0f0f, #1a0808); border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.hack strong { color: #fca5a5; }
+.video-link { display: inline-flex; align-items: center; gap: 6px; background: #312e81; color: #a5b4fc; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s; }
+.video-link:hover { background: #4338ca; color: #e0e7ff; }
+.video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+.video-link.hindi:hover { background: #6d28d9; }
+.qa { background: linear-gradient(135deg, #1a1a2e, #16213e); border-left: 4px solid #818cf8; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.qa strong { color: #a5b4fc; }
+.qa .q { color: #fbbf24; font-weight: 600; }
+.qa .a { color: #86efac; }
+.summary-box { background: linear-gradient(135deg, #1e1b4b, #172554); border: 1px solid #4338ca; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.summary-box strong { color: #a5b4fc; }
+.summary-box ul { margin: 6px 0 0 16px; }
+.summary-box li { color: #c7d2fe; }
+.trick-box { background: linear-gradient(135deg, #2e1f0a, #1f1508); border: 1px solid #f59e0b; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.trick-box strong { color: #fcd34d; }
+.trick-box ul { margin: 6px 0 0 16px; }
+.trick-box li { color: #c7d2fe; }
+.diagram { text-align: center; margin: 16px 0; }
+.diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+.diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+.img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.img-row .diagram { flex: 1; min-width: 250px; }
+@media (max-width: 600px) { .container { padding: 16px; } .section { padding: 20px; } table { font-size: 12px; } th, td { padding: 6px 8px; } .diagram img, .diagram svg { max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Unit 5: Design Methods</h1>
+  <p>IT3502 — Software Engineering &nbsp;|&nbsp; B.Tech IT, Semester 5</p>
+  <span class="badge">CO1 · CO3 &nbsp;|&nbsp; Hours: 05</span>
+</div>
+
+<!-- ========== SECTION 1 ========== -->
+<div class="section">
+  <h2><span class="num">1</span> Architectural Design &amp; Design Process</h2>
+
+  <p>Architectural design is the <strong>earliest design activity</strong> in the software engineering process. It establishes the <strong>skeletal structure</strong> of the system — defining components, their properties, interactions, and the patterns that govern them.</p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Software_design_process.svg" alt="Software Design Process" loading="lazy">
+    <div class="caption">Figure 1: The software design process — from requirements to detailed design.</div>
+  </div>
+
+  <h3>Design Process Overview</h3>
+  <p>The design process translates <strong>requirements</strong> (analysis model) into a <strong>design model</strong>. It consists of the following stages:</p>
+  <ol>
+    <li><strong>Data Design</strong> — transform data-flow model into data structures (ERD → database schema).</li>
+    <li><strong>Architectural Design</strong> — derive overall system structure, component relationships, and control flow.</li>
+    <li><strong>Interface Design</strong> — define how software communicates with users, other systems, and hardware.</li>
+    <li><strong>Component-Level (Procedural) Design</strong> — specify internal algorithms and data structures for each component.</li>
+  </ol>
+
+  <h3>Why Architecture Matters</h3>
+  <ul>
+    <li><strong>Stakeholder communication</strong> — architecture is a shared abstraction.</li>
+    <li><strong>Reuse</strong> — architectural decisions enable or inhibit reuse.</li>
+    <li><strong>Evolution</strong> — good architecture accommodates change.</li>
+    <li><strong>Performance, security, reliability</strong> — all are rooted in architecture.</li>
+  </ul>
+
+  <h3>Architectural Styles</h3>
+  <table>
+    <tr><th>Style</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Layered</td><td>Organised into layers; each layer serves the one above it.</td><td>OSI model, TCP/IP</td></tr>
+    <tr><td>Client-Server</td><td>Clients request services from a central server.</td><td>Web applications</td></tr>
+    <tr><td>Pipe-and-Filter</td><td>Data flows through a series of processing filters.</td><td>Unix shell pipelines</td></tr>
+    <tr><td>Repository</td><td>All components share a central data store.</td><td>Database management systems</td></tr>
+    <tr><td>MVC</td><td>Separates data (Model), UI (View), and control (Controller).</td><td>Web frameworks (Django, Rails)</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Software_architecture_diagram_%28flow%29.svg" alt="Architectural Flow" loading="lazy">
+    <div class="caption">Figure 2: Typical software architecture flow diagram.</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is the difference between <strong>architectural design</strong> and <strong>detailed design</strong>?</p>
+    <p><span class="a">A:</span> Architectural design describes the <strong>high-level structure</strong> — components, connectors, and constraints — while detailed (procedural) design specifies the <strong>internal logic</strong> of each component. Think of architecture as the <em>floor plan</em> and detailed design as the <em>wiring diagram</em>.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How does architectural design relate to requirements?</p>
+    <p><span class="a">A:</span> Requirements specify <strong>what</strong> the system should do; architecture specifies <strong>how</strong> the system will be structured to achieve that. Non-functional requirements (performance, security, modifiability) heavily influence architectural choices — e.g., a security-critical system may use a layered architecture with strict access control between layers.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Hack: Architectural Security Flaws</strong><br>
+    In 2017, <strong>Equifax</strong> suffered a breach exposing 147M records due to a <strong>layered architecture failure</strong> — an unpatched Apache Struts vulnerability (CVE-2017-5638) in the presentation layer gave attackers access to the <strong>data layer</strong> because network segmentation between layers was absent. <em>Lesson: Architecture must enforce security boundaries, not just logical separation.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — ATM System Architecture</strong><br>
+    The ATM system uses a <strong>client-server</strong> architectural style:<br>
+    <em>Client tier</em> — ATM machine (card reader, keypad, display, cash dispenser)<br>
+    <em>Server tier</em> — Bank server (account database, transaction processor)<br>
+    <em>Communication</em> — Secure channel (TCP/SSL) between ATM and server.<br>
+    This separation allows thousands of ATMs to connect to a centralised bank backend.
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Architectural Design</strong>
+    <ul>
+      <li>Architecture is the <strong>blueprint</strong> of the software system.</li>
+      <li>Architectural styles (layered, client-server, etc.) provide reusable solutions.</li>
+      <li>Good architecture enables <strong>reuse, evolution, and quality attributes</strong>.</li>
+      <li>Security must be designed into the architecture, not bolted on later.</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=f3hDvFg4wVQ" target="_blank" rel="noopener">&#9654; Architectural Design — English (Pressman)</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=rXpKZpBcBxM" target="_blank" rel="noopener">&#9654; Architectural Design — Hindi</a>
+</div>
+
+<!-- ========== SECTION 2 ========== -->
+<div class="section">
+  <h2><span class="num">2</span> Transform &amp; Transaction Flow</h2>
+
+  <p>Data flow is the <strong>movement of data</strong> through a system. In structured analysis, two dominant flow patterns drive architectural design: <strong>transform flow</strong> and <strong>transaction flow</strong>. Understanding these is critical for deriving the architecture from a DFD (Data Flow Diagram).</p>
+
+  <h3>Transform Flow</h3>
+  <p>In transform flow, data enters the system along an <strong>incoming flow path</strong>, is <strong>processed (transformed)</strong> at a central transform centre, and then exits along an <strong>outgoing flow path</strong>. This is a <em>linear</em> pattern.</p>
+  <ul>
+    <li><strong>Incoming branch</strong> — data arrives from external entities (e.g., user input, sensor).</li>
+    <li><strong>Transform centre</strong> — the core processing logic that converts input data to output data.</li>
+    <li><strong>Outgoing branch</strong> — the processed data leaves the system (e.g., display, file).</li>
+  </ul>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transform_flow.svg" alt="Transform Flow" loading="lazy">
+    <div class="caption">Figure 3: Transform flow — data enters, is transformed at the centre, and exits.</div>
+  </div>
+
+  <h3>Transaction Flow</h3>
+  <p>In transaction flow, data enters via a <strong>single path</strong> and is dispatched to <strong>one of many action paths</strong> based on a <strong>transaction type</strong>. The central dispatcher evaluates the transaction and routes control.</p>
+  <ul>
+    <li><strong>Transaction centre</strong> — examines the incoming transaction and routes it to the appropriate handler.</li>
+    <li><strong>Action paths</strong> — independent modules that process specific transaction types.</li>
+    <li>Common in <strong>menu-driven systems, request handlers, and command processors</strong>.</li>
+  </ul>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transaction_flow.svg" alt="Transaction Flow" loading="lazy">
+    <div class="caption">Figure 4: Transaction flow — a central dispatcher routes to different action modules.</div>
+  </div>
+
+  <h3>Transform vs. Transaction Flow — Comparison</h3>
+  <table>
+    <tr><th>Aspect</th><th>Transform Flow</th><th>Transaction Flow</th></tr>
+    <tr><td>Data path</td><td>Single linear path in → process → out</td><td>Single entry, multiple branch paths</td></tr>
+    <tr><td>Central element</td><td>Transform centre (processing hub)</td><td>Transaction centre (dispatcher)</td></tr>
+    <tr><td>Control structure</td><td>Sequential / pipeline</td><td>Switch-case / dispatch table</td></tr>
+    <tr><td>Best suited for</td><td>Batch processing, data processing apps</td><td>Menu systems, command interpreters, web routers</td></tr>
+    <tr><td>Example</td><td>Compiler (source → lex/parse → codegen)</td><td>ATM (read card → dispatch to withdraw/deposit/balance)</td></tr>
+    <tr><td>Modifiability</td><td>Changing the transform affects whole flow</td><td>Adding a new transaction is easy (add a new action path)</td></tr>
+  </table>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Can a system have both transform and transaction flows?</p>
+    <p><span class="a">A:</span> Yes. Many real systems combine both. For example, a web server uses <strong>transaction flow</strong> at the routing level (dispatch by URL path) and <strong>transform flow</strong> within each handler (process request → build response). The architectural design identifies the dominant flow pattern for each subsystem.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How do you identify the transform centre in a DFD?</p>
+    <p><span class="a">A:</span> Look for the <strong>most abstract processing bubble</strong> in the centre of the DFD — it represents the primary transformation. Incoming flows converge toward it; outgoing flows diverge from it. If multiple flows suggest dispatch, it&rsquo;s a transaction flow instead.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Hack: Transaction Flow Exploitation</strong><br>
+    In 2014, <strong>OpenSSL Heartbleed</strong> (CVE-2014-0160) exploited a missing bounds check in the <strong>heartbeat transaction handler</strong>. The dispatcher routed the heartbeat request to the wrong action path — a classic transaction flow flaw where the <strong>transaction centre failed to validate</strong> the incoming request before dispatch. <em>Lesson: Every transaction handler must validate its input at the dispatch boundary.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — Library Management System</strong><br>
+    <em>Transform flow:</em> When processing a book return, the system takes the book ID (<em>incoming</em>), updates the database record (<em>transform</em>), and generates a confirmation slip (<em>outgoing</em>).<br>
+    <em>Transaction flow:</em> The main menu dispatches to issue-book, return-book, search-book, or fine-payment handlers based on user selection — a classic transaction centre pattern.
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Transform &amp; Transaction Flow</strong>
+    <ul>
+      <li><strong>Transform flow</strong> — linear data processing (in → process → out).</li>
+      <li><strong>Transaction flow</strong> — dispatch-based branching (single entry, many exits).</li>
+      <li>Identifying the dominant flow guides architectural decomposition.</li>
+      <li>Transaction centres are vulnerable if input validation is inadequate.</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=3l1jP6sA1fI" target="_blank" rel="noopener">&#9654; Transform &amp; Transaction Flow — English</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=cfWMA9sPXu0" target="_blank" rel="noopener">&#9654; Transform &amp; Transaction Flow — Hindi</a>
+</div>
+
+<!-- ========== SECTION 3 ========== -->
+<div class="section">
+  <h2><span class="num">3</span> Design Steps</h2>
+
+  <p>The software design process follows a systematic sequence of steps. Pressman outlines <strong>9 design steps</strong> that guide the designer from the analysis model to a detailed, implementable design specification.</p>
+
+  <h3>The 9 Design Steps</h3>
+  <ol>
+    <li><strong>Review the analysis model</strong> — Verify DFDs, ERDs, and STD for correctness and completeness.</li>
+    <li><strong>Identify the type of data flow</strong> — Determine whether each DFD is transform or transaction flow.</li>
+    <li><strong>Isolate the transform / transaction centre</strong> — Mark the boundaries of the central processing or dispatch element.</li>
+    <li><strong>Map DFD to a program structure</strong> — Create a structure chart with modules derived from flow boundaries.</li>
+    <li><strong>Refine the control hierarchy</strong> — Add supervisory and coordination modules as needed.</li>
+    <li><strong>Refine the data model</strong> — Define data structures and database schemas.</li>
+    <li><strong>Develop interface design</strong> — Specify user interface, external interfaces, and internal interfaces.</li>
+    <li><strong>Develop procedural design</strong> — Write pseudocode, flowcharts, or decision tables for each module.</li>
+    <li><strong>Review and iterate</strong> — Verify against requirements, check for completeness, and refine.</li>
+  </ol>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Flowchart_example.svg" alt="Design Steps Flowchart" loading="lazy">
+    <div class="caption">Figure 5: A flowchart illustrating the iterative design steps.</div>
+  </div>
+
+  <h3>Mapping DFD to Structure Chart</h3>
+  <p>The key step (#4) involves dividing the DFD into three regions:</p>
+  <table>
+    <tr><th>DFD Region</th><th>Structure Chart Module</th><th>Responsibility</th></tr>
+    <tr><td>Incoming flow</td><td>Afferent modules</td><td>Receive input, validate, convert to internal form</td></tr>
+    <tr><td>Transform centre</td><td>Central transform module</td><td>Perform core processing</td></tr>
+    <tr><td>Outgoing flow</td><td>Efferent modules</td><td>Format output, send to external entities</td></tr>
+  </table>
+  <p>For <strong>transaction flow</strong>, the mapping becomes: <em>incoming flow → dispatch module → one action module per transaction type → efferent modules for each action.</em></p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Structure_chart_example.svg" alt="Structure Chart" loading="lazy">
+    <div class="caption">Figure 6: A structure chart showing module hierarchy derived from DFD mapping.</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is the role of <strong>step 8 (procedural design)</strong> in the design steps?</p>
+    <p><span class="a">A:</span> Procedural design defines the <strong>algorithmic details</strong> of each module — the exact sequence of steps, decision logic, loops, and data manipulations. While architectural design (steps 1-5) answers <em>&ldquo;what modules exist?&rdquo;</em>, procedural design answers <em>&ldquo;how does each module work?&rdquo;</em></p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Why is step 9 (review and iterate) important?</p>
+    <p><span class="a">A:</span> Design is inherently <strong>iterative</strong>. Early decisions may need revision as details emerge. A review catches inconsistencies, missing modules, interface mismatches, and violations of design heuristics (e.g., high coupling, low cohesion). Skipping review leads to integration nightmares.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Fail: Skipping Design Review</strong><br>
+    The <strong>Denver International Airport baggage system (1994)</strong> failed catastrophically because the design skipped proper review steps. The architectural model (step 4) was never validated against the DFD — the system&rsquo;s <strong>transform centre</strong> could not handle the &gt;1,000 baggage carts simultaneously. Result: $560M loss and 16-month delay. <em>Lesson: Design review is non-negotiable.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — Banking System Design Steps</strong><br>
+    <strong>Step 1-2:</strong> Review DFD — identify transaction flow (menu-driven: deposit, withdraw, transfer, statement).<br>
+    <strong>Step 3:</strong> Isolate transaction centre — the <em>RequestRouter</em> module.<br>
+    <strong>Step 4:</strong> Map to structure chart — <em>RequestRouter</em> → <em>DepositHandler</em>, <em>WithdrawHandler</em>, etc.<br>
+    <strong>Step 5-6:</strong> Add <em>AuthManager</em> (control), define <em>Account</em> and <em>Transaction</em> data structures.<br>
+    <strong>Step 7-8:</strong> Design the ATM UI screens; write pseudocode for balance update logic.<br>
+    <strong>Step 9:</strong> Review: is the &ldquo;transfer&rdquo; handler duplicating deposit+withdraw logic? Refactor.
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Design Steps</strong>
+    <ul>
+      <li>Design follows <strong>9 systematic steps</strong> from analysis to detailed procedural spec.</li>
+      <li>DFD-to-structure-chart mapping is the <strong>core transformation</strong>.</li>
+      <li>Review and iteration are <strong>mandatory</strong> — design is never perfect on the first pass.</li>
+      <li>Skipping any step propagates defects downstream.</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=X6_P0E1IhGs" target="_blank" rel="noopener">&#9654; Design Steps — English (Pressman)</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=SlmOaRG1ryw" target="_blank" rel="noopener">&#9654; Design Steps — Hindi</a>
+</div>
+
+<!-- ========== SECTION 4 ========== -->
+<div class="section">
+  <h2><span class="num">4</span> Interface Design</h2>
+
+  <p>Interface design defines <strong>how software communicates</strong> with users, other systems, and devices. A poor interface frustrates users, increases error rates, and can make a functionally correct system unusable.</p>
+
+  <h3>Types of Interfaces</h3>
+  <ul>
+    <li><strong>User Interface (UI)</strong> — graphical, voice, command-line, touch, gesture.</li>
+    <li><strong>External Interface</strong> — API, web services, database connections, hardware drivers.</li>
+    <li><strong>Internal Interface</strong> — inter-module communication, call parameters, shared data.</li>
+  </ul>
+
+  <h3>Golden Rules of Interface Design (Theo Mandel)</h3>
+  <ol>
+    <li><strong>Place the user in control</strong> — avoid modes, let users undo, allow customisation.</li>
+    <li><strong>Reduce the user&rsquo;s memory load</strong> — use recognition over recall, provide defaults.</li>
+    <li><strong>Make the interface consistent</strong> — same terminology, layout, and operation across screens.</li>
+  </ol>
+
+  <h3>Interface Design Process</h3>
+  <ol>
+    <li><strong>User analysis</strong> — who are the users? (novice, expert, frequent, infrequent)</li>
+    <li><strong>Task analysis</strong> — what tasks must users accomplish? Use case walkthroughs.</li>
+    <li><strong>Prototyping</strong> — build low-fidelity (paper) and high-fidelity (clickable) prototypes.</li>
+    <li><strong>Usability evaluation</strong> — heuristic evaluation, cognitive walkthrough, A/B testing.</li>
+    <li><strong>Iterative refinement</strong> — fix issues, re-test, repeat.</li>
+  </ol>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Interface_design_example.svg" alt="Interface Design Example" loading="lazy">
+    <div class="caption">Figure 7: Example of a user interface design — wireframe for a form-based interaction.</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> What is <strong>heuristic evaluation</strong> in interface design?</p>
+    <p><span class="a">A:</span> A usability inspection method where evaluators examine the interface against a set of <strong>heuristics</strong> (e.g., Nielsen&rsquo;s 10 heuristics: visibility of system status, match between system and real world, user control, consistency, error prevention, etc.). It is fast, cheap, and catches ~70% of usability issues.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> How does interface design differ for <strong>mobile vs. desktop</strong>?</p>
+    <p><span class="a">A:</span> Mobile interfaces have smaller screens, touch-based input, limited bandwidth, and context-aware behaviour (location, sensors). Desktop interfaces use larger screens, precise pointing, and keyboard shortcuts. Design patterns (e.g., hamburger menu vs. toolbar) differ accordingly.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Hack: Interface Vulnerabilities</strong><br>
+    <strong>Clickjacking</strong> is a UI security flaw where a malicious layer is placed over a legitimate interface, tricking users into clicking invisible buttons. For example, a &ldquo;Like&rdquo; button on Facebook could be hidden under a fake &ldquo;Play&rdquo; button. <em>Defence:</em> Use <code>X-Frame-Options: DENY</code> header and frame-busting JavaScript. <em>Lesson: Interface design must consider security, not just usability.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — ATM User Interface Design</strong><br>
+    The ATM interface follows the <strong>golden rules</strong>:<br>
+    <em>User in control</em> — user selects actions from a menu; can cancel any transaction.<br>
+    <em>Memory load reduced</em> — prompts guide each step; card number is read, not typed.<br>
+    <em>Consistency</em> — all screens use the same layout: instructions on top, options in the middle, soft-key labels at the bottom.<br>
+    The interface is designed for <strong>novice users</strong> (clear prompts) but also allows <strong>expert users</strong> (fast-path key sequences).
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Interface Design</strong>
+    <ul>
+      <li>Interface design covers <strong>user, external, and internal</strong> interfaces.</li>
+      <li>Follow <strong>golden rules</strong>: user control, reduced memory load, consistency.</li>
+      <li>Design process: analyse users → prototype → evaluate → iterate.</li>
+      <li>Security considerations (clickjacking, XSS, CSRF) must be part of interface design.</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=IzE_6JwR0pk" target="_blank" rel="noopener">&#9654; Interface Design — English (Pressman)</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=3NsRg35eS-o" target="_blank" rel="noopener">&#9654; Interface Design — Hindi</a>
+</div>
+
+<!-- ========== SECTION 5 ========== -->
+<div class="section">
+  <h2><span class="num">5</span> Procedural Design</h2>
+
+  <p>Procedural design (also called <strong>component-level design</strong>) specifies the <strong>internal logic</strong> of each software module — the exact sequence of operations, decision points, loops, and data manipulations.</p>
+
+  <h3>Procedural Design Notations</h3>
+  <ul>
+    <li><strong>Flowcharts</strong> — graphical representation of control flow (sequence, selection, iteration).</li>
+    <li><strong>Pseudocode</strong> — structured English that mixes natural language with programming constructs.</li>
+    <li><strong>Decision Tables</strong> — tabular representation of complex decision logic (conditions → actions).</li>
+    <li><strong>Nassi-Shneiderman (N-S) Charts</strong> — structured flowcharts without GOTO (boxes within boxes).</li>
+    <li><strong>PDL (Program Design Language)</strong> — a formal pseudocode with syntax rules.</li>
+  </ul>
+
+  <h3>Structured Programming Constructs</h3>
+  <table>
+    <tr><th>Construct</th><th>Purpose</th><th>Notation (Pseudocode)</th></tr>
+    <tr><td>Sequence</td><td>Execute statements in order</td><td><code>stmt1; stmt2; stmt3;</code></td></tr>
+    <tr><td>Selection (if-else)</td><td>Choose between two paths</td><td><code>if condition then ... else ... endif</code></td></tr>
+    <tr><td>Selection (case)</td><td>Multi-way branch</td><td><code>case expr of val1: ... val2: ... endcase</code></td></tr>
+    <tr><td>Iteration (while)</td><td>Repeat while condition is true</td><td><code>while condition do ... endwhile</code></td></tr>
+    <tr><td>Iteration (for)</td><td>Fixed-number repetition</td><td><code>for i = 1 to N do ... endfor</code></td></tr>
+    <tr><td>Iteration (until)</td><td>Repeat until condition becomes true</td><td><code>repeat ... until condition</code></td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Flowchart_example.svg" alt="Procedural Design Flowchart" loading="lazy">
+    <div class="caption">Figure 8: Flowchart representing procedural logic (sequence, decision, loop).</div>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Why is <strong>GOTO</strong> discouraged in procedural design?</p>
+    <p><span class="a">A:</span> GOTO creates <strong>spaghetti code</strong> — the control flow becomes unstructured and hard to follow. Structured programming (sequence, selection, iteration) produces code that is <strong>readable, testable, and maintainable</strong>. Dijkstra&rsquo;s 1968 paper &ldquo;Go To Statement Considered Harmful&rdquo; triggered the shift.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> When should a <strong>decision table</strong> be preferred over pseudocode?</p>
+    <p><span class="a">A:</span> When the logic involves <strong>many conditions</strong> (3+) with <strong>multiple combinations</strong>, a decision table makes it easier to verify all combinations are covered. Pseudocode becomes unwieldy with nested if-else chains; a decision table is <strong>compact, complete, and unambiguous</strong>.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Fail: Poor Procedural Design</strong><br>
+    The <strong>Ariane 5 rocket failure (1996)</strong> was caused by a <strong>procedural design error</strong> — an unprotected <strong>integer overflow</strong> in the <em>inertial reference system</em> conversion routine. The same software worked on Ariane 4 but failed on Ariane 5 due to different flight trajectory values. No procedural check (bounds validation) was present. <em>Lesson: Every procedure must validate assumptions — especially when reused across systems.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — Bank Balance Withdrawal (Pseudocode)</strong><br>
+    <pre style="color:#cbd5e1; background:#0f172a; padding:12px; border-radius:8px; overflow-x:auto;">
+PROCEDURE withdraw(accountID, amount)
+  READ account record FROM database
+  IF account.balance >= amount THEN
+    account.balance := account.balance - amount
+    IF account.balance < account.minimumBalance THEN
+      account.fee := FEE_AMOUNT
+    ENDIF
+    WRITE account record TO database
+    RETURN success
+  ELSE
+    RETURN &ldquo;Insufficient funds&rdquo;
+  ENDIF
+END PROCEDURE
+    </pre>
+    <p><em>This procedural design is <strong>structured</strong> (sequence, selection, no GOTO), <strong>verifiable</strong> (every branch is testable), and <strong>readable</strong>.</em></p>
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Procedural Design</strong>
+    <ul>
+      <li>Procedural design specifies <strong>module-level algorithms</strong> using structured constructs.</li>
+      <li>Use <strong>pseudocode, flowcharts, or decision tables</strong> as appropriate.</li>
+      <li>Structured programming (sequence, selection, iteration) ensures <strong>clarity and maintainability</strong>.</li>
+      <li>Validate all assumptions — numerical overflow, null pointers, and edge cases.</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=5JwO0LMujbs" target="_blank" rel="noopener">&#9654; Procedural Design — English</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=NLofVzfQImQ" target="_blank" rel="noopener">&#9654; Procedural Design — Hindi</a>
+</div>
+
+<!-- ========== SECTION 6 ========== -->
+<div class="section">
+  <h2><span class="num">6</span> Graphical, Tabular &amp; Procedural Design Notations</h2>
+
+  <p>Design notations are the <strong>languages</strong> used to express the design. They can be classified into three broad categories: <strong>graphical, tabular, and procedural (textual)</strong>. Each has strengths and weaknesses.</p>
+
+  <h3>Graphical Design Notations</h3>
+  <p>Use <strong>diagrams</strong> to represent structure, flow, and relationships.</p>
+  <ul>
+    <li><strong>DFD (Data Flow Diagram)</strong> — data movement and transformations.</li>
+    <li><strong>Structure Chart</strong> — module hierarchy and data/control coupling.</li>
+    <li><strong>UML Diagrams</strong> — class, sequence, activity, component, deployment diagrams.</li>
+    <li><strong>Flowchart</strong> — detailed control flow for a single module.</li>
+    <li><strong>N-S Chart</strong> — structured flowchart without arrows (boxes).</li>
+  </ul>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/UML_diagrams.svg" alt="UML Diagrams" loading="lazy">
+    <div class="caption">Figure 9: UML diagram taxonomy — the standard graphical notation for object-oriented design.</div>
+  </div>
+
+  <h3>Tabular Design Notations</h3>
+  <p>Use <strong>tables</strong> to express decision logic and data mappings concisely.</p>
+  <ul>
+    <li><strong>Decision Tables</strong> — conditions (Y/N/—) and corresponding actions.</li>
+    <li><strong>Decision Trees</strong> — tree-shaped decision logic (graphical-table hybrid).</li>
+    <li><strong>State Transition Tables</strong> — current state → event → next state / action.</li>
+    <li><strong>CRUD Tables</strong> — which modules Create, Read, Update, Delete which data entities.</li>
+  </ul>
+
+  <h3>Procedural (Textual) Design Notations</h3>
+  <p>Use <strong>text</strong> to describe algorithms and logic.</p>
+  <ul>
+    <li><strong>Pseudocode</strong> — natural language with structured programming keywords.</li>
+    <li><strong>PDL (Program Design Language)</strong> — more formal pseudocode with syntax.</li>
+    <li><strong>Structured English</strong> — subset of English with if-then-else, do-while, etc.</li>
+    <li><strong>Step-Form (Algorithmic)</strong> — numbered steps describing the procedure.</li>
+  </ul>
+
+  <h3>Comparison Table: Graphical vs. Tabular vs. Procedural</h3>
+  <table>
+    <tr><th>Criteria</th><th>Graphical</th><th>Tabular</th><th>Procedural (Textual)</th></tr>
+    <tr><td>Ease of understanding</td><td>High — visual, intuitive</td><td>Medium — needs interpretation</td><td>High — reads like code</td></tr>
+    <tr><td>Precision</td><td>Moderate — ambiguous if not standardised</td><td>High — exhaustive combinations</td><td>Very high — unambiguous</td></tr>
+    <tr><td>Scalability</td><td>Poor — large diagrams are cluttered</td><td>Good — stays compact</td><td>Good — text scales well</td></tr>
+    <tr><td>Tool support</td><td>Excellent (UML tools, Visio, Draw.io)</td><td>Moderate (spreadsheets, tables)</td><td>Excellent (text editors, IDEs)</td></tr>
+    <tr><td>Best for</td><td>Architecture, high-level design</td><td>Complex decision logic</td><td>Detailed algorithm specification</td></tr>
+    <tr><td>Verifiability</td><td>Hard to verify automatically</td><td>Easy — all combinations listed</td><td>Easy — can be traced to code</td></tr>
+    <tr><td>Example notation</td><td>UML class diagram, DFD</td><td>Decision table, state table</td><td>Pseudocode, PDL</td></tr>
+  </table>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Which notation is best for <strong>communicating architecture to non-technical stakeholders</strong>?</p>
+    <p><span class="a">A:</span> <strong>Graphical notations</strong> (especially high-level UML component or deployment diagrams) are best. Non-technical stakeholders understand visual boxes and arrows more easily than tables or pseudocode. Use <em>colour-coding</em> and <em>annotations</em> for clarity.</p>
+  </div>
+
+  <div class="qa">
+    <p><span class="q">Q:</span> Can we <strong>combine notations</strong> in the same design document?</p>
+    <p><span class="a">A:</span> Absolutely. A typical SDD (Software Design Document) uses <strong>graphical</strong> notations for architecture (UML), <strong>tabular</strong> notations for decision logic (decision tables), and <strong>procedural</strong> notations for algorithms (pseudocode). Each notation complements the others.</p>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Flaw: Notation Ambiguity</strong><br>
+    In the <strong>Therac-25 radiation therapy incidents (1985-87)</strong>, the procedural design for the safety-critical <em>beam-cursor-positioning</em> logic was poorly documented using <strong>inconsistent graphical and textual notations</strong>. The mismatch between the flowchart and the actual code led to a race condition that delivered lethal radiation overdoses (3 deaths). <em>Lesson: Design notations must be precise and internally consistent — lives depend on it.</em>
+  </div>
+
+  <div class="example">
+    <strong>Example — Same Problem in 3 Notations</strong><br>
+    <p><strong>Problem:</strong> Determine whether a book is overdue and calculate the fine.</p>
+    <div class="img-row">
+      <div class="diagram">
+        <svg width="280" height="200" viewBox="0 0 280 200" style="background:#1e293b; border-radius:8px; padding:8px;">
+          <text x="10" y="22" fill="#fcd34d" font-size="11" font-weight="bold">Flowchart (Graphical)</text>
+          <rect x="50" y="36" width="180" height="30" rx="15" fill="#1e40af" stroke="#60a5fa"/>
+          <text x="90" y="56" fill="#fff" font-size="10">Get dueDate, today</text>
+          <polygon points="140,66 140,78 130,78 150,78" fill="#60a5fa"/>
+          <polygon points="140,66 130,78 150,78" fill="#60a5fa"/>
+          <polygon points="140,78 130,90 150,90" fill="#60a5fa"/>
+          <polygon points="140,78 140,90" stroke="#60a5fa" stroke-width="2"/>
+          <polygon points="140,78 150,90 130,90" fill="#60a5fa"/>
+          <polygon points="128,90 152,90 140,100" fill="#1e40af" stroke="#60a5fa"/>
+          <text x="80" y="118" fill="#fca5a5" font-size="9">today &gt; dueDate?</text>
+          <polygon points="165,95 175,95 175,145 165,145" fill="none" stroke="#22c55e"/>
+          <text x="168" y="110" fill="#86efac" font-size="9">No → fine=0</text>
+          <text x="168" y="125" fill="#86efac" font-size="9">(not overdue)</text>
+          <polygon points="115,95 105,95 105,145 115,145" fill="none" stroke="#ef4444"/>
+          <text x="93" y="110" fill="#fca5a5" font-size="9">Yes</text>
+          <polygon points="120,145 140,145 140,155 120,155" fill="#1e40af" stroke="#60a5fa"/>
+          <text x="105" y="164" fill="#fff" font-size="8">fine = days * rate</text>
+          <polygon points="140,155 140,175" stroke="#60a5fa" stroke-width="2"/>
+          <polygon points="130,175 150,175 140,185" fill="#1e40af" stroke="#60a5fa"/>
+          <text x="96" y="196" fill="#fff" font-size="9">Return fine</text>
+        </svg>
+        <div class="caption">Flowchart</div>
+      </div>
+      <div class="diagram">
+        <svg width="280" height="200" viewBox="0 0 280 200" style="background:#1e293b; border-radius:8px; padding:8px;">
+          <text x="10" y="22" fill="#fcd34d" font-size="11" font-weight="bold">Decision Table</text>
+          <line x1="10" y1="30" x2="270" y2="30" stroke="#334155"/>
+          <text x="20" y="46" fill="#bfdbfe" font-size="9">Condition</text>
+          <text x="20" y="62" fill="#bfdbfe" font-size="9">R1 R2</text>
+          <line x1="10" y1="68" x2="270" y2="68" stroke="#334155"/>
+          <text x="20" y="84" fill="#a5b4fc" font-size="9">today &gt; dueDate</text>
+          <text x="200" y="84" fill="#fca5a5" font-size="9">Y  N</text>
+          <line x1="10" y1="92" x2="270" y2="92" stroke="#334155"/>
+          <text x="20" y="108" fill="#bfdbfe" font-size="9">Actions</text>
+          <line x1="10" y1="114" x2="270" y2="114" stroke="#334155"/>
+          <text x="20" y="130" fill="#86efac" font-size="9">fine = days*2</text>
+          <text x="200" y="130" fill="#86efac" font-size="9">X  —</text>
+          <text x="20" y="148" fill="#86efac" font-size="9">fine = 0</text>
+          <text x="200" y="148" fill="#86efac" font-size="9">—  X</text>
+        </svg>
+        <div class="caption">Decision Table</div>
+      </div>
+      <div class="diagram">
+        <svg width="280" height="170" viewBox="0 0 280 170" style="background:#1e293b; border-radius:8px; padding:8px;">
+          <text x="10" y="22" fill="#fcd34d" font-size="11" font-weight="bold">Pseudocode</text>
+          <text x="10" y="42" fill="#cbd5e1" font-size="9">IF today &gt; dueDate THEN</text>
+          <text x="28" y="58" fill="#cbd5e1" font-size="9">days = today - dueDate</text>
+          <text x="28" y="74" fill="#cbd5e1" font-size="9">fine = days * 2</text>
+          <text x="10" y="90" fill="#cbd5e1" font-size="9">ELSE</text>
+          <text x="28" y="106" fill="#cbd5e1" font-size="9">fine = 0</text>
+          <text x="10" y="122" fill="#cbd5e1" font-size="9">ENDIF</text>
+          <text x="10" y="138" fill="#cbd5e1" font-size="9">RETURN fine</text>
+        </svg>
+        <div class="caption">Pseudocode</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Design Notations</strong>
+    <ul>
+      <li><strong>Graphical</strong> — best for architecture and communication (UML, DFD, flowcharts).</li>
+      <li><strong>Tabular</strong> — best for exhaustive decision logic (decision tables, state tables).</li>
+      <li><strong>Procedural</strong> — best for detailed algorithms (pseudocode, PDL, structured English).</li>
+      <li><strong>Combine all three</strong> in a design document for clarity and completeness.</li>
+      <li>Inconsistency between notations can cause catastrophic failures (Therac-25).</li>
+    </ul>
+  </div>
+
+  <a class="video-link" href="https://www.youtube.com/watch?v=JOzBYsWNrXg" target="_blank" rel="noopener">&#9654; Design Notations — English (UML)</a>
+  <a class="video-link hindi" href="https://www.youtube.com/watch?v=um1GiQ8I5Yc" target="_blank" rel="noopener">&#9654; Design Notations — Hindi</a>
+</div>
+
+<!-- ========== SECTION 7: APPLICATIONS ========== -->
+<div class="section">
+  <h2><span class="num">7</span> Applications of Design Methods</h2>
+
+  <p>Design methods are applied across virtually every software domain. Below are key application areas with the relevant design method emphasised.</p>
+
+  <table>
+    <tr><th>Application Domain</th><th>Primary Design Method</th><th>Example</th></tr>
+    <tr><td>Web Applications</td><td>Interface + Architectural (MVC)</td><td>E-commerce site — layered architecture with transaction flow for checkout</td></tr>
+    <tr><td>Embedded / Real-Time Systems</td><td>Procedural (flowcharts, state machines)</td><td>Anti-lock braking system — precise timing-critical procedural logic</td></tr>
+    <tr><td>Enterprise / ERP</td><td>Architectural (layered, modular)</td><td>SAP, Oracle ERP — multi-layered with transaction processing</td></tr>
+    <tr><td>Mobile Apps</td><td>Interface (mobile UI patterns)</td><td>Uber — interface-first design with back-end transaction flow</td></tr>
+    <tr><td>Artificial Intelligence / ML</td><td>Pipe-and-filter (transform flow)</td><td>Data pipeline: ingest → clean → transform → train → evaluate</td></tr>
+    <tr><td>Safety-Critical Systems</td><td>Procedural + Tabular (decision tables)</td><td>Medical device software — exhaustive decision tables for validation</td></tr>
+    <tr><td>Distributed Systems</td><td>Architectural (client-server, peer-to-peer)</td><td>Kubernetes, Apache Kafka — carefully designed distributed architecture</td></tr>
+    <tr><td>Database Systems</td><td>Data Design + Procedural</td><td>Banking Ledger — transform flow for transaction processing</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example — E-Commerce System Design</strong><br>
+    <em>Architecture:</em> 3-tier layered (Presentation → Business Logic → Data).<br>
+    <em>Flow:</em> <strong>Transaction flow</strong> at the controller level (route by URL: /products, /cart, /checkout). <strong>Transform flow</strong> during checkout (validate items → compute tax → process payment → generate receipt).<br>
+    <em>Interface:</em> Responsive web UI with search bar, product grid, cart, checkout form — designed using the golden rules.<br>
+    <em>Procedural:</em> Pseudocode for the payment gateway integration (validate credit card → charge → handle response).
+  </div>
+
+  <div class="summary-box">
+    <strong>Key Takeaways — Applications</strong>
+    <ul>
+      <li>Design methods are <strong>domain-agnostic</strong> but each domain emphasises different methods.</li>
+      <li>Large systems use <strong>multiple design methods</strong> in combination.</li>
+      <li>The design method choice depends on <strong>system type, quality requirements, and team expertise</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== SECTION 8: TRICKS ========== -->
+<div class="section">
+  <h2><span class="num">8</span> Tricks to Remember Key Concepts</h2>
+
+  <div class="trick-box">
+    <strong>Mnemonic 1: &ldquo;ADIP&rdquo; — The Four Design Levels</strong>
+    <ul>
+      <li><strong>A</strong>rchitectural Design</li>
+      <li><strong>D</strong>ata Design</li>
+      <li><strong>I</strong>nterface Design</li>
+      <li><strong>P</strong>rocedural Design</li>
+    </ul>
+    <p><em>Remember: &ldquo;Always Design Interfaces Properly&rdquo; → ADIP</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong>Mnemonic 2: &ldquo;RITPR&rdquo; — The 5 Interface Design Steps</strong>
+    <ul>
+      <li><strong>R</strong>eview user analysis</li>
+      <li><strong>I</strong>dentify task analysis</li>
+      <li><strong>T</strong>est via prototyping</li>
+      <li><strong>P</strong>erform usability evaluation</li>
+      <li><strong>R</strong>efine iteratively</li>
+    </ul>
+    <p><em>Remember: &ldquo;Remember: Iterate Till Perfect Results&rdquo; → RITPR</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong>Mnemonic 3: &ldquo;SSC&rdquo; — 3 Golden Rules of Interface Design</strong>
+    <ul>
+      <li><strong>S</strong> — Place the user in control</li>
+      <li><strong>S</strong> — Reduce user&rsquo;s memory load</li>
+      <li><strong>C</strong> — Make the interface consistent</li>
+    </ul>
+    <p><em>Remember: &ldquo;Simple Screens = Clear&rdquo; → SSC</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong>Mnemonic 4: &ldquo;9-DIRP&rdquo; — The 9 Design Steps</strong>
+    <ul>
+      <li><strong>9</strong> steps</li>
+      <li><strong>D</strong> — Determine flow type (transform/transaction)</li>
+      <li><strong>I</strong> — Isolate the centre</li>
+      <li><strong>R</strong> — Refine hierarchy</li>
+      <li><strong>P</strong> — Produce procedural + interface design</li>
+    </ul>
+    <p><em>Remember: &ldquo;9 Design Iterations Really Perfect&rdquo;</em></p>
+  </div>
+
+  <div class="trick-box">
+    <strong>Mnemonic 5: &ldquo;GTP&rdquo; — The Three Notation Types</strong>
+    <ul>
+      <li><strong>G</strong>raphical (diagrams, UML, flowcharts)</li>
+      <li><strong>T</strong>abular (decision tables, state tables)</li>
+      <li><strong>P</strong>rocedural (pseudocode, PDL, structured English)</li>
+    </ul>
+    <p><em>Remember: &ldquo;Good Tools Please&rdquo; → GTP</em></p>
+  </div>
+</div>
+
+<!-- ========== SECTION 9: QUICK RECAP ========== -->
+<div class="section">
+  <h2><span class="num">9</span> Quick Recap Table</h2>
+
+  <table>
+    <tr><th>Topic</th><th>Key Point 1</th><th>Key Point 2</th><th>Key Point 3</th></tr>
+    <tr>
+      <td>Architectural Design</td>
+      <td>Earliest design phase</td>
+      <td>Styles: layered, client-server, MVC, pipe-filter</td>
+      <td>Affects quality attributes (performance, security)</td>
+    </tr>
+    <tr>
+      <td>Transform Flow</td>
+      <td>Linear: in → process → out</td>
+      <td>Central transform centre</td>
+      <td>Used in batch/data processing systems</td>
+    </tr>
+    <tr>
+      <td>Transaction Flow</td>
+      <td>Single entry, many action paths</td>
+      <td>Central dispatch/transaction centre</td>
+      <td>Used in menu-driven, request-router systems</td>
+    </tr>
+    <tr>
+      <td>9 Design Steps</td>
+      <td>Start from review of analysis model</td>
+      <td>Map DFD → structure chart</td>
+      <td>Iterative review is mandatory</td>
+    </tr>
+    <tr>
+      <td>Interface Design</td>
+      <td>User in control, reduce memory, consistency</td>
+      <td>Process: analyse → prototype → evaluate → iterate</td>
+      <td>Must consider security (clickjacking, XSS)</td>
+    </tr>
+    <tr>
+      <td>Procedural Design</td>
+      <td>Internal logic of each module</td>
+      <td>Structured constructs: seq, selection, iteration</td>
+      <td>Notations: pseudocode, flowchart, decision table</td>
+    </tr>
+    <tr>
+      <td>Graphical Notations</td>
+      <td>Best for architecture &amp; communication</td>
+      <td>UML, DFD, structure chart, flowchart</td>
+      <td>Poor scalability for detail</td>
+    </tr>
+    <tr>
+      <td>Tabular Notations</td>
+      <td>Best for complex decision logic</td>
+      <td>Decision tables, state tables, CRUD tables</td>
+      <td>Ensures completeness of all combinations</td>
+    </tr>
+    <tr>
+      <td>Procedural Notations</td>
+      <td>Best for detailed algorithm spec</td>
+      <td>Pseudocode, PDL, structured English</td>
+      <td>Readable, verifiable, tool-friendly</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ========== SECTION 10: ADVANCED QUESTIONS ========== -->
+<div class="section">
+  <h2><span class="num">10</span> Advanced Questions (A1–A10)</h2>
+
+  <div class="qa">
+    <p><strong>A1.</strong> <span class="q">Q:</span> How would you apply transform flow mapping to design a compiler architecture?</p>
+    <p><span class="a">A:</span> A compiler is a classic transform flow system. The <strong>incoming branch</strong> is lexical analysis and parsing (source code → tokens → AST). The <strong>transform centre</strong> is semantic analysis and intermediate code generation. The <strong>outgoing branch</strong> is optimisation and target code generation. Each branch maps to a separate module hierarchy in the structure chart.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A2.</strong> <span class="q">Q:</span> Compare and contrast <strong>transform-centred design</strong> with <strong>transaction-centred design</strong>. When would you choose one over the other?</p>
+    <p><span class="a">A:</span> Transform-centred design is chosen when the system has a clear <strong>linear processing pipeline</strong> with a central transformation (e.g., data processing, compilers). Transaction-centred design is chosen when the system must <strong>handle multiple distinct request types</strong> that share a common entry point (e.g., web routers, menu systems). Transform centres are rigid but efficient; transaction centres are flexible but require robust dispatch validation.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A3.</strong> <span class="q">Q:</span> Explain the role of <strong>cohesion and coupling</strong> in evaluating a structure chart derived from DFD mapping. Provide a numerical rule of thumb.</p>
+    <p><span class="a">A:</span> Cohesion measures how closely the elements of a module are related (high = good). Coupling measures interdependence between modules (low = good). A well-designed structure chart should have modules with <strong>cohesion &ge; 7</strong> (on a 1-10 scale) and <strong>coupling &le; 3</strong>. For example, functional cohesion (7) is ideal; content coupling (10) should be avoided. Rule of thumb: aim for <em>high cohesion, low coupling</em> — it improves maintainability and reusability.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A4.</strong> <span class="q">Q:</span> How would you design the interfaces for a <strong>microservices-based architecture</strong>? What notations would you use?</p>
+    <p><span class="a">A:</span> For microservices, <strong>external interfaces</strong> are REST/gRPC APIs with OpenAPI/Swagger specs (tabular + procedural). <strong>Internal interfaces</strong> are event-driven (Kafka topics) with schema definitions. Graphical: UML component diagrams show service boundaries and communication paths. Tabular: API endpoint tables with methods, params, responses. Procedural: Pseudocode for each service&rsquo;s request handler.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A5.</strong> <span class="q">Q:</span> Describe how you would apply <strong>procedural design</strong> to implement a <strong>binary search algorithm</strong>. Show pseudocode.</p>
+    <p><span class="a">A:</span></p>
+    <pre style="color:#cbd5e1; background:#0f172a; padding:8px; border-radius:8px;">
+PROCEDURE binarySearch(arr, target, low, high)
+  WHILE low &le; high DO
+    mid = (low + high) DIV 2
+    IF arr[mid] = target THEN
+      RETURN mid
+    ELSE IF arr[mid] < target THEN
+      low = mid + 1
+    ELSE
+      high = mid - 1
+    ENDIF
+  ENDWHILE
+  RETURN -1 &emsp;// not found
+END PROCEDURE
+    </pre>
+    <p><span class="a">This uses <strong>sequence</strong>, <strong>iteration</strong> (while), and <strong>selection</strong> (if-else) — all structured constructs.</span></p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A6.</strong> <span class="q">Q:</span> Discuss the <strong>trade-offs between graphical and tabular design notations</strong> in the context of safety-critical systems certification (e.g., DO-178C for avionics).</p>
+    <p><span class="a">A:</span> Certification authorities (FAA, EASA) require <strong>verifiable and traceable</strong> designs. <strong>Tabular notations</strong> (decision tables, state tables) are preferred for safety-critical logic because every condition-action combination is <strong>exhaustively listed and verifiable</strong>. <strong>Graphical notations</strong> (flowcharts) are still used for high-level architecture but are harder to formally verify. DO-178C allows both but mandates that tabular decision logic must be <strong>complete, consistent, and traceable</strong> to test cases.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A7.</strong> <span class="q">Q:</span> Describe an approach to <strong>redesign a legacy monolithic system</strong> using the 9 design steps.</p>
+    <p><span class="a">A:</span> <strong>Step 1:</strong> Analyse existing system documentation (reverse-engineer DFDs). <strong>Step 2:</strong> Identify dominant flow patterns (likely transaction flow for request handling). <strong>Steps 3-4:</strong> Isolate transaction centres, map to a modular structure chart. <strong>Step 5:</strong> Define control hierarchy — add an API gateway, microservice orchestrators. <strong>Step 6:</strong> Define new database schemas (normalised or event-sourced). <strong>Step 7:</strong> Design RESTful interfaces for each service. <strong>Step 8:</strong> Write pseudocode for service interactions. <strong>Step 9:</strong> Review against legacy behaviour — verify no regression.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A8.</strong> <span class="q">Q:</span> How does the <strong>MVC architectural pattern</strong> relate to transform and transaction flow concepts?</p>
+    <p><span class="a">A:</span> The <strong>Controller</strong> acts as a <strong>transaction centre</strong> — it receives incoming requests (URLs, form submissions) and dispatches to appropriate actions. The <strong>Model</strong> represents the <strong>transform centre</strong> — it processes business logic and data transformation. The <strong>View</strong> represents the <strong>outgoing branch</strong> — it formats and presents output. Thus, MVC naturally combines transaction (routing) and transform (processing) flows.</p>
+  </div>
+
+  <div class="qa">
+    <p><strong>A9.</strong> <span class="q">Q:</span> Design a <strong>procedural design for an ATM withdrawal</strong> using a decision table. Show all condition combinations.</p>
+    <p><span class="a">A:</span></p>
+    <table>
+      <tr><th>Conditions \ Rules</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th></tr>
+      <tr><td>Card valid?</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>—</td></tr>
+      <tr><td>PIN correct?</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>—</td><td>—</td></tr>
+      <tr><td>Sufficient balance?</td><td>Y</td><td>N</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Sufficient cash in ATM?</td><td>Y</td><td>—</td><td>N</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th>Actions</th><th></th><th></th><th></th><th></th><th></th><th></th></tr>
+      <tr><td>Dispense cash</td><td>X</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Show insufficient balance</td><td>—</td><td>X</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Show ATM out of cash</td><td>—</td><td>—</td><td>X</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Show invalid PIN</td><td>—</td><td>—</td><td>—</td><td>X</td><td>—</td><td>—</td></tr>
+      <tr><td>Eject card + error</td><td>—</td><td>—</td><td>—</td><td>—</td><td>X</td><td>X</td></tr>
+    </table>
+  </div>
+
+  <div class="qa">
+    <p><strong>A10.</strong> <span class="q">Q:</span> Propose a <strong>design method combination</strong> for building a <strong>hospital management system</strong>. Justify each choice.</p>
+    <p><span class="a">A:</span></p>
+    <ul>
+      <li><strong>Architecture:</strong> Multi-layered (presentation → application → domain → infrastructure) — justified by need for <strong>security separation</strong> (patient data must not be accessed directly from UI).</li>
+      <li><strong>Flow:</strong> <strong>Transaction flow</strong> for the main request router (patient registration, appointment booking, billing, pharmacy). <strong>Transform flow</strong> within each module — e.g., billing (fetch charges → apply insurance → compute total).</li>
+      <li><strong>Interface:</strong> Web-based UI for admins, mobile interface for doctors — designed with <strong>role-based customisation</strong> (doctor sees patient history; receptionist sees appointment calendar).</li>
+      <li><strong>Procedural:</strong> Pseudocode for critical safety procedures (drug interaction check — must verify allergies before dispensing).</li>
+      <li><strong>Notations:</strong> UML class diagrams for domain entities (Patient, Doctor, Appointment), decision tables for insurance billing logic, pseudocode for critical algorithms.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== FINAL SUMMARY ========== -->
+<div class="section">
+  <h2><span class="num">★</span> Unit Summary</h2>
+
+  <div class="summary-box">
+    <strong>Unit 5 — Design Methods: Complete Summary</strong>
+    <ul>
+      <li><strong>Architectural Design</strong> establishes the system&rsquo;s skeletal structure using styles like layered, client-server, pipe-filter, and MVC.</li>
+      <li><strong>Transform Flow</strong> is linear (in → process → out); <strong>Transaction Flow</strong> uses dispatch to multiple action paths.</li>
+      <li>The <strong>9 Design Steps</strong> systematically guide the designer from analysis model to detailed procedural design, with mandatory review and iteration.</li>
+      <li><strong>Interface Design</strong> follows the 3 golden rules: user control, reduced memory load, consistency. The process includes user analysis, prototyping, evaluation, and refinement.</li>
+      <li><strong>Procedural Design</strong> specifies module-level algorithms using structured constructs (sequence, selection, iteration) via pseudocode, flowcharts, or decision tables.</li>
+      <li><strong>Graphical, Tabular, and Procedural</strong> notations each have strengths — combine them for a complete design specification.</li>
+      <li>Design flaws can lead to catastrophic failures — security boundaries (Equifax), validation checks (Ariane 5), and notation consistency (Therac-25) are critical.</li>
+    </ul>
+  </div>
+
+  <p style="text-align:center; color:#64748b; margin-top:20px;">
+    <strong>References:</strong> Pressman, R. S. — Software Engineering: A Practitioner&rsquo;s Approach (6th Ed.) &bull;
+    Mall, R. — Software Engineering (4th Ed.) &bull;
+    Sommerville, I. — Software Engineering (9th Ed.)
+  </p>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 — Requirement Analysis | Software Engineering</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; line-height: 1.7; min-height: 100vh; }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+.header { text-align: center; padding: 48px 0 32px; border-bottom: 1px solid #334155; margin-bottom: 40px; }
+.header h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header p { color: #94a3b8; margin-top: 8px; }
+.header .badge { display: inline-block; background: #1e40af; color: #93c5fd; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; margin-bottom: 28px; transition: box-shadow 0.2s; }
+.section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size: 22px; font-weight: 700; color: #60a5fa; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #1e40af; border-radius: 8px; font-size: 14px; color: #fff; flex-shrink: 0; }
+.section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+.section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+.section p { color: #cbd5e1; margin-bottom: 10px; }
+.section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+.section li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 10px; overflow: hidden; font-size: 14px; }
+th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1a2a42; }
+tr:nth-child(even) td { background: #1a2538; }
+.example { background: linear-gradient(135deg, #0f2e1a, #0a1f12); border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.example strong { color: #86efac; }
+.highlight { background: linear-gradient(135deg, #2e1f0a, #1f1508); border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.highlight strong { color: #fcd34d; }
+.hack { background: linear-gradient(135deg, #2a0f0f, #1a0808); border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.hack strong { color: #fca5a5; }
+.video-link { display: inline-flex; align-items: center; gap: 6px; background: #312e81; color: #a5b4fc; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s; }
+.video-link:hover { background: #4338ca; color: #e0e7ff; }
+.video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+.video-link.hindi:hover { background: #6d28d9; }
+.qa { background: linear-gradient(135deg, #1a1a2e, #16213e); border-left: 4px solid #818cf8; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.qa strong { color: #a5b4fc; }
+.qa .q { color: #fbbf24; font-weight: 600; }
+.qa .a { color: #86efac; }
+.summary-box { background: linear-gradient(135deg, #1e1b4b, #172554); border: 1px solid #4338ca; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.summary-box strong { color: #a5b4fc; }
+.summary-box ul { margin: 6px 0 0 16px; }
+.summary-box li { color: #c7d2fe; }
+.trick-box { background: linear-gradient(135deg, #2e1f0a, #1f1508); border: 1px solid #f59e0b; padding: 16px 20px; border-radius: 10px; margin: 14px 0; }
+.trick-box strong { color: #fcd34d; }
+.trick-box ul { margin: 6px 0 0 16px; }
+.trick-box li { color: #c7d2fe; }
+.diagram { text-align: center; margin: 16px 0; }
+.diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+.diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+.img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.img-row .diagram { flex: 1; min-width: 250px; }
+@media (max-width: 600px) { .container { padding: 16px; } .section { padding: 20px; } table { font-size: 12px; } th, td { padding: 6px 8px; } .diagram img, .diagram svg { max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Unit 3: Requirement Analysis</h1>
+  <p>IT3502 Software Engineering — B.Tech IT, Semester 5</p>
+  <span class="badge">CO2 &bull; 07 Hours &bull; Pressman + Mall + Sommerville</span>
+</div>
+
+<!-- TOPIC 1: Communication Techniques -->
+<div class="section">
+  <h2><span class="num">1</span> Communication Techniques</h2>
+
+  <p>Requirement analysis begins with <strong>communication</strong> between the development team and the stakeholders. Without effective communication, the system built will not match what the customer actually needs. Two structured techniques widely used in industry are <strong>FAST</strong> and <strong>QFD</strong>.</p>
+
+  <h3>FAST — Facilitated Application Specification Techniques</h3>
+  <p>FAST is a team-oriented, structured meeting approach where developers, customers, and users jointly define requirements. It replaces the traditional one-on-one interview model (which is slow and often leads to contradictory interpretations) with a collaborative workshop. The facilitator is neutral and keeps the meeting focused.</p>
+  <ul>
+    <li><strong>Participants:</strong> Facilitator (neutral chair), developers, customers, end-users, scribe (records minutes)</li>
+    <li><strong>Rules:</strong> No criticism of ideas during brainstorming, all ideas recorded without judgement, stay on agenda, equal participation from all members</li>
+    <li><strong>Outcome:</strong> A draft of the Software Requirement Specification (SRS) agreed upon by all parties</li>
+  </ul>
+
+  <h4>FAST Meeting Phases (Detailed)</h4>
+  <ol>
+    <li><strong>Orientation:</strong> The facilitator introduces the agenda, objectives, and ground rules. Each participant introduces their role and perspective on the project.</li>
+    <li><strong>Problem Statement:</strong> Each participant independently writes a one-page description of what they believe the problem is. These are read aloud and discussed to find common ground.</li>
+    <li><strong>Brainstorming:</strong> Ideas are shared freely in a no-criticism environment. The scribe captures everything on a whiteboard. The goal is breadth — generate as many requirements as possible.</li>
+    <li><strong>Refinement:</strong> The group reviews, merges duplicates, resolves ambiguities, and groups requirements into functional areas. Prioritisation (must-have vs nice-to-have) begins here.</li>
+    <li><strong>Draft SRS Creation:</strong> The refined list is formatted into a draft SRS document, which is circulated for review and sign-off.</li>
+  </ol>
+
+  <h3>Quality Function Deployment (QFD)</h3>
+  <p>QFD is a Japanese technique originating from manufacturing (developed by Yoji Akao at Toyota) that translates customer needs into technical requirements. It uses a matrix called the <strong>"House of Quality"</strong> to map what the customer wants (the "Whats") against how the system delivers it (the "Hows").</p>
+
+  <h4>Kano Model of Requirements (in QFD)</h4>
+  <table>
+    <tr><th>Category</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Normal (Basic)</td><td>Explicitly stated by customer</td><td>"Login with email and password"</td></tr>
+    <tr><td>Expected (Performance)</td><td>Implicit, taken for granted — missing them causes dissatisfaction</td><td>"System responds within 2 seconds", "Data is never lost"</td></tr>
+    <tr><td>Exciting (Delighters)</td><td>Unstated, unexpected — delight users if present, but absence is not noticed</td><td>"Dark mode", "One-click purchase", "AI-powered search suggestions"</td></tr>
+  </table>
+
+  <h4>House of Quality Structure</h4>
+  <ol>
+    <li><strong>Customer Requirements (left wall):</strong> List of "what" the customer wants</li>
+    <li><strong>Technical Requirements (ceiling):</strong> List of "how" to achieve each customer need</li>
+    <li><strong>Relationship Matrix (body):</strong> Strong/Medium/Weak mapping between customer needs and technical specs</li>
+    <li><strong>Correlation Matrix (roof):</strong> Shows which technical parameters help or conflict with each other</li>
+    <li><strong>Prioritisation (floor):</strong> Target values, importance weights, and competitor benchmarks</li>
+  </ol>
+  <p>QFD ensures that the <strong>voice of the customer</strong> is heard throughout the entire development lifecycle — from analysis through design, coding, and testing.</p>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">How is FAST different from traditional interviews?</span><br>
+    <strong>A:</strong> <span class="a">FAST is a group workshop with a facilitator, all participants equal, focused on consensus building. Traditional interviews are one-on-one, time-consuming, and often lead to conflicting interpretations.</span>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the "House of Quality" in QFD?</span><br>
+    <strong>A:</strong> <span class="a">It is a matrix that maps customer requirements (voice of customer) to technical specifications. The "roof" shows correlations between technical parameters, helping prioritise design trade-offs.</span>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Failure — Bad Communication:</strong> The <strong>London Ambulance Service (LAS) system failure (1992)</strong> crashed within hours of launch. The system couldn't handle 150+ calls simultaneously because developers never properly communicated with dispatchers during requirement gathering. Poor FAST-style workshops led to incorrect load assumptions. Total cost: £1.5M lost + reputational damage.
+  </div>
+
+  <a class="video-link" href="https://youtu.be/KS4gHJq7_6I" target="_blank">Neso — Requirement Engineering</a>
+  <a class="video-link" href="https://youtu.be/GgA8hqXPWi8" target="_blank">Education 4u — FAST &amp; QFD</a>
+  <a class="video-link hindi" href="https://youtu.be/elxOBQOEg7U" target="_blank">Gate Smashers — Requirement Engineering (Hindi)</a>
+  <a class="video-link hindi" href="https://youtu.be/_8rE9LW8av0" target="_blank">5 Min Engineering — SRS (Hindi)</a>
+</div>
+
+<!-- TOPIC 2: Analysis Principles -->
+<div class="section">
+  <h2><span class="num">2</span> Analysis Principles</h2>
+
+  <p>According to Pressman (Software Engineering: A Practitioner's Approach), three core principles guide requirement analysis: <strong>Modelling, Partitioning, and Prototyping</strong>. These help manage the inherent complexity in large software systems. Without these principles, analysis becomes ad-hoc, leading to missed requirements and expensive rework.</p>
+
+  <h3>Modelling</h3>
+  <p>A model is a simplified, abstract representation of a system. In analysis, we create models to understand <em>what</em> the system must do without worrying about <em>how</em> it will be built (implementation details). Modelling serves as a communication bridge between domain experts (who know the problem) and developers (who build the solution).</p>
+
+  <h4>Types of Analysis Models</h4>
+  <ul>
+    <li><strong>Data Models:</strong> Describe the structure, attributes, and relationships of data entities (ER Diagrams, Class Diagrams). Answer: "What data does the system store and how is it organised?"</li>
+    <li><strong>Functional Models:</strong> Describe the transformations and processing functions of the system (DFDs, Use Case Diagrams, Process Specifications). Answer: "What operations does the system perform?"</li>
+    <li><strong>Behavioural Models:</strong> Describe state-dependent behaviour — how the system reacts to events over time (State Transition Diagrams, Sequence Diagrams). Answer: "How does the system behave in different states?"</li>
+  </ul>
+
+  <h3>Partitioning (Divide & Conquer)</h3>
+  <p>Large systems are too complex to analyse as a single monolithic unit. Partitioning decomposes the system into smaller, manageable subsystems (modules), each of which can be analysed independently. This is the <strong>divide-and-conquer</strong> strategy.</p>
+  <ul>
+    <li><strong>Helps reduce cognitive complexity:</strong> Each partition is small enough for one analyst to understand fully</li>
+    <li><strong>Enables parallel work:</strong> Multiple teams can analyse different partitions simultaneously, saving time</li>
+    <li><strong>Improves testability:</strong> Each partition can be tested independently before integration</li>
+    <li><strong>Enhances maintainability:</strong> Changes to one partition do not ripple unpredictably through others</li>
+    <li><strong>Applied in DFD levelling:</strong> Partitioning is exactly what happens when we decompose a Level 0 context diagram into Level 1, Level 2, and beyond</li>
+  </ul>
+
+  <h3>Prototyping</h3>
+  <p>A prototype is a partially developed working model of the system built to validate requirements before committing to full-scale development. Prototyping is especially valuable when requirements are unclear, novel, or when stakeholders have difficulty articulating their needs.</p>
+
+  <h4>Types of Prototyping</h4>
+  <table>
+    <tr><th>Type</th><th>Approach</th><th>Used When</th><th>Example</th></tr>
+    <tr><td>Throwaway (Rapid)</td><td>Quick mockup built, shown to user, then discarded</td><td>Requirements are vague; need to explore UI</td><td>Clickable Figma mockup for a mobile app login screen</td></tr>
+    <tr><td>Evolutionary</td><td>Prototype built and continuously refined into final product</td><td>Well-understood domain but complex functionality</td><td>CRM system gradually adding features based on feedback</td></tr>
+    <tr><td>Paper (Low-fidelity)</td><td>Sketches of screens and workflows on paper</td><td>Very early stage, cheapest and fastest</td><td>Hand-drawn wireframes for a dashboard layout</td></tr>
+    <tr><td>Incremental</td><td>Build small pieces of the product and integrate gradually</td><td>Large projects with phased delivery</td><td>E-commerce back-end first, then front-end</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Important:</strong> The goal of prototyping is not to build a production-ready system — it is to <strong>clarify requirements</strong>. Stakeholders often say "I'll know it when I see it." Prototyping gives them something to react to, reducing the risk of building the wrong product.
+  </div>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Prototyping_software.svg" alt="Prototyping Process" loading="lazy">
+    <div class="caption">Figure: Iterative prototyping cycle — Requirements &rarr; Design &rarr; Build Prototype &rarr; User Evaluation &rarr; Refine until approved</div>
+  </div>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Waterfall_and_prototyping.svg" alt="Analysis in Waterfall vs Prototyping" loading="lazy">
+    <div class="caption">Figure: Prototyping integrated with the waterfall process model — feedback loops reduce requirement risks</div>
+  </div>
+
+  <h3>Behavioural Modelling — State Diagrams</h3>
+  <p>While data models capture structure and functional models capture processing, <strong>behavioural models</strong> capture how the system reacts to events over time. This is critical for real-time and event-driven systems. The primary tool is the <strong>State Transition Diagram (STD)</strong>.</p>
+  <ul>
+    <li><strong>State:</strong> A condition or situation during which the system exhibits specific behaviour (e.g., "Logged In", "Processing Payment")</li>
+    <li><strong>Event:</strong> An external stimulus that triggers a state change (e.g., "Submit Button Clicked", "Sensor Detected")</li>
+    <li><strong>Transition:</strong> The movement from one state to another in response to an event</li>
+    <li><strong>Action:</strong> An operation performed during a transition (e.g., "ValidateCard", "SendEmail")</li>
+  </ul>
+  <p>STDs are especially important when the same input can produce different outputs depending on the system's current state — a phenomenon called <strong>state-dependent behaviour</strong>.</p>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">Why is prototyping important in requirement analysis?</span><br>
+    <strong>A:</strong> <span class="a">Stakeholders often cannot articulate their needs abstractly. A working prototype gives them something concrete to react to, uncovering missing, ambiguous, or incorrect requirements early — reducing costly rework later. Studies show that prototyping can reduce requirement errors by up to 40%.</span>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">When should you use throwaway prototyping vs evolutionary prototyping?</span><br>
+    <strong>A:</strong> <strong>Throwaway</strong> is preferred when the core requirements are unclear, especially for UI exploration. <strong>Evolutionary</strong> is better when functional requirements are complex but well-understood — the prototype gradually matures into the production system, saving the cost of discarding code.</span>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Failure — Lack of Prototyping:</strong> The <strong>Denver International Airport Baggage System (1995)</strong> was designed without adequate prototyping of the complex baggage routing logic. The software controlled 4000+ carts on 21 miles of track. When tested late in the project, the system destroyed luggage — carts reversed direction without warning, jammed, and threw bags onto the floor. The airport opened 16 months late at a cost overrun of $560M (original budget: $193M). A simple prototype of the merge-loop logic would have revealed the control software flaws during analysis instead of during commissioning.
+  </div>
+
+  <a class="video-link" href="https://youtu.be/mhPxXZW6HDA" target="_blank">Neso — Software Prototyping</a>
+  <a class="video-link hindi" href="https://youtu.be/UO3eCKdEKhg" target="_blank">Gate Smashers — Prototyping (Hindi)</a>
+</div>
+
+<!-- TOPIC 3: Specification (SRS) -->
+<div class="section">
+  <h2><span class="num">3</span> Specification — SRS &amp; Review</h2>
+
+  <p>The <strong>Software Requirement Specification (SRS)</strong> is the official document that captures all functional and non-functional requirements. It serves as a contract between the customer and the developer.</p>
+
+  <h3>Characteristics of a Good SRS</h3>
+  <p>Per IEEE 830-1998, an SRS must be:</p>
+  <ul>
+    <li><strong>Correct:</strong> Every requirement stated is one the system shall meet</li>
+    <li><strong>Unambiguous:</strong> Every requirement has exactly one interpretation</li>
+    <li><strong>Complete:</strong> All significant requirements are included</li>
+    <li><strong>Verifiable:</strong> Each requirement can be tested objectively</li>
+    <li><strong>Consistent:</strong> No internal conflicts between requirements</li>
+    <li><strong>Modifiable:</strong> Changes can be made easily and consistently</li>
+    <li><strong>Traceable:</strong> Each requirement links to its origin and design elements</li>
+  </ul>
+
+  <h3>SRS Template Structure (IEEE 830)</h3>
+  <table>
+    <tr><th>Section</th><th>Description</th></tr>
+    <tr><td>1. Introduction</td><td>Purpose, scope, definitions, references, overview</td></tr>
+    <tr><td>2. Overall Description</td><td>Product perspective, user characteristics, constraints, assumptions</td></tr>
+    <tr><td>3. Specific Requirements</td><td>Functional requirements, external interfaces, performance, logical DB, design constraints, software system attributes</td></tr>
+    <tr><td>4. Appendices</td><td>Glossary, models, index, to-do items</td></tr>
+  </table>
+
+  <h3>SRS Review</h3>
+  <p>Once written, the SRS is reviewed by stakeholders to ensure correctness and completeness. Review techniques include:</p>
+  <ul>
+    <li><strong>Walkthroughs:</strong> Developer-led informal review. The author presents the SRS to peers and stakeholders. Lightweight, no formal records needed.</li>
+    <li><strong>Technical Reviews (FTR — Formal Technical Review):</strong> Structured meeting with defined roles (moderator, reviewer, author, scribe), checklist-driven. Defects are formally logged and tracked to closure.</li>
+    <li><strong>Inspection:</strong> The most rigorous technique (originally developed by Michael Fagan at IBM). Uses trained moderators, formal entry/exit criteria, statistical defect analysis, and mandatory follow-up. Inspections catch 60-90% of defects before testing.</li>
+  </ul>
+  <p>Regardless of technique, the review checklist typically includes: Are all requirements unambiguous and testable? Are all interfaces defined? Are performance constraints quantified? Are error handling and edge cases covered? Is the document internally consistent? A formal sign-off process ensures all reviewers are satisfied before development begins.</p>
+
+  <h3>Requirement Traceability Matrix (RTM)</h3>
+  <p>An RTM maps each requirement to its source, design elements, test cases, and implementation status. It ensures that every requirement is addressed and that no extra features creep in. The RTM is a key tool for managing scope changes throughout the project.</p>
+  <div class="example">
+    <strong>RTM Example (Library System):</strong><br>
+    | Req ID | Source | Type | Design Ref | Test Case | Status |<br>
+    | REQ-FN-01 | FAST Workshop #2 | Functional | UC-01, Class:Book | TC-101, TC-102 | Implemented |<br>
+    | REQ-NF-01 | QFD Customer Survey | Non-Functional | Arch:CacheLayer | TC-301 (Load Test) | Verified |<br>
+    | REQ-FN-02 | Stakeholder Interview | Functional | UC-02, Class:Transaction | TC-201 — TC-205 | In Development |
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/SRS_document.svg" alt="SRS Document Structure" loading="lazy">
+    <div class="caption">Figure: Structure of an SRS document following IEEE 830 guidelines</div>
+  </div>
+
+  <div class="example">
+    <strong>Example — Library Management System (SRS Excerpt):</strong><br>
+    <strong>REQ-FN-01 (Add Book):</strong> The system shall allow the librarian to add a new book to the catalogue by providing ISBN, title, author(s), publisher, year, and number of copies.<br>
+    <strong>REQ-FN-02 (Issue Book):</strong> The system shall issue a book to a registered member only if the member has fewer than 3 books currently issued and no overdue items.<br>
+    <strong>REQ-NF-01 (Performance):</strong> The system shall respond to any search query within 2 seconds for a catalogue of up to 100,000 books.<br>
+    <strong>REQ-NF-02 (Security):</strong> All user passwords shall be stored using SHA-256 hashing with a random salt.
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What happens if the SRS is ambiguous?</span><br>
+    <strong>A:</strong> <span class="a">Developers and clients interpret the same statement differently. E.g., "fast response" could mean 0.5s to the client but 5s to the developer. This leads to disputes and failure to meet expectations. All requirements must be testable (e.g., "response ≤ 2 seconds for 95% of queries").</span>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Security Flaw — Ambiguous Requirements:</strong> The <strong>Heartbleed vulnerability (CVE-2014-0160)</strong> in OpenSSL was caused by a missing bounds check — a requirement ambiguity. The specification did not clearly state what should happen when a heartbeat request had a length field larger than the actual payload. The developer implemented what was written, not what was safe. This flaw exposed millions of servers' private keys. Lesson: SRS must explicitly define error handling for all boundary cases.
+  </div>
+
+  <a class="video-link" href="https://youtu.be/0bSU0NIfe3A" target="_blank">Neso — SRS Document</a>
+  <a class="video-link" href="https://youtu.be/4BH5m5Y_ji4" target="_blank">Education 4u — SRS</a>
+  <a class="video-link hindi" href="https://youtu.be/_8rE9LW8av0" target="_blank">Gate Smashers — SRS (Hindi)</a>
+</div>
+
+<!-- TOPIC 4: Analysis Models -->
+<div class="section">
+  <h2><span class="num">4</span> Analysis Models — Data &amp; Functional Modelling</h2>
+
+  <p>Analysis models provide abstract representations of the system. They help stakeholders and developers understand requirements without getting lost in implementation details. Two fundamental modelling approaches are <strong>Data Modelling</strong> (what data is stored) and <strong>Functional Modelling</strong> (what operations are performed). These models are the foundation for the design phase.</p>
+
+  <h3>Data Modelling — Entity Relationship (ER) Diagrams</h3>
+  <p>Data modelling focuses on defining the data structures used by the system and how they relate to each other. The Entity-Relationship (ER) model, proposed by Peter Chen in 1976, is the most common approach in software engineering.</p>
+
+  <h4>ER Components</h4>
+  <table>
+    <tr><th>Component</th><th>Symbol</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Entity</td><td>Rectangle</td><td>A real-world object about which data is stored</td><td>Student, Book, Transaction</td></tr>
+    <tr><td>Attribute</td><td>Ellipse</td><td>Properties that describe an entity</td><td>StudentID, Name, Email, Phone</td></tr>
+    <tr><td>Relationship</td><td>Diamond</td><td>Association connecting two or more entities</td><td>Issues (links Student and Book)</td></tr>
+    <tr><td>Cardinality</td><td>Labels (1, N, M)</td><td>Numerical mapping between entity occurrences</td><td>1:1 (one-to-one), 1:N (one-to-many), M:N (many-to-many)</td></tr>
+  </table>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/ER_Diagram_Example.svg" alt="ER Diagram Example" loading="lazy">
+    <div class="caption">Figure: Example ER diagram showing entities, attributes, and relationships with cardinality</div>
+  </div>
+
+  <h4>Example — Library ER Model</h4>
+  <div class="example">
+    <strong>Entities:</strong> Member (MemberID, Name, Email, Phone), Book (ISBN, Title, Author, Publisher, Year, Copies), Transaction (TransID, IssueDate, DueDate, ReturnDate)<br>
+    <strong>Relationships:</strong> Member <em>borrows</em> Book (M:N), Book <em>belongs-to</em> Category (N:1), Transaction <em>records</em> Member-Book pair (1:1 per issue)<br>
+    <strong>Key Attributes:</strong> MemberID (PK), ISBN (PK), TransID (PK)
+  </div>
+
+  <h3>Functional Modelling</h3>
+  <p>Functional modelling describes <em>what</em> the system does in terms of data transformations. It captures the processing logic independent of the physical implementation. Key tools include:</p>
+  <ul>
+    <li><strong>Data Flow Diagrams (DFD):</strong> Show how data flows between processes, stores, and external entities</li>
+    <li><strong>Use Case Diagrams:</strong> Show actors (users/external systems) and their interactions with the system's functionality</li>
+    <li><strong>Functional Decomposition:</strong> Break a large complex function into smaller, more manageable sub-functions</li>
+  </ul>
+
+  <h4>Functional Decomposition Example</h4>
+  <div class="example">
+    <strong>System:</strong> Library Management System<br>
+    <strong>Top Function:</strong> Manage Library Operations<br>
+    &nbsp;&nbsp;&nbsp;1.0 — Member Management<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1 — Register New Member<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2 — Update Member Details<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.3 — Delete Member<br>
+    &nbsp;&nbsp;&nbsp;2.0 — Catalogue Management<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1 — Add Book<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.2 — Update Book Details<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.3 — Search Book<br>
+    &nbsp;&nbsp;&nbsp;3.0 — Transaction Processing<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1 — Issue Book<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.2 — Return Book<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.3 — Calculate Fine<br>
+    &nbsp;&nbsp;&nbsp;4.0 — Report Generation<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.1 — Overdue Books Report<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.2 — Member Activity Report
+  </div>
+
+  <div class="diagram">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Functional_decomposition.svg" alt="Functional Decomposition" loading="lazy">
+    <div class="caption">Figure: Functional decomposition tree showing hierarchical breakdown of system functions into sub-functions</div>
+  </div>
+
+  <h3>Structured Analysis (Yourdon &amp; DeMarco)</h3>
+  <p>Structured Analysis (SA) is a methodology that combines data modelling and functional modelling into a single, cohesive approach. Developed by Yourdon, DeMarco, and Gane &amp; Sarson in the late 1970s, it provides a complete toolkit for requirement modelling:</p>
+  <ul>
+    <li><strong>DFD</strong> — for functional decomposition and visualising data flow between processes</li>
+    <li><strong>Data Dictionary</strong> — for precisely defining every data element, data flow, and data store</li>
+    <li><strong>Process Specifications (Mini-specs / PSPEC)</strong> — structured English, decision tables, or decision trees describing each process's logic</li>
+    <li><strong>ER Diagrams</strong> — for modelling data relationships and cardinality</li>
+  </ul>
+
+  <h3>Use Case Modelling (UML Alternative)</h3>
+  <p>While DFD is the traditional structured analysis tool, modern practice also uses <strong>UML Use Case Diagrams</strong> for functional modelling. Each use case represents a single functionality visible to the user. A use case description includes: actor, pre-condition, post-condition, main flow, alternative flows, and exception flows.</p>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the difference between data modelling and functional modelling?</span><br>
+    <strong>A:</strong> <span class="a">Data modelling answers "what data does the system store?" (structure/static view) using ER diagrams. Functional modelling answers "what operations does the system perform?" (behaviour/dynamic view) using DFDs and use cases. Both are complementary — together they form a complete analysis model that covers both structure and behaviour.</span>
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">Why do we need a data dictionary alongside DFDs?</span><br>
+    <strong>A:</strong> <span class="a">A DFD shows the flow of data but does not define the structure or composition of that data. The data dictionary provides precise definitions for every data item. For example, while a DFD shows "Member Record" flowing, the data dictionary specifies its exact composition: MemberID + Name + Email + Phone + {BookID}.</span>
+  </div>
+
+  <a class="video-link" href="https://youtu.be/2p7qkWJSj4A" target="_blank">Neso — ER Diagrams</a>
+  <a class="video-link" href="https://youtu.be/2E7cV5RqVcU" target="_blank">Education 4u — Data Modelling</a>
+  <a class="video-link hindi" href="https://youtu.be/cuFpPi3Wbhg" target="_blank">Gate Smashers — ER Diagram (Hindi)</a>
+</div>
+
+<!-- TOPIC 5: Information Flow — DFD -->
+<div class="section">
+  <h2><span class="num">5</span> Information Flow — Data Flow Diagrams (DFD)</h2>
+
+  <p>A <strong>Data Flow Diagram (DFD)</strong> is a graphical representation of the "flow" of data through a system. It shows how data enters the system, is transformed by processes, stored in data stores, and leaves the system. DFDs are one of the most important tools in structured analysis and are easy for both technical and non-technical stakeholders to understand.</p>
+
+  <h3>DFD Symbols Reference Table</h3>
+  <table>
+    <tr><th>Symbol (Yourdon &amp; Coad)</th><th>Symbol (Gane &amp; Sarson)</th><th>Name</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Circle</td><td>Rounded Rectangle</td><td>Process</td><td>Transforms incoming data into outgoing data</td><td>"Calculate Fine", "Validate Login"</td></tr>
+    <tr><td>Rectangle</td><td>Rectangle with shadow</td><td>External Entity</td><td>Source or destination of data outside the system boundary</td><td>"Customer", "Bank", "Admin"</td></tr>
+    <tr><td>Arrow</td><td>Arrow</td><td>Data Flow</td><td>Movement of data — direction shown by arrowhead</td><td>"Payment Details", "Search Query"</td></tr>
+    <tr><td>Two parallel lines</td><td>Rectangle (open right side)</td><td>Data Store</td><td>Repository of data at rest — file, database, or buffer</td><td>"Books DB", "Member Records"</td></tr>
+  </table>
+
+  <h3>DFD Levels (Levelled DFDs)</h3>
+  <p>DFDs are hierarchical — each level provides a different level of abstraction. This is called <strong>leveling</strong> or <strong>partitioning</strong>. The principle is: start high-level and decompose until sufficient detail is reached.</p>
+
+  <table>
+    <tr><th>Level</th><th>Called</th><th>Number of Processes</th><th>What It Shows</th></tr>
+    <tr><td>0</td><td>Context Diagram</td><td>1 (single bubble)</td><td>Entire system as one process, all external entities, all data flows crossing system boundary</td></tr>
+    <tr><td>1</td><td>Level 1 DFD</td><td>3–7 processes</td><td>Major subsystems, major data stores, inter-process data flows</td></tr>
+    <tr><td>2</td><td>Level 2 DFD</td><td>Depends on decomposition</td><td>Detailed sub-processes within a Level 1 process, more specific data stores</td></tr>
+    <tr><td>3+</td><td>Lower levels</td><td>As needed</td><td>Very fine-grained detail; rarely used in practice (only for extremely complex systems)</td></tr>
+  </table>
+
+  <h4>Balancing (Level Balancing)</h4>
+  <p>When levelling DFDs, the inputs and outputs of a parent process must match the inputs and outputs of its child diagram exactly. This is called <strong>balancing</strong>. Any mismatch indicates an error in the analysis.</p>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/DFD_of_an_Online_System.svg" alt="DFD of an Online System" loading="lazy">
+    <div class="caption">Figure: Level 1 DFD of an online system showing major processes, external entities, data stores, and directional data flows</div>
+  </div>
+
+  <div class="diagram">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Data_flow_diagram_example.svg" alt="DFD Example" loading="lazy">
+    <div class="caption">Figure: Another DFD example demonstrating multi-level decomposition — data flows between processes, stores, and external entities are clearly labelled</div>
+  </div>
+
+  <h4>Example — Library Management System DFD</h4>
+  <div class="example">
+    <strong>Context Diagram (Level 0):</strong><br>
+    External Entities = {Librarian, Member}<br>
+    Single Process = "Library Management System"<br>
+    Data Flows In: Book Request, Member Query, Search Query, Fine Payment<br>
+    Data Flows Out: Issue Slip, Search Result, Fine Receipt, Overdue Notice<br><br>
+
+    <strong>Level 1 Processes:</strong><br>
+    1.1 — Authenticate User (handles login/logout for Member and Librarian)<br>
+    1.2 — Manage Catalogue (Add/Modify/Remove Books, Search Catalogue)<br>
+    1.3 — Process Issue (check eligibility, update member + book records)<br>
+    1.4 — Process Return (update records, calculate fine if overdue)<br>
+    1.5 — Generate Reports (overdue list, member activity, catalogue summary)<br><br>
+
+    <strong>Data Stores:</strong><br>
+    D1 — Book File (ISBN, Title, Author, CopiesAvailable, Location)<br>
+    D2 — Member File (MemberID, Name, Email, Phone, MaxBooks, CurrentBooks)<br>
+    D3 — Transaction Log (TransID, MemberID, ISBN, IssueDate, DueDate, ReturnDate, FineAmount)<br>
+    D4 — Fine Records (FineID, MemberID, Amount, PaidStatus, Date)
+  </div>
+
+  <h3>Rules for Drawing DFDs</h3>
+  <ol>
+    <li><strong>Process names:</strong> Use strong verbs + object (e.g., "Validate Card", not "Card Processing")</li>
+    <li><strong>Data flow names:</strong> Use nouns that describe the data (e.g., "Payment Details", not "Data")</li>
+    <li><strong>No cross-entity flows:</strong> External entities cannot directly connect to each other — all communication must pass through a process</li>
+    <li><strong>No cross-store flows:</strong> Data stores cannot directly connect to each other or to external entities — must go through a process</li>
+    <li><strong>Consistent naming:</strong> Same data item must have the same name everywhere in the diagram</li>
+    <li><strong>All processes must have at least one input and one output flow</strong> — a process with no output is a "black hole"; with no input is a "miracle"</li>
+    <li><strong>Numbering:</strong> Level 1 processes are numbered 1.1, 1.2, 1.3... Level 2 follows as 1.1.1, 1.1.2, etc.</li>
+    <li><strong>Level balancing:</strong> The inputs and outputs of a parent process must exactly match the inputs and outputs of its child DFD — nothing added, nothing removed</li>
+  </ol>
+
+  <h3>Data Dictionary Notation</h3>
+  <p>A data dictionary defines the precise composition of every data element, flow, and store in the DFD. Standard notation:</p>
+  <ul>
+    <li><code>=</code> — "is composed of"</li>
+    <li><code>+</code> — "and" (concatenation)</li>
+    <li><code>|</code> — "or" (selection)</li>
+    <li><code>{ }</code> — repetition (one or more)</li>
+    <li><code>( )</code> — optional element</li>
+    <li><code>* *</code> — comment</li>
+  </ul>
+
+  <div class="example">
+    <strong>Data Dictionary Entries (Library System):</strong><br>
+    <em>Member Record</em> = MemberID + Name + Email + Phone + Address + (MaxBooks) + 1{BookID}3<br>
+    <em>Book Record</em> = ISBN + Title + Author + Publisher + (Year) + CopiesAvailable + (Location)<br>
+    <em>Transaction Record</em> = TransID + MemberID + ISBN + IssueDate + DueDate + (ReturnDate) + (FineAmount)<br>
+    <em>Search Query</em> = [ISBN | Title | Author | Keyword]<br>
+    <em>Fine Payment</em> = TransID + Amount + PaymentMode
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">What is the difference between a context diagram and a Level 1 DFD?</span><br>
+    <strong>A:</strong> <span class="a">A context diagram (Level 0) shows the system as a single process with external entities — it gives the big picture. Level 1 DFD decomposes that single process into 3–7 major processes, revealing internal data stores and flows.</span>
+  </div>
+
+  <div class="hack">
+    <strong>Hacker's View — DFD &amp; Attack Surface:</strong> Security analysts use DFDs to identify <strong>trust boundaries</strong> — points where data crosses between trusted and untrusted zones. Every arrow crossing a trust boundary is a potential attack surface. For example, data flowing from "User" (untrusted) to "Authentication Process" (trusted) must be validated. Missing a data flow in the DFD means missing a security requirement. STRIDE threat modelling (Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege) pairs naturally with DFD analysis.
+  </div>
+
+  <a class="video-link" href="https://youtu.be/3s0BmdBnjG8" target="_blank">Neso — DFD Introduction</a>
+  <a class="video-link" href="https://youtu.be/3PwJ8waxmEg" target="_blank">Education 4u — DFD</a>
+  <a class="video-link hindi" href="https://youtu.be/pPYS4_9E2vA" target="_blank">Gate Smashers — DFD (Hindi)</a>
+  <a class="video-link hindi" href="https://youtu.be/1Q3fSqoFuXY" target="_blank">5 Min Engineering — DFD (Hindi)</a>
+</div>
+
+<!-- TOPIC 6: Extension to Real-Time Systems -->
+<div class="section">
+  <h2><span class="num">6</span> Extension to Real-Time Systems</h2>
+
+  <p>Real-time systems impose additional constraints on requirement analysis beyond traditional software. In real-time systems, the correctness of the output depends not only on the <strong>logical result</strong> but also on the <strong>time at which the result is produced</strong>. A correct answer delivered too late is equivalent to a system failure.</p>
+
+  <h3>Classification of Real-Time Systems</h3>
+  <ul>
+    <li><strong>Hard Real-Time:</strong> Missing a deadline causes catastrophic failure (e.g., airbag deployment in a car — must deploy within 30ms of crash detection, or the passenger dies)</li>
+    <li><strong>Soft Real-Time:</strong> Missing deadlines degrades quality but does not cause failure (e.g., video streaming — a frame arriving 20ms late causes a glitch but not a crash)</li>
+    <li><strong>Firm Real-Time:</strong> Results after deadline have zero value but system can continue (e.g., stock trading system — a quote after market close is useless)</li>
+  </ul>
+
+  <h3>Key Characteristics of Real-Time Requirement Analysis</h3>
+  <ul>
+    <li><strong>Timeliness:</strong> Every requirement must specify timing constraints — response time, deadline, periodicity</li>
+    <li><strong>Concurrency:</strong> Multiple events may occur simultaneously — the analysis must identify race conditions and mutual exclusion needs</li>
+    <li><strong>Reliability &amp; Safety:</strong> Failure modes must be analysed (FMEA, FTA). Requirements must specify fail-safe behaviour</li>
+    <li><strong>Predictability (Determinism):</strong> System behaviour must be known for every possible input and state — no "best effort" allowed</li>
+    <li><strong>Resource Constraints:</strong> Memory, CPU, power, and network bandwidth limitations affect what the system can do</li>
+  </ul>
+
+  <h3>Modelling Real-Time Systems — State-Oriented Models</h3>
+  <p>Traditional DFDs are extended with <strong>control flows</strong> and <strong>control specifications (CSPEC)</strong> to model event-driven behaviour. The key extensions to standard structured analysis are:</p>
+  <ul>
+    <li><strong>Control Flow:</strong> Represented as dashed arrows in the DFD — these show event/data that triggers or controls a process (e.g., "Sensor Threshold Exceeded" activates the alarm process)</li>
+    <li><strong>Control Specification (CSPEC):</strong> Defines how the system responds to events. Contains a State Transition Diagram (STD) and a Process Activation Table (PAT)</li>
+    <li><strong>State Transition Diagram (STD):</strong> Shows all possible states of the system and the events that cause transitions between states</li>
+    <li><strong>Process Activation Table (PAT):</strong> Matrix that maps events to the processes they activate, deactivate, or suspend</li>
+  </ul>
+
+  <h3>Real-Time Extensions to Structured Analysis — Comparison</h3>
+  <table>
+    <tr><th>Aspect</th><th>Traditional DFD</th><th>Real-Time DFD Extension</th></tr>
+    <tr><td>Flows</td><td>Data flows only (solid arrows)</td><td>Data flows + Control flows (dashed arrows)</td></tr>
+    <tr><td>Timing</td><td>No timing concept — "what" not "when"</td><td>Timing constraints annotated on flows and processes (deadlines, periods, response times)</td></tr>
+    <tr><td>Behaviour</td><td>Single mode — same behaviour always</td><td>Multi-state — behaviour depends on current active state</td></tr>
+    <tr><td>Specifications</td><td>Process Specification (PSPEC) only</td><td>PSPEC + Control Specification (CSPEC) + Process Activation Table (PAT)</td></tr>
+    <tr><td>Event Handling</td><td>Not explicitly modelled</td><td>Events as first-class citizens — control flows carry event signals</td></tr>
+  </table>
+
+  <h3>Example — Traffic Light Control System</h3>
+  <div class="example">
+    <strong>System Type:</strong> Hard Real-Time (safety-critical — accidents can occur)<br><br>
+    <strong>States:</strong> {RED, RED_to_GREEN, GREEN, GREEN_to_RED, FLASHING_Red, EMERGENCY}<br><br>
+    <strong>Events (Control Flows):</strong><br>
+    &nbsp;&nbsp;TimerTick — generated by clock every 1 second<br>
+    &nbsp;&nbsp;PedestrianButton — pedestrian presses walk button<br>
+    &nbsp;&nbsp;EmergencyOverride — emergency vehicle detected via RF signal<br>
+    &nbsp;&nbsp;VehicleDetected — vehicle at sensor loop<br><br>
+    <strong>Timing Constraints:</strong><br>
+    &nbsp;&nbsp;RED_to_GREEN transition must complete within 3s of green-light command<br>
+    &nbsp;&nbsp;EmergencyOverride must switch to FLASHING_Red within 500ms<br>
+    &nbsp;&nbsp;Minimum GREEN duration = 10s<br>
+    &nbsp;&nbsp;Minimum RED duration = 5s<br><br>
+    <strong>Data Flows:</strong> VehicleSensorCount, PedestrianRequest, EmergencySignal, CurrentLightState<br>
+    <strong>Control Flows:</strong> ChangeLight, StartTimer, ResetTimer, ActivateFlashing, TriggerEmergencySequence
+  </div>
+
+  <h3>State Transition Diagram (STD) for Traffic Light</h3>
+  <div class="example">
+    <strong>States and Transitions:</strong><br>
+    RED → (TimerTick + VehicleQueue) → RED_to_GREEN<br>
+    RED_to_GREEN → (TimerTick * 3) → GREEN<br>
+    GREEN → (TimerTick * 10 | PedestrianButton) → GREEN_to_RED<br>
+    GREEN_to_RED → (TimerTick * 3) → RED<br>
+    ANY → EmergencyOverride → EMERGENCY (preempts all)<br>
+    EMERGENCY → EmergencyClear → RED<br><br>
+    <strong>PAT (Process Activation Table):</strong><br>
+    | Event | Activate | Deactivate |<br>
+    | TimerTick | CheckLights | — |<br>
+    | PedestrianButton | RequestPedestrianCross | — |<br>
+    | EmergencyOverride | EmergencyMode | NormalMode |<br>
+    | VehicleDetected | QueueVehicle | — |
+  </div>
+
+  <div class="qa">
+    <strong>Q:</strong> <span class="q">How does requirement analysis differ for real-time systems?</span><br>
+    <strong>A:</strong> <span class="a">Real-time analysis must capture timing constraints (deadlines, response times), concurrency, state-dependent behaviour, and failure modes. Standard DFDs are extended with control flows and state machines. Requirements like "response within X ms" become first-class citizens.</span>
+  </div>
+
+  <div class="hack">
+    <strong>Real-World Failure — Therac-25 (1985–87):</strong> A radiation therapy machine that killed 6 patients due to a <strong>race condition</strong> in the real-time control software. The requirement analysis never properly modelled concurrent access to the turntable position. A state-machine model would have revealed that setting the electron-beam mode could be interleaved with turntable movement checks. The specification lacked any timing or concurrency requirements. Result: massive radiation overdoses. This is the most famous software engineering disaster in history.
+  </div>
+
+  <a class="video-link" href="https://youtu.be/y4Y3VNYY_3Y" target="_blank">Neso — Real-Time Systems</a>
+  <a class="video-link hindi" href="https://youtu.be/3B9MQRP9EqE" target="_blank">Gate Smashers — Real-Time System (Hindi)</a>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="section">
+  <h2><span class="num">7</span> Applications of Requirement Analysis</h2>
+
+  <p>Requirement analysis techniques are applied across diverse domains:</p>
+  <ul>
+    <li><strong>Enterprise Systems (ERP, CRM, HRMS):</strong> QFD ensures business needs from multiple departments map to software features. FAST workshops align stakeholders across sales, finance, and operations. DFDs model cross-department data flows (e.g., Sales Order → Inventory → Invoice → Payment).</li>
+    <li><strong>Embedded Systems (Medical devices, Automotive ECU):</strong> Real-time DFDs capture timing constraints (e.g., braking system response ≤ 10ms). State Transition Diagrams model fail-safe modes. SRS includes safety integrity levels (SIL per IEC 61508).</li>
+    <li><strong>Web &amp; Mobile Applications:</strong> FAST workshops capture user stories and prioritise features for MVP. Prototyping is heavily used to validate UI/UX before development. DFDs model the client-server data flow.</li>
+    <li><strong>Safety-Critical Systems (Aviation, Nuclear plants):</strong> Rigorous SRS review (Fagan inspection) is mandatory — errors can cause loss of life. Traceability matrices are required by regulators (FAA, AERB). DO-178C standard mandates bi-directional traceability.</li>
+    <li><strong>Government Projects (Aadhaar, DigiLocker, UPI):</strong> Structured SRS with RTMs ensures accountability. Multiple stakeholders (citizens, departments, auditors) require clear, unambiguous specifications.</li>
+    <li><strong>E-Commerce &amp; Fintech:</strong> DFDs model order processing, payment gateway integration, inventory management, and fraud detection workflows. QFD prioritises features based on customer impact vs development cost.</li>
+    <li><strong>Blockchain &amp; Smart Contracts:</strong> Functional modelling identifies trust boundaries and data flows between on-chain and off-chain components. Requirements analysis for smart contracts is especially critical because deployed code cannot be easily modified.</li>
+    <li><strong>IoT (Internet of Things):</strong> Real-time analysis models handle sensor data streams, device-to-cloud communication, edge processing, and actuator commands. Timing constraints must consider network latency and bandwidth limitations.</li>
+  </ul>
+</div>
+
+<!-- TRICKS TO REMEMBER -->
+<div class="section">
+  <h2><span class="num">8</span> Tricks to Remember</h2>
+
+  <div class="trick-box">
+    <strong>1. CORRECT — Characteristics of a good SRS</strong>
+    <ul>
+      <li><strong>C</strong>omplete</li>
+      <li><strong>O</strong>bservable (Verifiable)</li>
+      <li><strong>R</strong>eliable (Consistent)</li>
+      <li><strong>R</strong>elevant (Correct)</li>
+      <li><strong>E</strong>nduring (Modifiable)</li>
+      <li><strong>C</strong>lear (Unambiguous)</li>
+      <li><strong>T</strong>raceable</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong>2. KANO — QFD requirement categories</strong>
+    <ul>
+      <li><strong>K</strong>nown (Normal — explicitly stated)</li>
+      <li><strong>A</strong>ssumed (Expected — implicit)</li>
+      <li><strong>N</strong>ice-to-have (Exciting — delighters)</li>
+      <li><strong>O</strong>bviously missing = project failure</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong>3. 3 Ps of Analysis Principles</strong>
+    <ul>
+      <li><strong>P</strong>artitioning — Divide and conquer</li>
+      <li><strong>P</strong>rototyping — Build a mock-up</li>
+      <li><strong>P</strong>resentation (Modelling) — Abstract representation</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong>4. DFD Levels — "012345" Memory Rule</strong>
+    <ul>
+      <li><strong>0</strong> — Context (bird's eye view, one bubble)</li>
+      <li><strong>1</strong> — One level deeper (3–7 bubbles)</li>
+      <li><strong>2</strong> — Two levels down (detailed subprocesses)</li>
+      <li>Beyond: Rarely needed for most systems</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong>5. SPEED — Real-time system constraints</strong>
+    <ul>
+      <li><strong>S</strong>afety — Failure must be handled gracefully</li>
+      <li><strong>P</strong>redictability — Deterministic behaviour</li>
+      <li><strong>E</strong>vent-driven — React to external stimuli</li>
+      <li><strong>E</strong>fficiency — Meet timing deadlines</li>
+      <li><strong>D</strong>ependability — High reliability &amp; availability</li>
+    </ul>
+  </div>
+</div>
+
+<!-- QUICK RECAP TABLE -->
+<div class="section">
+  <h2><span class="num">9</span> Quick Recap</h2>
+
+  <table>
+    <tr><th>Topic</th><th>Key Concept</th><th>Tool / Technique</th></tr>
+    <tr><td>Communication</td><td>Gathering requirements from stakeholders</td><td>FAST workshops, QFD House of Quality</td></tr>
+    <tr><td>Analysis Principles</td><td>Managing complexity</td><td>Partitioning, Prototyping, Modelling</td></tr>
+    <tr><td>Specification</td><td>Documenting requirements</td><td>SRS (IEEE 830), Reviews</td></tr>
+    <tr><td>Data Modelling</td><td>Structuring stored data</td><td>ER Diagrams, Data Dictionary</td></tr>
+    <tr><td>Functional Modelling</td><td>Describing processing</td><td>DFD, Use Cases, Functional Decomposition</td></tr>
+    <tr><td>Information Flow</td><td>Data movement through system</td><td>DFD (Levels 0, 1, 2)</td></tr>
+    <tr><td>Real-Time Systems</td><td>Timing-constrained behaviour</td><td>Control DFD, STD, CSPEC</td></tr>
+  </table>
+</div>
+
+<!-- ADVANCED QUESTIONS -->
+<div class="section">
+  <h2><span class="num">10</span> Advanced Questions (A1–A10)</h2>
+
+  <div class="qa">
+    <strong>A1:</strong> <span class="q">Explain how QFD can be integrated with Agile user stories. How does the House of Quality help in sprint backlog prioritisation?</span><br>
+    <strong>Hint:</strong> <span class="a">Map user stories (Whats) to technical tasks (Hows). Weighted importance scores from HoQ directly feed into story-point prioritisation. Exciting requirements (delighters) become spikes or technical debt items.</span>
+  </div>
+  <div class="qa">
+    <strong>A2:</strong> <span class="q">Compare throwaway prototyping with evolutionary prototyping. Which approach is better for a safety-critical medical device and why?</span><br>
+    <strong>Hint:</strong> <span class="a">Throwaway is better for UI exploration and novel requirements. Evolutionary suits well-understood domains. For medical devices, evolutionary prototyping with formal verification at each iteration is recommended because safety validation cannot be discarded and rebuilt.</span>
+  </div>
+  <div class="qa">
+    <strong>A3:</strong> <span class="q">Draw a Level 0 and Level 1 DFD for an Online Railway Reservation System. Include external entities like Passenger, Bank, and IRCTC admin.</span><br>
+    <strong>Hint:</strong> <span class="a">Level 0: Single process "Railway Reservation System" with Passenger (query/book/pay), Bank (payment confirmation), Admin (train schedule/ reports). Level 1 decomposes into: 1.1 Search Trains, 1.2 Book Ticket, 1.3 Process Payment, 1.4 Cancel Ticket, 1.5 Manage Schedule, 1.6 Generate Reports.</span>
+  </div>
+  <div class="qa">
+    <strong>A4:</strong> <span class="q">What is the role of the data dictionary in structured analysis? Write a data dictionary entry for "Student Record" in a university system.</span><br>
+    <strong>Hint:</strong> <span class="a">StudentRecord = StudentID + FirstName + LastName + DOB + Email + Phone + Address + 1{CourseEnrolled}6 + (CGPA) + (AdvisorName). The dictionary ensures every term in the DFD is precisely defined — a single source of truth.</span>
+  </div>
+  <div class="qa">
+    <strong>A5:</strong> <span class="q">How does the SRS review process prevent project failure? Describe the difference between a walkthrough, a technical review, and an inspection.</span><br>
+    <strong>Hint:</strong> <span class="a">Walkthroughs (developer-led, informal), Technical Reviews (formal, checklist-driven, peer review), Inspections (most rigorous — trained moderator, roles assigned, defect log, follow-up). Reviews catch errors early when they cost 10x less to fix than in testing.</span>
+  </div>
+  <div class="qa">
+    <strong>A6:</strong> <span class="q">Explain the concept of trust boundaries in DFDs with respect to security. Map STRIDE threats to a simple DFD of an e-commerce checkout process.</span><br>
+    <strong>Hint:</strong> <span class="a">Trust boundary = line where data crosses from untrusted (user input) to trusted (internal processing). STRIDE mapping: Spoofing (fake entity), Tampering (modify data flow), Repudiation (no audit log), Info Disclosure (data store leaked), DoS (process overwhelmed), Elevation of Privilege (process misused).</span>
+  </div>
+  <div class="qa">
+    <strong>A7:</strong> <span class="q">For a real-time autopilot system, what additional sections would you include in the SRS beyond the standard IEEE 830 template?</span><br>
+    <strong>Hint:</strong> <span class="a">Add sections for: Timing Constraints (deadline table), Safety Requirements (fail-safe states, redundancy), Fault Tolerance (graceful degradation), RTOS Scheduling Requirements (priority assignment), Hardware Interface Timing (sensor/actuator latencies), Watchdog and Heartbeat Specifications.</span>
+  </div>
+  <div class="qa">
+    <strong>A8:</strong> <span class="q">A hospital management system has conflicting requirements: "All patient data must be accessible instantly" vs "Patient data must be encrypted and access-logged". How would QFD resolve this trade-off?</span><br>
+    <strong>Hint:</strong> <span class="a">The HoQ correlation matrix shows a strong negative correlation between "instant access" and "encryption + logging". Solution: cache frequently accessed data in memory (fast), encrypt at rest (secure), implement asynchronous logging (non-blocking). QFD helps quantify the trade-off — assign weights to each customer need and optimise the combined score.</span>
+  </div>
+  <div class="qa">
+    <strong>A9:</strong> <span class="q">Describe the Process Activation Table (PAT) and Control Specification (CSPEC) used in real-time DFDs. Provide an example for a home automation system.</span><br>
+    <strong>Hint:</strong> <span class="a">CSPEC = Control Specification = STD + PAT. PAT is a matrix: rows = events, columns = processes, cells = toggle (activate/deactivate/suspend). Home automation: Event "MotionDetected" activates Process "TurnOnLight" and deactivates Process "SleepMode". The STD tracks states: Away, Home, Sleep, Alarm.</span>
+  </div>
+  <div class="qa">
+    <strong>A10:</strong> <span class="q">The London Ambulance System failure is attributed to poor requirement analysis. If you were the lead analyst, what specific FAST agenda items and QFD matrices would you have introduced to prevent the failure?</span><br>
+    <strong>Hint:</strong> <span class="a">FAST agenda: (1) Map peak load scenario with dispatchers — "walk through a 999 call on a Friday night," (2) Brainstorm all exception flows — what happens when GPS signal drops?, (3) Include ambulance crews as participants (they were excluded). QFD: Add "System must handle 200+ concurrent calls" as a Normal requirement (not Expected) with a clear, verifiable numerical target.</span>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section">
+  <h2><span class="num">11</span> Unit Summary</h2>
+
+  <div class="summary-box">
+    <strong>Key Takeaways:</strong>
+    <ul>
+      <li>Communication techniques (FAST workshops and QFD House of Quality) bridge the gap between customers and developers — skipping them leads to incorrect requirements and project failure.</li>
+      <li>Analysis principles of Modelling (abstract representation), Partitioning (divide &amp; conquer), and Prototyping (rapid feedback) help manage system complexity and reduce rework.</li>
+      <li>The SRS (IEEE 830) is the contractual foundation — it must be Correct, Unambiguous, Complete, Verifiable, Consistent, Modifiable, and Traceable (mnemonic: CORRECT).</li>
+      <li>Data Modelling (ER Diagrams) captures data structure, entities, attributes, and relationships. Functional Modelling (DFD, Use Cases, Functional Decomposition) captures system behaviour and processing logic.</li>
+      <li>DFD levels (0 → 1 → 2) provide increasingly detailed views of information flow — Context Diagram (Level 0), Major Processes (Level 1), Detailed Sub-processes (Level 2). Balancing between levels must be maintained.</li>
+      <li>Real-time systems require extended analysis with control flows, state transition diagrams, and timing constraints. The CSPEC (Control Specification) with PAT (Process Activation Table) captures event-driven behaviour.</li>
+      <li>Real-world failures (Therac-25 radiation overdoses, LAS dispatch collapse, Denver Airport baggage disaster) prove that poor requirement analysis costs lives, money, and reputations.</li>
+      <li>The RTM (Requirement Traceability Matrix) ensures every requirement is linked to its source, design, test, and implementation — preventing scope creep and orphan requirements.</li>
+    </ul>
+  </div>
+
+  <div class="trick-box">
+    <strong>Formula for Success in Requirement Analysis:</strong>
+    <ul>
+      <li><strong>Good Communication (FAST + QFD)</strong> + <strong>Sound Principles (Model + Partition + Prototype)</strong> + <strong>Rigorous Documentation (SRS + RTM + DD)</strong> + <strong>Thorough Review (Walkthrough / FTR / Inspection)</strong> = <strong>Correct, Complete, and Consistent Requirements</strong></li>
+    </ul>
+  </div>
+
+  <p style="color:#94a3b8; font-size:13px; margin-top:12px;">References: Pressman, R.S. — Software Engineering: A Practitioner's Approach (6th Ed) &bull; Mall, R. — Fundamentals of Software Engineering (4th Ed) &bull; Sommerville, I. — Software Engineering (9th Ed) &bull; IEEE Std 830-1998 &bull; Gane, C. &amp; Sarson, T. — Structured Systems Analysis &bull; Yourdon, E. — Modern Structured Analysis</p>
+</div>
+
+</div>
+</body>
+</html>
